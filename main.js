@@ -61,8 +61,8 @@
   // Azul: assembles on load, blinks, moves the ears; a click makes it jump.
   var mascot = document.getElementById("mascot");
   var bubble = document.getElementById("bubble");
-  var lines_es = ["¡Guau!", "azul_commit('guau');", "¿Un hueso? SELECT * FROM premios;", "Sin pérdida de datos. Lo prometo.", "Tus datos, versionados."];
-  var lines_en = ["Woof!", "azul_commit('woof');", "A bone? SELECT * FROM treats;", "No data lost. I promise.", "Your data, versioned."];
+  var lines_es = ["¡Guau!", "Próximamente…", "Ahora con corazón de PostgreSQL.", "¿Ese RFC es válido? Yo lo reviso.", "Hecho para México."];
+  var lines_en = ["Woof!", "Coming soon…", "Now with a PostgreSQL heart.", "Is that RFC valid? I will check.", "Made for Mexico."];
   var said = 0;
   var bubbleTimer = 0;
 

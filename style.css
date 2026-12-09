@@ -303,3 +303,7 @@ html:not(.reveal-ready) .g-commit { opacity: 1; transform: none; }
 .foot-discord { color: var(--ink-2); }
 .foot-discord:hover { color: var(--accent); }
 @media (max-width: 760px) { .contact { flex-direction: column; text-align: center; } }
+
+/* Preview: the error under the editor */
+.result.error .err-line { padding: .8rem 1.4rem .2rem; font: 12.5px/1.5 var(--mono); color: #f8b4b4; }
+.result.error .err-line b { color: #f06566; }
