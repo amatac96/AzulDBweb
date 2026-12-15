@@ -61,8 +61,8 @@
   // Azul: assembles on load, blinks, moves the ears; a click makes it jump.
   var mascot = document.getElementById("mascot");
   var bubble = document.getElementById("bubble");
-  var lines_es = ["¡Guau!", "Próximamente…", "Ahora con corazón de PostgreSQL.", "¿Ese RFC es válido? Yo lo reviso.", "Hecho para México."];
-  var lines_en = ["Woof!", "Coming soon…", "Now with a PostgreSQL heart.", "Is that RFC valid? I will check.", "Made for Mexico."];
+  var lines_es = ["¡Guau!", "¡Ya me puedes descargar!", "Ahora con corazón de PostgreSQL.", "¿Usas BetoOS? Ahí me siento en casa.", "Hecho para México."];
+  var lines_en = ["Woof!", "You can download me now!", "Now with a PostgreSQL heart.", "On BetoOS? That is where I feel at home.", "Made for Mexico."];
   var said = 0;
   var bubbleTimer = 0;
 

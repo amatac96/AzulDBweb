@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AzulDB — Próximamente</title>
-<meta name="description" content="AzulDB: la base de datos con el corazón de PostgreSQL, hecha para México. Próximamente.">
+<title>AzulDB — PostgreSQL listo para usar (beta pública)</title>
+<meta name="description" content="AzulDB: PostgreSQL 19 listo para usar en Windows y Linux, en español e inglés. Beta pública: descarga gratis.">
 <link rel="icon" href="assets/azuldb-icon.svg" type="image/svg+xml">
 <meta property="og:title" content="AzulDB">
-<meta property="og:description" content="La base de datos con el corazón de PostgreSQL, hecha para México. Próximamente.">
+<meta property="og:description" content="PostgreSQL 19 listo para usar en Windows y Linux. Beta pública.">
 <meta property="og:image" content="assets/azuldb-logo-h256.png">
 <link rel="stylesheet" href="style.css">
 <script>
@@ -24,9 +24,8 @@
 <body>
 
 <div class="alpha-bar">
-  <span class="pill"><span lang="es">PRÓXIMAMENTE</span><span lang="en">COMING SOON</span></span>
-  <span lang="es">Estamos reconstruyendo AzulDB sobre PostgreSQL. Muy pronto tendremos novedades.</span>
-  <span lang="en">We are rebuilding AzulDB on PostgreSQL. News is coming very soon.</span>
+  <span class="pill"><span lang="es">BETA PÚBLICA</span><span lang="en">PUBLIC BETA</span></span>
+  <span lang="es">AzulDB 2.0.0 ya se puede descargar para Windows y Linux. Está en beta: pruébalo antes de usarlo en producción. macOS, próximamente.</span><span lang="en">AzulDB 2.0.0 can now be downloaded for Windows and Linux. It is a beta: try it before relying on it in production. macOS is coming soon.</span>
 </div>
 
 <header class="nav">
@@ -35,9 +34,11 @@
     <img class="logo logo-dark" src="assets/azuldb-logo-on-dark.svg" alt="AzulDB">
   </a>
   <nav class="links">
+    <a href="#descargar"><span lang="es">Descargar</span><span lang="en">Download</span></a>
+    <a href="#incluye"><span lang="es">Qué incluye</span><span lang="en">What's included</span></a>
+    <a href="#betoos">BetoOS</a>
     <a href="#que-viene"><span lang="es">Qué viene</span><span lang="en">What's coming</span></a>
-    <a href="#manada"><span lang="es">La manada</span><span lang="en">The pack</span></a>
-    <a href="#estado"><span lang="es">Estado</span><span lang="en">Status</span></a>
+    <a href="#manuales"><span lang="es">Manuales</span><span lang="en">Manuals</span></a>
     <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
   </nav>
   <div class="tools">
@@ -54,18 +55,17 @@
 
 <section class="hero">
   <div class="hero-text">
-    <span class="badge intro" style="--d:0ms"><i></i><span lang="es">Próximamente</span><span lang="en">Coming soon</span></span>
+    <span class="badge intro" style="--d:0ms"><i></i><span lang="es">Beta pública · 2.0.0</span><span lang="en">Public beta · 2.0.0</span></span>
     <h1 class="intro" style="--d:120ms">
-      <span lang="es">El corazón de <em>PostgreSQL</em>, hecho para México.</span>
-      <span lang="en">The heart of <em>PostgreSQL</em>, made for Mexico.</span>
+      <span lang="es">El corazón de <em>PostgreSQL</em>, listo para usar.</span>
+      <span lang="en">The heart of <em>PostgreSQL</em>, ready to use.</span>
     </h1>
     <p class="lead intro" style="--d:240ms">
-      <span lang="es">AzulDB une la estabilidad de PostgreSQL con lo que las empresas en México necesitan todos los días: RFC, CURP y CLABE validados, calendario mexicano, protección de datos personales y calidad de datos integrada.</span>
-      <span lang="en">AzulDB combines the stability of PostgreSQL with what businesses in Mexico need every day: validated RFC, CURP and CLABE, the Mexican calendar, personal data protection and built-in data quality.</span>
+      <span lang="es">AzulDB instala PostgreSQL 19 en minutos, en español o en inglés: servicio, consola, respaldos, actualizaciones y AzulDB Studio, todo listo. Y viene más: tipos y calendario mexicanos, protección de datos personales y calidad de datos.</span><span lang="en">AzulDB installs PostgreSQL 19 in minutes, in English or Spanish: service, console, backups, updates and AzulDB Studio, all ready. And more is coming: Mexican types and calendar, personal data protection and data quality.</span>
     </p>
     <div class="cta intro" style="--d:360ms">
-      <a class="btn" href="#que-viene"><span lang="es">Qué viene</span><span lang="en">What's coming</span></a>
-      <a class="btn-outline" href="#contacto"><span lang="es">Quiero saber más</span><span lang="en">I want to know more</span></a>
+      <a class="btn" href="#descargar"><span lang="es">Descargar gratis</span><span lang="en">Download for free</span></a>
+      <a class="btn-outline" href="#manuales"><span lang="es">Ver los manuales</span><span lang="en">Read the manuals</span></a>
     </div>
   </div>
 
@@ -102,7 +102,7 @@
     <div class="bubble" id="bubble" hidden></div>
 
     <div class="window intro" style="--d:200ms">
-      <div class="window-bar"><i></i><i></i><i></i><span><span lang="es">Vista previa</span><span lang="en">Preview</span> — clientes.sql</span></div>
+      <div class="window-bar"><i></i><i></i><i></i><span><span lang="es">Próximamente</span><span lang="en">Coming soon</span> — clientes.sql</span></div>
 <pre class="typed"><code><span class="ln"><span class="k">CREATE TABLE</span> clientes (</span>
 <span class="ln">  nombre <span class="k">text</span>,</span>
 <span class="ln">  rfc    <span class="k">rfc</span>,</span>
@@ -120,56 +120,221 @@
   </div>
 </section>
 
-<section id="que-viene" class="section">
+<section id="descargar" class="section">
   <div class="head reveal">
-    <h2><span lang="es">Qué viene</span><span lang="en">What's coming</span></h2>
-    <p class="sub"><span lang="es">Todo PostgreSQL, más lo que lo hace distinto.</span><span lang="en">All of PostgreSQL, plus what makes it different.</span></p>
+    <h2><span lang="es">Descargar AzulDB 2.0.0</span><span lang="en">Download AzulDB 2.0.0</span></h2>
+    <p class="sub"><span lang="es">Gratis durante la beta. PostgreSQL 19 incluido. Tus datos se quedan en tu equipo.</span><span lang="en">Free during the beta. PostgreSQL 19 included. Your data stays on your computer.</span></p>
+  </div>
+  <div class="dl-grid">
+    <article class="card dl reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/></svg></div>
+      <h3>Windows</h3>
+      <p class="req"><span lang="es">Windows 10 y 11, 64 bits</span><span lang="en">Windows 10 and 11, 64-bit</span></p>
+      <p><span lang="es">Un solo instalador en español o inglés, con AzulDB y AzulDB Studio (puedes elegir uno o los dos). Al terminar, una ventana te pide la contraseña y deja el servidor en marcha.</span><span lang="en">A single installer in English or Spanish, with AzulDB and AzulDB Studio (choose one or both). When it finishes, a window asks for the password and leaves the server running.</span></p>
+      <a class="btn" href="https://github.com/amatac96/AzulDBweb/releases/download/v2.0.0/AzulDB-2.0.0-x64.msi"><span lang="es">Descargar el instalador (.msi, 192 MB)</span><span lang="en">Download the installer (.msi, 192 MB)</span></a>
+      <p class="note"><span lang="es">El instalador todavía no está firmado. Si Windows muestra “Windows protegió tu PC”, da clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>.</span><span lang="en">The installer is not signed yet. If Windows shows “Windows protected your PC”, click <b>More info</b> and then <b>Run anyway</b>.</span></p>
+      <p class="hash">SHA-256 <code>5225ffffd00ce63936845bbc81ef23dc4e32df78689b168294aec2aacd26410e</code></p>
+    </article>
+    <article class="card dl reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M12 15h5"/></svg></div>
+      <h3>Linux</h3>
+      <p class="req"><span lang="es">Debian 13 (trixie) y BetoOS, 64 bits (amd64)</span><span lang="en">Debian 13 (trixie) and BetoOS, 64-bit (amd64)</span></p>
+      <p><span lang="es">En BetoOS es un solo comando:</span><span lang="en">On BetoOS it is a single command:</span></p>
+<pre class="block"><code>sudo beto install azuldb</code></pre>
+      <p><span lang="es">En Debian 13 agrega una vez los repositorios de PostgreSQL y de AzulDB (los dos firmados) e instala con apt:</span><span lang="en">On Debian 13, add PostgreSQL's and AzulDB's repositories once (both signed) and install with apt:</span></p>
+<pre class="block small"><code><span class="c"># PostgreSQL 19 (apt.postgresql.org)</span>
+sudo apt install curl ca-certificates
+sudo curl -fsSL -o /usr/share/keyrings/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+echo "deb [signed-by=/usr/share/keyrings/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt trixie-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+
+<span class="c"># AzulDB</span>
+sudo curl -fsSLo /usr/share/keyrings/azuldb-archive-keyring.gpg https://amatac96.github.io/azuldb-apt/azuldb-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/azuldb-archive-keyring.gpg] https://amatac96.github.io/azuldb-apt trixie main" | sudo tee /etc/apt/sources.list.d/azuldb.list
+
+sudo apt update
+sudo apt install azuldb
+sudo azuldb configure</code></pre>
+      <p class="note"><span lang="es">Huella de la llave de AzulDB:</span><span lang="en">AzulDB's key fingerprint:</span> <code>6CA1 6576 408A 73C3 E1CF 6716 B910 BD7A DA6E C7C2</code>. <span lang="es">También puedes</span><span lang="en">You can also</span> <a href="https://github.com/amatac96/AzulDBweb/releases/download/v2.0.0/azuldb_2.0.0_amd64.deb"><span lang="es">descargar el .deb</span><span lang="en">download the .deb</span></a> <span lang="es">(1.8 MB); el repositorio es mejor porque te trae las actualizaciones.</span><span lang="en">(1.8 MB); the repository is better because it brings you updates.</span></p>
+    </article>
+    <article class="card dl soon reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M16 3c-1.2.1-2.6.9-3.3 2-.6.9-1 2.1-.8 3.2 1.3 0 2.6-.8 3.3-1.9.7-1 1-2.2.8-3.3z"/><path d="M19.5 16.5c-.6 1.4-1.3 2.6-2.3 3.7-.8.9-1.6 1.8-2.8 1.8s-1.5-.7-2.9-.7-1.8.7-2.9.7c-1.2 0-2.1-1-2.9-1.9C3.6 17.5 2.6 13 4.4 10c.9-1.5 2.4-2.4 4-2.4 1.2 0 2.3.8 3 .8s2.1-.9 3.6-.8c.6 0 2.3.3 3.4 1.9-3 1.8-2.5 6 1.1 7z"/></svg></div>
+      <h3>macOS</h3>
+      <p class="req"><span class="pill"><span lang="es">PRÓXIMAMENTE</span><span lang="en">COMING SOON</span></span></p>
+      <p><span lang="es">Un instalador nativo para macOS, con el mismo comando <code>azuldb</code>. Mientras tanto puedes instalar AzulDB en otra computadora con Windows o Linux y conectarte desde tu Mac con cualquier cliente de PostgreSQL.</span><span lang="en">A native installer for macOS, with the same <code>azuldb</code> command. Meanwhile you can install AzulDB on another Windows or Linux computer and connect from your Mac with any PostgreSQL client.</span></p>
+    </article>
+  </div>
+</section>
+
+<section id="betoos" class="section alt">
+  <div class="two">
+    <div class="reveal">
+      <h2><span lang="es">Funciona mejor con BetoOS</span><span lang="en">Works best with BetoOS</span></h2>
+      <p class="sub"><span lang="es"><a href="https://amatac96.github.io/BetoOSweb/">BetoOS</a> es un sistema operativo de servidor para la consola, basado en Debian 13. AzulDB y BetoOS se diseñaron juntos:</span><span lang="en"><a href="https://amatac96.github.io/BetoOSweb/">BetoOS</a> is a console server operating system built on Debian 13. AzulDB and BetoOS were designed together:</span></p>
+      <ul class="checks">
+        <li><span lang="es"><b>Un comando</b> instala todo: <code>sudo beto install azuldb</code> agrega los repositorios y las llaves, instala PostgreSQL 19 y te guía en la configuración.</span><span lang="en"><b>One command</b> installs everything: <code>sudo beto install azuldb</code> adds the repositories and keys, installs PostgreSQL 19 and guides you through the setup.</span></li>
+        <li><span lang="es"><b>Respaldos cada noche</b>: <code>beto backup</code> guarda una copia de tus bases de datos en tu disco externo.</span><span lang="en"><b>Nightly backups</b>: <code>beto backup</code> saves a copy of your databases to your external disk.</span></li>
+        <li><span lang="es"><b>Firewall a la medida</b>: según el acceso que elijas (solo el equipo, red local y Tailscale, o internet), BetoOS abre el puerto justo lo necesario.</span><span lang="en"><b>A firewall that fits</b>: depending on the access you choose (this computer only, local network and Tailscale, or the internet), BetoOS opens the port just as much as needed.</span></li>
+        <li><span lang="es"><b>Seguridad al día</b>: los parches de PostgreSQL llegan con las actualizaciones automáticas, y AzulDB solo se actualiza cuando tú lo decides.</span><span lang="en"><b>Up-to-date security</b>: PostgreSQL's patches arrive with the automatic updates, and AzulDB only updates when you decide.</span></li>
+      </ul>
+      <div class="cta">
+        <a class="btn" href="https://amatac96.github.io/BetoOSweb/"><span lang="es">Conocer BetoOS</span><span lang="en">Discover BetoOS</span></a>
+      </div>
+    </div>
+    <div class="reveal">
+<pre class="block"><code><span class="c"># BetoOS</span>
+<span class="k">$</span> sudo beto install azuldb
+<span class="k">$</span> azuldb status
+  ✓ <span lang="es">En marcha y aceptando conexiones</span><span lang="en">Running and accepting connections</span>
+<span class="k">$</span> sudo azuldb sql
+azul@AzulDB=# <span class="k">select</span> version();</code></pre>
+      <p class="note"><span lang="es">¿No usas BetoOS? AzulDB funciona igual de bien en Windows y en cualquier Debian 13: mismo comando, mismos respaldos, mismas actualizaciones.</span><span lang="en">Not on BetoOS? AzulDB works just as well on Windows and on any Debian 13: same command, same backups, same updates.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="incluye" class="section">
+  <div class="head reveal">
+    <h2><span lang="es">Qué incluye hoy</span><span lang="en">What's included today</span></h2>
+    <p class="sub"><span lang="es">Todo PostgreSQL 19, sin modificar, más lo que lo hace fácil.</span><span lang="en">All of PostgreSQL 19, unmodified, plus what makes it easy.</span></p>
   </div>
   <div class="grid">
     <article class="card reveal">
       <div class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
-      <h3><span lang="es">El corazón: PostgreSQL</span><span lang="en">The core: PostgreSQL</span></h3>
-      <p><span lang="es">El motor más probado del mundo, con todo su SQL, su estabilidad y su rendimiento con millones de registros.</span><span lang="en">The most proven engine in the world, with all of its SQL, its stability and its performance with millions of rows.</span></p>
-    </article>
-    <article class="card reveal">
-      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7"/><circle cx="16.5" cy="10.5" r="1.5"/></svg></div>
-      <h3><span lang="es">Tipos mexicanos</span><span lang="en">Mexican types</span></h3>
-      <p><span lang="es">RFC, CURP, CLABE, NSS y código postal como tipos de columna, con validación del dígito verificador.</span><span lang="en">RFC, CURP, CLABE, NSS and postal code as column types, with check-digit validation.</span></p>
-    </article>
-    <article class="card reveal">
-      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h2M14 15h2"/></svg></div>
-      <h3><span lang="es">Calendario mexicano</span><span lang="en">Mexican calendar</span></h3>
-      <p><span lang="es">Días festivos oficiales, días hábiles y fechas en español, listos para usar en tus consultas.</span><span lang="en">Official holidays, business days and dates in Spanish, ready to use in your queries.</span></p>
-    </article>
-    <article class="card reveal">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="M9.5 11.5V10a2.5 2.5 0 0 1 5 0v1.5"/><rect x="8.5" y="11.5" width="7" height="5" rx="1"/></svg></div>
-      <h3><span lang="es">Protección de datos</span><span lang="en">Data protection</span></h3>
-      <p><span lang="es">Columnas marcadas como datos personales, enmascarado por rol, registro de quién consultó y copias cifradas.</span><span lang="en">Columns marked as personal data, masking by role, a log of who read what, and encrypted backups.</span></p>
-    </article>
-    <article class="card reveal">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
-      <h3><span lang="es">Calidad de datos</span><span lang="en">Data quality</span></h3>
-      <p><span lang="es">Reglas declaradas por tabla que se revisan solas y avisan cuando algo no cumple.</span><span lang="en">Rules declared per table that check themselves and alert you when something fails.</span></p>
-    </article>
-    <article class="card reveal">
-      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6c6 0 6 6 10 6M7 18c6 0 6-6 10-6"/></svg></div>
-      <h3><span lang="es">Linaje automático</span><span lang="en">Automatic lineage</span></h3>
-      <p><span lang="es">Una gráfica que muestra qué proceso llena cada tabla, sin documentarlo a mano.</span><span lang="en">A graph that shows which process fills each table, with no manual documentation.</span></p>
-    </article>
-    <article class="card reveal">
-      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6"/><path d="M18 11.2c0 4-6 3-11 6"/></svg></div>
-      <h3><span lang="es">Git para datos</span><span lang="en">Git for data</span></h3>
-      <p><span lang="es">Versiones y ramas de tus datos para probar cambios sin miedo.</span><span lang="en">Versions and branches of your data, to test changes safely.</span></p>
-    </article>
-    <article class="card reveal">
-      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/></svg></div>
-      <h3><span lang="es">Azul Studio</span><span lang="en">Azul Studio</span></h3>
-      <p><span lang="es">Un estudio de escritorio completo, con conexión propia a AzulDB.</span><span lang="en">A complete desktop studio, with its own connection to AzulDB.</span></p>
+      <h3><span lang="es">PostgreSQL 19 oficial</span><span lang="en">Official PostgreSQL 19</span></h3>
+      <p><span lang="es">El motor más probado, sin cambios: todo su SQL, su estabilidad y su rendimiento con millones de registros. Puerto 5433, para convivir con otro PostgreSQL.</span><span lang="en">The most proven engine, unchanged: all its SQL, its stability and its performance with millions of rows. Port 5433, so it can live next to another PostgreSQL.</span></p>
     </article>
     <article class="card reveal">
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></div>
       <h3><span lang="es">Instalación sencilla</span><span lang="en">Simple installation</span></h3>
-      <p><span lang="es">Un solo instalador, en inglés o en español, y un panel de control para administrarlo todo.</span><span lang="en">A single installer, in English or Spanish, and a control panel to manage everything.</span></p>
+      <p><span lang="es">En Windows, un instalador MSI con servicio, PATH y firewall. En Linux, un paquete de Debian con su servicio de systemd. Sin contraseñas por omisión.</span><span lang="en">On Windows, an MSI installer with service, PATH and firewall. On Linux, a Debian package with its systemd service. No default passwords.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/></svg></div>
+      <h3><span lang="es">AzulDB Studio</span><span lang="en">AzulDB Studio</span></h3>
+      <p><span lang="es">Una herramienta gráfica completa para Windows, basada en pgAdmin 4, en español, que se conecta sola a tu AzulDB.</span><span lang="en">A complete graphical tool for Windows, based on pgAdmin 4, in Spanish or English, that connects to your AzulDB by itself.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M12 15h5"/></svg></div>
+      <h3><span lang="es">El comando azuldb</span><span lang="en">The azuldb command</span></h3>
+      <p><span lang="es"><code>azuldb sql</code>, <code>status</code>, <code>start</code>, <code>stop</code>, <code>password</code>, <code>config</code>… el mismo en Windows y Linux.</span><span lang="en"><code>azuldb sql</code>, <code>status</code>, <code>start</code>, <code>stop</code>, <code>password</code>, <code>config</code>… the same on Windows and Linux.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><rect x="8" y="13" width="8" height="5"/></svg></div>
+      <h3><span lang="es">Respaldos</span><span lang="en">Backups</span></h3>
+      <p><span lang="es"><code>azuldb backup</code> y <code>restore</code>, una copia antes de cada actualización y respaldos automáticos para scripts que se rotan solos.</span><span lang="en"><code>azuldb backup</code> and <code>restore</code>, a copy before every update and automatic backups for scripts that rotate themselves.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg></div>
+      <h3><span lang="es">Actualizaciones a tu ritmo</span><span lang="en">Updates at your pace</span></h3>
+      <p><span lang="es"><code>azuldb update</code> te dice qué cambia y te pregunta antes. Nada se actualiza solo y tus datos se conservan.</span><span lang="en"><code>azuldb update</code> tells you what changes and asks first. Nothing updates by itself and your data is kept.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
+      <h3><span lang="es">Acceso seguro</span><span lang="en">Secure access</span></h3>
+      <p><span lang="es">Solo este equipo, red local y Tailscale (recomendado), o internet con SSL obligatorio y contraseña fuerte.</span><span lang="en">This computer only, local network and Tailscale (recommended), or the internet with mandatory SSL and a strong password.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2c0 4-2.5 7-5 8"/><path d="M6 9c1.5 2.5 4 4 6 4.5"/><path d="m13 21 4-10 4 10M14.5 17.5h5"/></svg></div>
+      <h3><span lang="es">En español de verdad</span><span lang="en">Truly in Spanish</span></h3>
+      <p><span lang="es">El instalador, el comando y hasta los errores de PostgreSQL en español; acentos y ñ ordenados como en México.</span><span lang="en">The installer, the command and even PostgreSQL's errors in Spanish; accents and ñ sorted as in Mexico.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h3><span lang="es">Desinstalar sin sustos</span><span lang="en">Uninstall without surprises</span></h3>
+      <p><span lang="es">Al desinstalar eliges: conservar tus datos o borrar todo. Nada queda escondido.</span><span lang="en">When uninstalling you choose: keep your data or delete everything. Nothing is left hidden.</span></p>
+    </article>
+  </div>
+</section>
+
+<section id="que-viene" class="section alt">
+  <div class="head reveal">
+    <h2><span lang="es">Qué viene</span><span lang="en">What's coming</span></h2>
+    <p class="sub"><span lang="es">Lo que estamos construyendo. Llegará con <code>azuldb update</code>, sin reinstalar.</span><span lang="en">What we are building. It will arrive with <code>azuldb update</code>, without reinstalling.</span></p>
+  </div>
+  <div class="grid">
+    <article class="card reveal soon">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M16 3c-1.2.1-2.6.9-3.3 2-.6.9-1 2.1-.8 3.2 1.3 0 2.6-.8 3.3-1.9.7-1 1-2.2.8-3.3z"/><path d="M19.5 16.5c-.6 1.4-1.3 2.6-2.3 3.7-.8.9-1.6 1.8-2.8 1.8s-1.5-.7-2.9-.7-1.8.7-2.9.7c-1.2 0-2.1-1-2.9-1.9C3.6 17.5 2.6 13 4.4 10c.9-1.5 2.4-2.4 4-2.4 1.2 0 2.3.8 3 .8s2.1-.9 3.6-.8c.6 0 2.3.3 3.4 1.9-3 1.8-2.5 6 1.1 7z"/></svg></div>
+      <h3><span lang="es">macOS</span><span lang="en">macOS</span></h3>
+      <p><span lang="es">Instalador nativo para Mac, con el mismo comando y los mismos respaldos.</span><span lang="en">A native Mac installer, with the same command and the same backups.</span></p>
+    </article>
+    <article class="card reveal soon">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+      <h3><span lang="es">Panel de control y Studio web</span><span lang="en">Control panel and web Studio</span></h3>
+      <p><span lang="es">Administrar el servidor desde AzulDB Studio, y Studio en el navegador para servidores Linux.</span><span lang="en">Manage the server from AzulDB Studio, and Studio in the browser for Linux servers.</span></p>
+    </article>
+    <article class="card reveal soon">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7"/><circle cx="16.5" cy="10.5" r="1.5"/></svg></div>
+      <h3><span lang="es">Tipos mexicanos</span><span lang="en">Mexican types</span></h3>
+      <p><span lang="es">RFC, CURP, CLABE, NSS y código postal como tipos de columna, con validación del dígito verificador.</span><span lang="en">RFC, CURP, CLABE, NSS and postal code as column types, with check-digit validation.</span></p>
+    </article>
+    <article class="card reveal soon">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h2M14 15h2"/></svg></div>
+      <h3><span lang="es">Calendario mexicano</span><span lang="en">Mexican calendar</span></h3>
+      <p><span lang="es">Días festivos oficiales, días hábiles y fechas en español, listos para tus consultas.</span><span lang="en">Official holidays, business days and dates in Spanish, ready for your queries.</span></p>
+    </article>
+    <article class="card reveal soon">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="M9.5 11.5V10a2.5 2.5 0 0 1 5 0v1.5"/><rect x="8.5" y="11.5" width="7" height="5" rx="1"/></svg></div>
+      <h3><span lang="es">Protección de datos personales</span><span lang="en">Personal data protection</span></h3>
+      <p><span lang="es">Columnas marcadas como datos personales, enmascarado por rol, registro de quién consultó y respaldos cifrados.</span><span lang="en">Columns marked as personal data, masking by role, a log of who read what, and encrypted backups.</span></p>
+    </article>
+    <article class="card reveal soon">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+      <h3><span lang="es">Calidad de datos y linaje</span><span lang="en">Data quality and lineage</span></h3>
+      <p><span lang="es">Reglas por tabla que se revisan solas y una gráfica de dónde viene cada dato.</span><span lang="en">Per-table rules that check themselves and a graph of where each piece of data comes from.</span></p>
+    </article>
+    <article class="card reveal soon">
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/><path d="M12 6v4M12 14v4"/></svg></div>
+      <h3><span lang="es">Cambios entre ambientes</span><span lang="en">Changes across environments</span></h3>
+      <p><span lang="es">Detecta los cambios en dev y los lleva a qa, stg y prod con aprobaciones y permisos, sin herramientas extra.</span><span lang="en">Detects changes in dev and promotes them to qa, stg and prod with approvals and permissions, with no extra tools.</span></p>
+    </article>
+    <article class="card reveal soon">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg></div>
+      <h3><span lang="es">Nuevas versiones de PostgreSQL</span><span lang="en">New PostgreSQL versions</span></h3>
+      <p><span lang="es">Pasar tus datos a la siguiente versión mayor de PostgreSQL con un comando, con respaldo y regreso.</span><span lang="en">Move your data to the next major PostgreSQL version with one command, with a backup and a way back.</span></p>
+    </article>
+  </div>
+</section>
+
+<section id="estado" class="section">
+  <div class="head reveal">
+    <h2><span lang="es">Estado del proyecto</span><span lang="en">Project status</span></h2>
+  </div>
+  <div class="status">
+    <div class="status-main reveal">
+      <img class="status-icon" src="assets/azuldb-icon.svg" alt="">
+      <span class="pill big"><span lang="es">BETA PÚBLICA</span><span lang="en">PUBLIC BETA</span></span>
+      <p><span lang="es">AzulDB 2.0 tiene a PostgreSQL como corazón y ya se puede usar. Durante la beta puede haber errores: haz respaldos, pruébalo antes de llevarlo a producción y cuéntanos lo que encuentres por Discord.</span><span lang="en">AzulDB 2.0 has PostgreSQL at its heart and is ready to use. During the beta there may be bugs: make backups, test it before taking it to production and tell us what you find on Discord.</span></p>
+    </div>
+    <ul class="roadmap">
+      <li class="done reveal"><span lang="es">PostgreSQL 19, instalador y servicio para Windows</span><span lang="en">PostgreSQL 19, installer and service for Windows</span></li>
+      <li class="done reveal">AzulDB Studio</li>
+      <li class="done reveal"><span lang="es">Respaldos y actualizaciones</span><span lang="en">Backups and updates</span></li>
+      <li class="done reveal"><span lang="es">Linux: Debian 13 y BetoOS</span><span lang="en">Linux: Debian 13 and BetoOS</span></li>
+      <li class="next reveal">macOS</li>
+      <li class="next reveal"><span lang="es">Panel de control y Studio web</span><span lang="en">Control panel and web Studio</span></li>
+      <li class="next reveal"><span lang="es">Tipos mexicanos y calendario mexicano</span><span lang="en">Mexican types and the Mexican calendar</span></li>
+      <li class="next reveal"><span lang="es">Protección de datos personales</span><span lang="en">Personal data protection</span></li>
+      <li class="next reveal"><span lang="es">Calidad de datos y linaje</span><span lang="en">Data quality and lineage</span></li>
+      <li class="next reveal"><span lang="es">Cambios entre ambientes</span><span lang="en">Changes across environments</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="manuales" class="section alt">
+  <div class="head reveal">
+    <h2><span lang="es">Manuales</span><span lang="en">Manuals</span></h2>
+    <p class="sub"><span lang="es">Todo explicado paso a paso. También se instalan con AzulDB.</span><span lang="en">Everything explained step by step. They are also installed with AzulDB.</span></p>
+  </div>
+  <div class="dl-grid two-col">
+    <article class="card reveal">
+      <h3>AzulDB</h3>
+      <p><span lang="es">Instalar, configurar, conectarte, respaldos, actualizaciones, acceso por red y Linux.</span><span lang="en">Install, set up, connect, backups, updates, network access and Linux.</span></p>
+      <div class="cta"><a class="btn-outline" href="docs/azuldb-manual.es.html">Español</a><a class="btn-outline" href="docs/azuldb-manual.en.html">English</a></div>
+    </article>
+    <article class="card reveal">
+      <h3>AzulDB Studio</h3>
+      <p><span lang="es">La herramienta gráfica: conexiones, consultas, tablas, respaldos y más.</span><span lang="en">The graphical tool: connections, queries, tables, backups and more.</span></p>
+      <div class="cta"><a class="btn-outline" href="docs/azuldb-studio-manual.es.html">Español</a><a class="btn-outline" href="docs/azuldb-studio-manual.en.html">English</a></div>
     </article>
   </div>
 </section>
@@ -185,34 +350,12 @@
   </div>
 </section>
 
-<section id="estado" class="section">
-  <div class="head reveal">
-    <h2><span lang="es">Estado del proyecto</span><span lang="en">Project status</span></h2>
-  </div>
-  <div class="status">
-    <div class="status-main reveal">
-      <img class="status-icon" src="assets/azuldb-icon.svg" alt="">
-      <span class="pill big"><span lang="es">EN CONSTRUCCIÓN</span><span lang="en">UNDER CONSTRUCTION</span></span>
-      <p><span lang="es">La primera versión de AzulDB tenía un motor propio. Para ofrecer la estabilidad que exigen millones de registros, la nueva AzulDB tiene a PostgreSQL como corazón. Cuando esté lista, tendrá instaladores para Windows, Linux y macOS, y documentación completa en español e inglés.</span><span lang="en">The first version of AzulDB had its own engine. To offer the stability that millions of rows demand, the new AzulDB has PostgreSQL at its heart. When it is ready, it will have installers for Windows, Linux and macOS, and full documentation in English and Spanish.</span></p>
-    </div>
-    <ul class="roadmap">
-      <li class="next reveal"><span lang="es">El corazón: PostgreSQL, instalador y servicio</span><span lang="en">The core: PostgreSQL, installer and service</span></li>
-      <li class="next reveal"><span lang="es">Panel de control</span><span lang="en">Control panel</span></li>
-      <li class="next reveal"><span lang="es">Tipos mexicanos y calendario mexicano</span><span lang="en">Mexican types and the Mexican calendar</span></li>
-      <li class="next reveal"><span lang="es">Protección de datos personales</span><span lang="en">Personal data protection</span></li>
-      <li class="next reveal"><span lang="es">Calidad de datos y linaje</span><span lang="en">Data quality and lineage</span></li>
-      <li class="next reveal"><span lang="es">Git para datos</span><span lang="en">Git for data</span></li>
-      <li class="next reveal">Azul Studio</li>
-    </ul>
-  </div>
-</section>
-
 <section id="contacto" class="section">
   <div class="contact reveal">
     <svg class="discord" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.8a13.7 13.7 0 0 0-.63 1.3 18.4 18.4 0 0 0-5.5 0 13 13 0 0 0-.64-1.3 19.7 19.7 0 0 0-4.93 1.53C.6 9.05-.25 13.6.17 18.1a19.9 19.9 0 0 0 6.03 3.05c.49-.67.92-1.38 1.3-2.12a12.9 12.9 0 0 1-2.04-.98l.5-.39a14.2 14.2 0 0 0 12.1 0l.5.39c-.65.39-1.33.71-2.05.98.38.74.82 1.45 1.3 2.12a19.8 19.8 0 0 0 6.04-3.05c.5-5.2-.84-9.72-3.53-13.73ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.2 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.2 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg>
     <div class="contact-text">
       <h2><span lang="es">¿Dudas o quieres saber más?</span><span lang="en">Questions or want to know more?</span></h2>
-      <p><span lang="es">Escríbeme por Discord para preguntas, información o para seguir el avance de AzulDB.</span><span lang="en">Message me on Discord for questions, information or to follow AzulDB's progress.</span></p>
+      <p><span lang="es">Escríbeme por Discord para preguntas, para reportar errores de la beta o para seguir el avance de AzulDB.</span><span lang="en">Message me on Discord for questions, to report beta bugs or to follow AzulDB's progress.</span></p>
     </div>
     <button class="discord-btn" id="discord-btn" type="button" data-user="amatacx">
       <span class="user">amatacx</span>
@@ -227,7 +370,7 @@
 <footer class="footer">
   <img class="logo logo-light" src="assets/azuldb-logo.svg" alt="AzulDB">
   <img class="logo logo-dark" src="assets/azuldb-logo-on-dark.svg" alt="AzulDB">
-  <span>© 2026 AzulDB · <span lang="es">Software propietario</span><span lang="en">Proprietary software</span></span>
+  <span>© 2026 amatac96 · AzulDB · <span lang="es">Software propietario</span><span lang="en">Proprietary software</span> · <span lang="es">Basado en PostgreSQL</span><span lang="en">Based on PostgreSQL</span></span>
   <a class="foot-discord" href="#contacto">Discord: amatacx</a>
 </footer>
 

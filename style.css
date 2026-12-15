@@ -257,7 +257,28 @@ p code { background: var(--accent-soft); color: var(--accent); padding: .05em .3
   padding: 2rem 1rem 2.5rem; color: var(--ink-3); font-size: .9rem; border-top: 1px solid var(--border); }
 .footer .logo { height: 26px; }
 
+/* Downloads */
+.dl-grid { display: grid; grid-template-columns: 1fr 1.7fr .85fr; gap: 1.1rem; align-items: start; }
+.dl-grid.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card.dl { display: flex; flex-direction: column; gap: .75rem; min-width: 0; }
+.card.dl h3, .dl-grid .card h3 { margin: 0; }
+.card .req { color: var(--ink); font-weight: 600; font-size: .9rem; }
+.card .note, .two .note { font-size: .84rem; color: var(--ink-3); }
+.card .hash { font-size: .75rem; color: var(--ink-3); overflow-wrap: anywhere; }
+.card .hash code, .card .note code { overflow-wrap: anywhere; }
+.card .btn { align-self: flex-start; }
+.card.soon { opacity: .85; border-style: dashed; }
+.block { overflow-x: auto; margin: 0; }
+.block.small { font-size: .72rem; line-height: 1.55; }
+.dl-grid .cta { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .9rem; }
+.checks { list-style: none; padding: 0; margin: 1.2rem 0; display: grid; gap: .8rem; }
+.checks li { position: relative; padding-left: 1.7rem; color: var(--ink-2); }
+.checks li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 700; }
+.checks b { color: var(--ink); }
+.sub a, .note a { color: var(--accent); }
+
 @media (max-width: 960px) {
+  .dl-grid, .dl-grid.two-col { grid-template-columns: minmax(0, 1fr); }
   .hero, .two, .status { grid-template-columns: minmax(0, 1fr); }
   .grid, .steps, .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .links { display: none; }

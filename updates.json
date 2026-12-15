@@ -1,0 +1,23 @@
+{
+  "product": "AzulDB",
+  "version": "2.0.0",
+  "released": "2026-12-15",
+  "postgres": "19.0",
+  "notes": {
+    "es": [
+      "Primera versión pública (beta) de AzulDB con PostgreSQL 19 como corazón.",
+      "Instalador MSI para Windows con AzulDB Studio, y paquete para Debian 13 y BetoOS."
+    ],
+    "en": [
+      "First public (beta) release of AzulDB, with PostgreSQL 19 at its heart.",
+      "MSI installer for Windows with AzulDB Studio, and a package for Debian 13 and BetoOS."
+    ]
+  },
+  "packages": {
+    "windows-amd64": {
+      "url": "https://github.com/amatac96/AzulDBweb/releases/download/v2.0.0/AzulDB-2.0.0-x64.msi",
+      "sha256": "5225ffffd00ce63936845bbc81ef23dc4e32df78689b168294aec2aacd26410e",
+      "size": 201318544
+    }
+  }
+}

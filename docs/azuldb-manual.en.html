@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AzulDB Manual 2.0.0</title>
+<style>
+:root {
+  --primary: #2563EB;
+  --navy: #0B1B3F;
+  --accent: #60A5FA;
+  --soft: #DBEAFE;
+  --softer: #EFF6FF;
+  --bg: #FFFFFF;
+  --bg-alt: #F8FAFC;
+  --text: #1E293B;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --code-bg: #F1F5F9;
+  --link: #1D4ED8;
+  --tip-bg: #EFF6FF;
+  --tip-border: #2563EB;
+  --warn-bg: #FFF7ED;
+  --warn-border: #EA580C;
+  --note-bg: #F8FAFC;
+  --note-border: #94A3B8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F172A;
+    --bg-alt: #111C33;
+    --text: #E2E8F0;
+    --muted: #94A3B8;
+    --border: #1E293B;
+    --code-bg: #162036;
+    --link: #93C5FD;
+    --soft: #1E3A8A;
+    --softer: #13213F;
+    --tip-bg: #13213F;
+    --tip-border: #60A5FA;
+    --warn-bg: #2A1A0E;
+    --warn-border: #FB923C;
+    --note-bg: #141E33;
+    --note-border: #64748B;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Header */
+.site-header {
+  background: linear-gradient(135deg, var(--softer) 0%, var(--soft) 100%);
+  border-bottom: 1px solid var(--border);
+}
+@media (prefers-color-scheme: dark) {
+  .site-header { background: linear-gradient(135deg, #0B1B3F 0%, #0F172A 100%); }
+}
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+.logo svg { display: block; width: 210px; height: auto; }
+.logo .on-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  .logo .on-light { display: none; }
+  .logo .on-dark { display: block; }
+}
+.header-text h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--navy);
+  font-weight: 700;
+}
+@media (prefers-color-scheme: dark) { .header-text h1 { color: #FFFFFF; } }
+.version {
+  display: inline-block;
+  margin-top: .45rem;
+  padding: .15rem .7rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+/* Layout */
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 820px);
+  gap: 3rem;
+  justify-content: center;
+}
+.toc {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 2rem 0 2rem;
+  font-size: .92rem;
+}
+.toc h2 {
+  margin: 0 0 .6rem;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+.toc li { counter-increment: toc; }
+.toc a {
+  display: block;
+  padding: .3rem .6rem;
+  border-left: 2px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+.toc a::before {
+  content: counter(toc) ".";
+  display: inline-block;
+  min-width: 1.7em;
+  color: var(--muted);
+}
+.toc a:hover { border-left-color: var(--primary); color: var(--primary); background: var(--softer); }
+@media (prefers-color-scheme: dark) { .toc a:hover { color: var(--accent); } }
+
+main { padding: 1.5rem 0 4rem; min-width: 0; }
+main > p.intro { font-size: 1.07rem; color: var(--muted); }
+
+section { padding-top: .5rem; }
+section + section { border-top: 1px solid var(--border); margin-top: 2.5rem; }
+h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 1.6rem 0 .8rem;
+  color: var(--navy);
+}
+@media (prefers-color-scheme: dark) { h2 { color: #FFFFFF; } }
+h2 .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  margin-right: .6rem;
+  padding: 0 .4rem;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 1rem;
+  vertical-align: .15em;
+}
+h2 a.anchor, h3 a.anchor { color: inherit; text-decoration: none; }
+h2 a.anchor:hover::after, h3 a.anchor:hover::after { content: " #"; color: var(--accent); }
+h3 { font-size: 1.15rem; margin: 1.6rem 0 .5rem; }
+p, ul, ol, table, pre, .callout, dl { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.5rem; }
+li { margin: .25rem 0; }
+li > ul, li > ol { margin: .25rem 0; }
+
+/* Code */
+code, pre, kbd {
+  font-family: Consolas, "JetBrains Mono", monospace;
+  font-size: .9em;
+}
+code {
+  background: var(--code-bg);
+  padding: .1em .35em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: .85rem 1rem;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .88rem; overflow-wrap: normal; }
+.c { color: var(--muted); }
+kbd {
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: .05em .4em;
+  background: var(--bg-alt);
+}
+.ui { font-weight: 600; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { border: 1px solid var(--border); padding: .5rem .7rem; text-align: left; vertical-align: top; }
+th { background: var(--softer); font-weight: 600; }
+tbody tr:nth-child(even) td { background: var(--bg-alt); }
+.table-wrap { overflow-x: auto; margin-bottom: 1rem; }
+.table-wrap table { margin: 0; }
+
+/* Callouts */
+.callout {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--note-border);
+  background: var(--note-bg);
+  border-radius: 6px;
+  padding: .75rem 1rem;
+}
+.callout > :last-child { margin-bottom: 0; }
+.callout .label { display: block; font-weight: 700; margin-bottom: .2rem; }
+.callout.tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+.callout.tip .label { color: var(--primary); }
+@media (prefers-color-scheme: dark) { .callout.tip .label { color: var(--accent); } }
+.callout.warn { border-left-color: var(--warn-border); background: var(--warn-bg); }
+.callout.warn .label { color: var(--warn-border); }
+
+/* Steps */
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.6rem;
+  margin: .7rem 0;
+}
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: .05rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (prefers-color-scheme: dark) { ol.steps > li::before { color: #FFFFFF; } }
+
+dl.glossary dt { font-weight: 700; margin-top: .8rem; }
+dl.glossary dd { margin: .15rem 0 0 0; padding-left: 1rem; border-left: 2px solid var(--soft); }
+
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+  padding-top: 1rem;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+/* Narrow screens: the table of contents goes on top */
+@media (max-width: 960px) {
+  .layout { display: block; }
+  .toc {
+    position: static;
+    max-height: none;
+    margin-top: 1.5rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-alt);
+  }
+  .toc ol { columns: 2; column-gap: 1.5rem; }
+  .toc a { border-left: none; padding: .2rem 0; }
+  .toc a:hover { background: none; }
+}
+@media (max-width: 560px) {
+  .toc ol { columns: 1; }
+  .header-inner { gap: 1rem; }
+  .logo svg { width: 170px; }
+  .header-text h1 { font-size: 1.55rem; }
+}
+
+/* Print */
+@media print {
+  :root {
+    --bg: #FFFFFF; --bg-alt: #FFFFFF; --text: #000000; --muted: #333333;
+    --border: #BBBBBB; --code-bg: #F3F4F6; --link: #000000;
+  }
+  body { font-size: 11pt; }
+  .toc { display: none; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .site-header { background: none; border-bottom: 2px solid #000000; }
+  .logo .on-light { display: block !important; }
+  .logo .on-dark { display: none !important; }
+  .version { background: none; color: #000000; border: 1px solid #000000; }
+  h2 { page-break-after: avoid; color: #000000; }
+  h2 .num { background: none; color: #000000; border: 1px solid #000000; }
+  pre, table, .callout { page-break-inside: avoid; }
+  a { text-decoration: none; }
+  section + section { border-top: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo"><svg class="on-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604.8 210" role="img" aria-label="AzulDB">
+<title>AzulDB</title>
+<g transform="scale(1.05)">
+<defs>
+<mask id="cut-light" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+<rect width="200" height="200" fill="#FFFFFF"/>
+<path d="M40 112 A60 18 0 0 0 160 112" fill="none" stroke="#000000" stroke-width="5"/>
+<path d="M40 142 A60 18 0 0 0 160 142" fill="none" stroke="#000000" stroke-width="5"/>
+<ellipse cx="100" cy="50" rx="60" ry="18" fill="none" stroke="#000000" stroke-width="3"/>
+</mask>
+</defs>
+<g mask="url(#cut-light)">
+<path d="M40 50 L40 170 A60 18 0 0 0 160 170 L160 50 Z" fill="#2563EB"/>
+<ellipse cx="100" cy="50" rx="60" ry="18" fill="#60A5FA"/>
+</g>
+<path d="M54 46 C26 42 14 76 18 106 C20 124 34 130 46 120 C40 100 42 74 54 46 Z" fill="#1E3A8A"/>
+<path d="M146 46 C174 42 186 76 182 106 C180 124 166 130 154 120 C160 100 158 74 146 46 Z" fill="#1E3A8A"/>
+<circle cx="77" cy="80" r="9.5" fill="#0B1B3F"/>
+<circle cx="123" cy="80" r="9.5" fill="#0B1B3F"/>
+<circle cx="80.5" cy="76.5" r="3.2" fill="#FFFFFF"/>
+<circle cx="126.5" cy="76.5" r="3.2" fill="#FFFFFF"/>
+<ellipse cx="100" cy="101" rx="24" ry="13" fill="#DBEAFE"/>
+<path d="M91 105 C91 121 95 126 100 126 C105 126 109 121 109 105 Z" fill="#F472B6"/>
+<ellipse cx="100" cy="95" rx="8" ry="5.5" fill="#0B1B3F"/>
+</g>
+<path fill="#0B1B3F" d="M248.6 142.96 267.216 67.04H286.976L305.8 142.96H289.888L286.248 125.80000000000001H268.152L264.512 142.96ZM270.752 113.32000000000001H283.544L279.904 95.01600000000002Q279.176 91.06400000000001 278.39599999999996 87.16400000000002Q277.616 83.26400000000001 277.2 81.08000000000001Q276.784 83.26400000000001 276.108 87.11200000000001Q275.432 90.96000000000001 274.6 94.912Z M312.55999999999995 142.96V129.44L340.84799999999996 99.28H313.59999999999997V85.76000000000002H359.256V99.28L330.96799999999996 129.44H360.4V142.96Z M395.75999999999993 144.0Q384.21599999999995 144.0 377.71599999999995 137.76Q371.21599999999995 131.52 371.21599999999995 120.70400000000001V85.76000000000002H386.8159999999999V120.60000000000001Q386.8159999999999 130.48000000000002 395.75999999999993 130.48000000000002Q400.02399999999994 130.48000000000002 402.3639999999999 127.93200000000002Q404.70399999999995 125.38400000000001 404.70399999999995 120.60000000000001V85.76000000000002H420.304V120.70400000000001Q420.304 131.624 413.75199999999995 137.812Q407.19999999999993 144.0 395.75999999999993 144.0Z M464.9199999999999 142.96Q458.8879999999999 142.96 454.3119999999999 140.412Q449.73599999999993 137.864 447.18799999999993 133.288Q444.63999999999993 128.71200000000002 444.63999999999993 122.68V81.08000000000001H426.43999999999994V67.04H460.2399999999999V122.16000000000001Q460.2399999999999 125.17600000000002 461.9559999999999 127.04800000000002Q463.6719999999999 128.92000000000002 466.4799999999999 128.92000000000002H482.5999999999999V142.96Z"/>
+<path fill="#2563EB" d="M489.6719999999999 142.96V67.04H514.3199999999999Q522.2239999999999 67.04 528.0999999999999 70.05600000000001Q533.9759999999999 73.07200000000002 537.252 78.53200000000001Q540.5279999999999 83.99200000000002 540.5279999999999 91.376V118.52000000000001Q540.5279999999999 125.80000000000001 537.252 131.312Q533.9759999999999 136.824 528.0999999999999 139.892Q522.2239999999999 142.96 514.3199999999999 142.96ZM505.2719999999999 128.92000000000002H514.3199999999999Q518.9999999999999 128.92000000000002 521.9639999999999 126.00800000000001Q524.9279999999999 123.096 524.9279999999999 118.52000000000001V91.376Q524.9279999999999 86.80000000000001 521.9639999999999 83.94000000000001Q518.9999999999999 81.08000000000001 514.3199999999999 81.08000000000001H505.2719999999999Z M549.2639999999999 142.96V67.04H573.7039999999998Q581.2959999999998 67.04 586.9639999999998 69.48400000000001Q592.6319999999998 71.92800000000001 595.8039999999999 76.29600000000002Q598.9759999999999 80.66400000000002 598.9759999999999 86.59200000000001Q598.9759999999999 93.04000000000002 595.4399999999998 97.35600000000002Q591.9039999999999 101.67200000000001 586.2879999999999 102.50400000000002V102.71200000000002Q590.5519999999999 103.12800000000001 593.8279999999999 105.67600000000002Q597.1039999999998 108.22400000000002 598.9239999999999 112.17600000000002Q600.7439999999999 116.12800000000001 600.7439999999999 121.016Q600.7439999999999 127.56800000000001 597.4679999999998 132.508Q594.1919999999999 137.448 588.3159999999998 140.204Q582.4399999999998 142.96 574.6399999999999 142.96ZM564.3439999999998 97.61600000000001H573.4959999999999Q578.0719999999999 97.61600000000001 580.6719999999998 95.17200000000001Q583.2719999999998 92.72800000000001 583.2719999999998 88.56800000000001Q583.2719999999998 84.304 580.6719999999998 81.964Q578.0719999999999 79.62400000000001 573.4959999999999 79.62400000000001H564.3439999999998ZM564.3439999999998 130.376H574.1199999999999Q579.2159999999999 130.376 582.1279999999999 127.672Q585.0399999999998 124.968 585.0399999999998 120.18400000000001Q585.0399999999998 115.4 582.1279999999999 112.644Q579.2159999999999 109.888 574.1199999999999 109.888H564.3439999999998Z"/>
+</svg>
+<svg class="on-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604.8 210" role="img" aria-label="AzulDB">
+<title>AzulDB</title>
+<g transform="scale(1.05)">
+<defs>
+<mask id="cut-dark" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+<rect width="200" height="200" fill="#FFFFFF"/>
+<path d="M40 112 A60 18 0 0 0 160 112" fill="none" stroke="#000000" stroke-width="5"/>
+<path d="M40 142 A60 18 0 0 0 160 142" fill="none" stroke="#000000" stroke-width="5"/>
+<ellipse cx="100" cy="50" rx="60" ry="18" fill="none" stroke="#000000" stroke-width="3"/>
+</mask>
+</defs>
+<g mask="url(#cut-dark)">
+<path d="M40 50 L40 170 A60 18 0 0 0 160 170 L160 50 Z" fill="#2563EB"/>
+<ellipse cx="100" cy="50" rx="60" ry="18" fill="#60A5FA"/>
+</g>
+<path d="M54 46 C26 42 14 76 18 106 C20 124 34 130 46 120 C40 100 42 74 54 46 Z" fill="#93C5FD"/>
+<path d="M146 46 C174 42 186 76 182 106 C180 124 166 130 154 120 C160 100 158 74 146 46 Z" fill="#93C5FD"/>
+<circle cx="77" cy="80" r="9.5" fill="#0B1B3F"/>
+<circle cx="123" cy="80" r="9.5" fill="#0B1B3F"/>
+<circle cx="80.5" cy="76.5" r="3.2" fill="#FFFFFF"/>
+<circle cx="126.5" cy="76.5" r="3.2" fill="#FFFFFF"/>
+<ellipse cx="100" cy="101" rx="24" ry="13" fill="#DBEAFE"/>
+<path d="M91 105 C91 121 95 126 100 126 C105 126 109 121 109 105 Z" fill="#F472B6"/>
+<ellipse cx="100" cy="95" rx="8" ry="5.5" fill="#0B1B3F"/>
+</g>
+<path fill="#FFFFFF" d="M248.6 142.96 267.216 67.04H286.976L305.8 142.96H289.888L286.248 125.80000000000001H268.152L264.512 142.96ZM270.752 113.32000000000001H283.544L279.904 95.01600000000002Q279.176 91.06400000000001 278.39599999999996 87.16400000000002Q277.616 83.26400000000001 277.2 81.08000000000001Q276.784 83.26400000000001 276.108 87.11200000000001Q275.432 90.96000000000001 274.6 94.912Z M312.55999999999995 142.96V129.44L340.84799999999996 99.28H313.59999999999997V85.76000000000002H359.256V99.28L330.96799999999996 129.44H360.4V142.96Z M395.75999999999993 144.0Q384.21599999999995 144.0 377.71599999999995 137.76Q371.21599999999995 131.52 371.21599999999995 120.70400000000001V85.76000000000002H386.8159999999999V120.60000000000001Q386.8159999999999 130.48000000000002 395.75999999999993 130.48000000000002Q400.02399999999994 130.48000000000002 402.3639999999999 127.93200000000002Q404.70399999999995 125.38400000000001 404.70399999999995 120.60000000000001V85.76000000000002H420.304V120.70400000000001Q420.304 131.624 413.75199999999995 137.812Q407.19999999999993 144.0 395.75999999999993 144.0Z M464.9199999999999 142.96Q458.8879999999999 142.96 454.3119999999999 140.412Q449.73599999999993 137.864 447.18799999999993 133.288Q444.63999999999993 128.71200000000002 444.63999999999993 122.68V81.08000000000001H426.43999999999994V67.04H460.2399999999999V122.16000000000001Q460.2399999999999 125.17600000000002 461.9559999999999 127.04800000000002Q463.6719999999999 128.92000000000002 466.4799999999999 128.92000000000002H482.5999999999999V142.96Z"/>
+<path fill="#60A5FA" d="M489.6719999999999 142.96V67.04H514.3199999999999Q522.2239999999999 67.04 528.0999999999999 70.05600000000001Q533.9759999999999 73.07200000000002 537.252 78.53200000000001Q540.5279999999999 83.99200000000002 540.5279999999999 91.376V118.52000000000001Q540.5279999999999 125.80000000000001 537.252 131.312Q533.9759999999999 136.824 528.0999999999999 139.892Q522.2239999999999 142.96 514.3199999999999 142.96ZM505.2719999999999 128.92000000000002H514.3199999999999Q518.9999999999999 128.92000000000002 521.9639999999999 126.00800000000001Q524.9279999999999 123.096 524.9279999999999 118.52000000000001V91.376Q524.9279999999999 86.80000000000001 521.9639999999999 83.94000000000001Q518.9999999999999 81.08000000000001 514.3199999999999 81.08000000000001H505.2719999999999Z M549.2639999999999 142.96V67.04H573.7039999999998Q581.2959999999998 67.04 586.9639999999998 69.48400000000001Q592.6319999999998 71.92800000000001 595.8039999999999 76.29600000000002Q598.9759999999999 80.66400000000002 598.9759999999999 86.59200000000001Q598.9759999999999 93.04000000000002 595.4399999999998 97.35600000000002Q591.9039999999999 101.67200000000001 586.2879999999999 102.50400000000002V102.71200000000002Q590.5519999999999 103.12800000000001 593.8279999999999 105.67600000000002Q597.1039999999998 108.22400000000002 598.9239999999999 112.17600000000002Q600.7439999999999 116.12800000000001 600.7439999999999 121.016Q600.7439999999999 127.56800000000001 597.4679999999998 132.508Q594.1919999999999 137.448 588.3159999999998 140.204Q582.4399999999998 142.96 574.6399999999999 142.96ZM564.3439999999998 97.61600000000001H573.4959999999999Q578.0719999999999 97.61600000000001 580.6719999999998 95.17200000000001Q583.2719999999998 92.72800000000001 583.2719999999998 88.56800000000001Q583.2719999999998 84.304 580.6719999999998 81.964Q578.0719999999999 79.62400000000001 573.4959999999999 79.62400000000001H564.3439999999998ZM564.3439999999998 130.376H574.1199999999999Q579.2159999999999 130.376 582.1279999999999 127.672Q585.0399999999998 124.968 585.0399999999998 120.18400000000001Q585.0399999999998 115.4 582.1279999999999 112.644Q579.2159999999999 109.888 574.1199999999999 109.888H564.3439999999998Z"/>
+</svg></div>
+    <div class="header-text">
+      <h1>AzulDB Manual</h1>
+      <span class="version">AzulDB 2.0.0 · PostgreSQL 19.0</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+<nav class="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#what-is">What is AzulDB</a></li>
+    <li><a href="#install">Installing AzulDB</a></li>
+    <li><a href="#configure">Configuring AzulDB</a></li>
+    <li><a href="#start-menu">The Start menu</a></li>
+    <li><a href="#console">The SQL console</a></li>
+    <li><a href="#databases-users">Databases and users</a></li>
+    <li><a href="#connect">Connecting from your apps</a></li>
+    <li><a href="#command">The azuldb command</a></li>
+    <li><a href="#change">Changing settings</a></li>
+    <li><a href="#network">Network access and firewall</a></li>
+    <li><a href="#backups">Backups</a></li>
+    <li><a href="#locations">Where things are</a></li>
+    <li><a href="#update">Updating AzulDB</a></li>
+    <li><a href="#uninstall">Uninstalling AzulDB</a></li>
+    <li><a href="#linux">AzulDB on Linux (Debian 13 and BetoOS)</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<p class="intro">This manual shows you how to install AzulDB on Windows (and on Linux, in <a href="#linux">section 15</a>), get it running in a few minutes, and use it every day: connecting, creating your own databases, backing up your data, and solving the most common problems.</p>
+
+<!-- 1 -->
+<section id="what-is">
+<h2><a class="anchor" href="#what-is"><span class="num">1</span>What is AzulDB</a></h2>
+<p>AzulDB is a database server for Windows built on <strong>PostgreSQL 19.0</strong>. A simple setup wizard, in English or Spanish, installs it in a couple of minutes as a Windows service that starts automatically whenever the computer turns on.</p>
+<p>Under the hood it is the complete PostgreSQL, so everything PostgreSQL can do works the same way in AzulDB:</p>
+<ul>
+  <li>Standard SQL: tables, views, indexes, queries and transactions.</li>
+  <li>Functions, stored procedures, triggers and cursors.</li>
+  <li>The extensions that ship with PostgreSQL (such as <code>pgcrypto</code>, <code>hstore</code> or <code>pg_trgm</code>), enabled with <code>CREATE EXTENSION</code>.</li>
+  <li>Any PostgreSQL-compatible tool or library: DBeaver, DataGrip, Excel and Power BI through their PostgreSQL connector, and the drivers for Java, Python, .NET, Node.js and many more.</li>
+</ul>
+<p>On top of that, AzulDB includes the pieces you would otherwise have to put together yourself:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Component</th><th>What it's for</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Windows installer</strong></td><td>Installs the server and creates the service, the firewall rule and the shortcuts.</td></tr>
+    <tr><td><strong>Configure AzulDB</strong></td><td>A window that asks for a password, a port and who may connect, then starts the server.</td></tr>
+    <tr><td><strong>AzulDB SQL</strong></td><td>The SQL console (psql), ready to use with your account.</td></tr>
+    <tr><td><strong>The <code>azuldb</code> command</strong></td><td>Start, stop, back up, and change settings or the password from a terminal.</td></tr>
+    <tr><td><strong>AzulDB Studio</strong> (optional)</td><td>A graphical tool to manage and query your databases. It has its own manual: <em>AzulDB Studio Manual</em>.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>AzulDB speaks English and Spanish: the installer, its windows, its commands and even the database's error messages appear in the language you choose.</p>
+</section>
+
+<!-- 2 -->
+<section id="install">
+<h2><a class="anchor" href="#install"><span class="num">2</span>Installing AzulDB</a></h2>
+<p>You need 64-bit Windows and administrator rights on the computer. The installer is a single file, <code>AzulDB-2.0.0-x64.msi</code>.</p>
+<ol class="steps">
+  <li><strong>Run the installer.</strong> Double-click <code>AzulDB-2.0.0-x64.msi</code>.</li>
+  <li><strong>Choose a language.</strong> On the welcome page, select <span class="ui">English</span> or <span class="ui">Español</span>. The wizard switches language immediately, and AzulDB will use the same language for its messages and for database messages. You can change it later. Click <span class="ui">Next</span>.</li>
+  <li><strong>Choose what to install.</strong> The <span class="ui">Choose what to install</span> page has two options, both selected by default:
+    <ul>
+      <li><span class="ui">AzulDB</span>: the database server (PostgreSQL 19.0), as a Windows service that starts with Windows.</li>
+      <li><span class="ui">AzulDB Studio</span>: the graphical tool to manage and query AzulDB. Installed on its own, it connects to AzulDB or PostgreSQL on another computer.</li>
+    </ul>
+    If you're not sure, keep both selected and click <span class="ui">Next</span>.</li>
+  <li><strong>Review and confirm.</strong> The <span class="ui">Ready to install</span> page shows where the program will be installed (<code>C:\Program Files\AzulDB</code>) and where your databases will be stored (<code>C:\ProgramData\AzulDB</code>). Click <span class="ui">Install</span> and accept the Windows administrator prompt.</li>
+  <li><strong>Wait a few seconds</strong> while the files are copied.</li>
+  <li><strong>Finish.</strong> On the last page, leave <span class="ui">Configure AzulDB now</span> checked and click <span class="ui">Finish</span>. The configuration window opens (next chapter).</li>
+</ol>
+<div class="callout tip">
+  <span class="label">Adding the missing part later</span>
+  <p>If you later want AzulDB Studio (or the server), run the same installer again. It detects what is already installed, shows it checked, and lets you check whatever is missing to add it.</p>
+</div>
+<div class="callout note">
+  <span class="label">Unattended installation</span>
+  <p>To install from a script, use Windows Installer's quiet mode. Add <code>AZULLANG=es</code> if you want Spanish:</p>
+  <pre><code>msiexec /i AzulDB-2.0.0-x64.msi /qn</code></pre>
+  <p>Then set it up with <code>azuldb configure</code> (see <a href="#command">The azuldb command</a>).</p>
+</div>
+</section>
+
+<!-- 3 -->
+<section id="configure">
+<h2><a class="anchor" href="#configure"><span class="num">3</span>Configuring AzulDB</a></h2>
+<p>The <span class="ui">Configure AzulDB</span> window gets the server ready. It opens automatically when the installation finishes; if you closed it, open it from <strong>Start menu › AzulDB › Configure AzulDB</strong>. Windows will ask for administrator permission.</p>
+<p>The steps are shown at the top: <span class="ui">Language</span>, <span class="ui">Password</span>, <span class="ui">Port and access</span> and <span class="ui">Done</span>.</p>
+
+<h3 id="configure-language">Step 1: Language</h3>
+<p>If the window was opened by the installer, it already uses the language you chose there and this step is skipped. Otherwise, pick <span class="ui">English</span> or <span class="ui">Español</span> under <span class="ui">Choose your language</span>.</p>
+
+<h3 id="configure-password">Step 2: Password for the azul administrator</h3>
+<p>AzulDB creates a superuser named <code>azul</code>, the main administrator of the server. Here you choose its password:</p>
+<ol class="steps">
+  <li>Type the password in <span class="ui">Password</span>.</li>
+  <li>Type it again in <span class="ui">Confirm password</span>.</li>
+  <li>Make sure both rules are met: <span class="ui">At least 8 characters</span> and <span class="ui">Passwords match</span>. To check what you typed, select <span class="ui">Show the password</span>.</li>
+  <li>Click <span class="ui">Next</span>.</li>
+</ol>
+<div class="callout warn">
+  <span class="label">Keep this password safe</span>
+  <p>AzulDB never uses a default password. If you forget it, you can set a new one with <code>azuldb password</code> (see <a href="#forgot-password">I forgot the password</a>).</p>
+</div>
+
+<h3 id="configure-port">Step 3: Port and access</h3>
+<p>Here you decide which port the database listens on and who can connect.</p>
+<ul>
+  <li><span class="ui">Port</span>: <strong>5433</strong> by default. PostgreSQL usually uses 5432; AzulDB uses 5433 so it can run alongside another PostgreSQL on the same computer. If another program is already using the port, the window tells you (<span class="ui">Port 5433 is already in use by another program.</span>) and you can enter a different one between 1 and 65535.</li>
+  <li><span class="ui">Who can connect</span>:</li>
+</ul>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Option</th><th>Who can connect</th><th>When to use it</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Local</span></td><td>Only programs on this computer.</td><td>The most closed one: when your apps run on the same computer.</td></tr>
+    <tr><td><span class="ui">Local network &amp; VPN</span> (recommended, the default)</td><td>Computers on your home or office network (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) and on your Tailscale (100.64.0.0/10 and fd7a:115c:a1e0::/48). Nobody from the internet.</td><td>Almost always: an office, a shop, or you from anywhere with Tailscale.</td></tr>
+    <tr><td><span class="ui">Internet</span></td><td>Anyone on the internet. Encrypted (SSL) connections only, with a strong password.</td><td>Only if you really need public access and can't use Tailscale.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>If you choose <span class="ui">Internet</span>, the window shows a warning and asks you to type <code>public</code> (<code>publico</code> also works) to confirm it; a click is not enough. azul's password must also be strong: at least 12 characters, mixing at least three of lower case, upper case, digits and symbols. If the one from step 2 isn't, the window tells you and you can go <span class="ui">Back</span> to change it.</p>
+
+<h3 id="configure-summary">Step 4: Ready</h3>
+<p>The summary page shows the language, the data and settings folder, the port and access, and confirms that the Windows service will start automatically. Nothing changes until you click <span class="ui">Save and start</span>. To correct something, click <span class="ui">Back</span>.</p>
+<p>After a few seconds the final page appears, <span class="ui">AzulDB is installed and running</span>, with everything you need to connect:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Connection</td><td>PostgreSQL 19.0</td></tr>
+    <tr><td>Host</td><td><code>localhost</code></td></tr>
+    <tr><td>Port</td><td>the one you chose (<code>5433</code> by default)</td></tr>
+    <tr><td>Database</td><td><code>azul</code></td></tr>
+    <tr><td>User</td><td><code>azul</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p>It also reminds you that you can open the SQL console with <code>azuldb sql</code> in a new terminal. <span class="ui">Show what was done</span> lists every step that was performed. You can now close the window.</p>
+<div class="callout note">
+  <span class="label">If AzulDB is already set up</span>
+  <p>If you open <span class="ui">Configure AzulDB</span> when a configuration already exists (after an update, for example), the window shows <span class="ui">AzulDB is already set up</span>: your databases and settings are kept as they are, and the <span class="ui">Start AzulDB</span> button starts the server again. To change the port, access or password, see <a href="#change">Changing settings</a>.</p>
+</div>
+</section>
+
+<!-- 4 -->
+<section id="start-menu">
+<h2><a class="anchor" href="#start-menu"><span class="num">4</span>The Start menu</a></h2>
+<p>The installer creates an <strong>AzulDB</strong> folder in the Start menu. Shortcut names follow the language you chose during installation.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Shortcut</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><strong>AzulDB SQL</strong></td><td>Opens the SQL console connected as user <code>azul</code> to the <code>azul</code> database. It asks for the <code>azul</code> password.</td></tr>
+    <tr><td><strong>Configure AzulDB</strong></td><td>Opens the configuration window (for example, if you closed it after installing, or to start AzulDB).</td></tr>
+    <tr><td><strong>AzulDB Studio</strong></td><td>Opens the graphical tool, if you installed it. See the <em>AzulDB Studio Manual</em>.</td></tr>
+    <tr><td><strong>AzulDB Manual</strong></td><td>This manual. If you installed AzulDB Studio, its manual is there too.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<!-- 5 -->
+<section id="console">
+<h2><a class="anchor" href="#console"><span class="num">5</span>The SQL console</a></h2>
+<p>The SQL console is <strong>psql</strong>, PostgreSQL's classic console, already set up for AzulDB. There are two ways to open it:</p>
+<ul>
+  <li>From <strong>Start menu › AzulDB › AzulDB SQL</strong>.</li>
+  <li>From any terminal (PowerShell, Command Prompt or Windows Terminal) with <code>azuldb sql</code>.</li>
+</ul>
+<p>It shows the AzulDB logo and asks for the <code>azul</code> user's password. Then you'll see the prompt:</p>
+<pre><code>azul@AzulDB=#</code></pre>
+<p>The prompt tells you which database you're in (<code>azul</code>) and that you're on AzulDB. The <code>#</code> sign means you're a superuser. Try your first statements:</p>
+<pre><code>SELECT version();
+
+CREATE TABLE customers (
+  id       serial PRIMARY KEY,
+  name     text NOT NULL,
+  email    text,
+  created  date DEFAULT current_date
+);
+
+INSERT INTO customers (name) VALUES ('Corner Bookshop');
+SELECT * FROM customers;</code></pre>
+<p>Handy psql commands:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>\l</code></td><td>Lists the databases.</td></tr>
+    <tr><td><code>\c shop</code></td><td>Switches to the <code>shop</code> database.</td></tr>
+    <tr><td><code>\dt</code></td><td>Lists the tables in the current database.</td></tr>
+    <tr><td><code>\d customers</code></td><td>Describes the <code>customers</code> table.</td></tr>
+    <tr><td><code>\du</code></td><td>Lists users (roles).</td></tr>
+    <tr><td><code>\i file.sql</code></td><td>Runs the statements in a file.</td></tr>
+    <tr><td><code>\?</code></td><td>Help for every psql command.</td></tr>
+    <tr><td><code>\q</code></td><td>Quits the console.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="callout tip">
+  <span class="label">Opening another database or user</span>
+  <pre><code>azuldb sql --db shop
+azuldb sql --db shop --user sales
+azuldb sql -c "SELECT count(*) FROM customers"</code></pre>
+  <p>Any option other than <code>--db</code>, <code>--user</code> or <code>--dir</code> is passed straight to psql.</p>
+</div>
+</section>
+
+<!-- 6 -->
+<section id="databases-users">
+<h2><a class="anchor" href="#databases-users"><span class="num">6</span>Databases and users</a></h2>
+<p>When it is configured, AzulDB creates:</p>
+<ul>
+  <li>The <code>azul</code> user, a <strong>superuser</strong> that can do anything on the server.</li>
+  <li>The <code>azul</code> database, so you have somewhere to start.</li>
+</ul>
+<p>You can create as many databases and users as you need. A good practice is to give each application its own database and its own user, and keep <code>azul</code> for administration only.</p>
+
+<h3>Create a database with its own user</h3>
+<p>Connect as <code>azul</code> (with AzulDB SQL) and run:</p>
+<pre><code><span class="c">-- A user that can log in, with a password</span>
+CREATE ROLE shop_app LOGIN PASSWORD 'A-Strong-Password-2026';
+
+<span class="c">-- A database owned by that user</span>
+CREATE DATABASE shop OWNER shop_app;</code></pre>
+<p>A database owner can create tables and do anything inside it, so your application can now work with <code>shop</code> as <code>shop_app</code>.</p>
+
+<h3>Grant read-only access</h3>
+<p>For example, for someone who only runs reports:</p>
+<pre><code>CREATE ROLE reports LOGIN PASSWORD 'Another-Strong-Password';
+GRANT CONNECT ON DATABASE shop TO reports;
+
+<span class="c">-- Inside the shop database (\c shop):</span>
+GRANT USAGE ON SCHEMA public TO reports;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO reports;
+
+<span class="c">-- So it can also read tables that shop_app creates later:</span>
+ALTER DEFAULT PRIVILEGES FOR ROLE shop_app IN SCHEMA public
+  GRANT SELECT ON TABLES TO reports;</code></pre>
+
+<h3>Other common tasks</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Task</th><th>SQL</th></tr></thead>
+  <tbody>
+    <tr><td>Change a user's password</td><td><code>ALTER ROLE shop_app PASSWORD 'New-Password';</code></td></tr>
+    <tr><td>Grant all privileges on a table</td><td><code>GRANT ALL ON TABLE customers TO shop_app;</code></td></tr>
+    <tr><td>Revoke a privilege</td><td><code>REVOKE INSERT ON TABLE customers FROM reports;</code></td></tr>
+    <tr><td>Enable an extension</td><td><code>CREATE EXTENSION pgcrypto;</code></td></tr>
+    <tr><td>Drop a database</td><td><code>DROP DATABASE test;</code></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="callout note">
+  <span class="label">Encrypted passwords</span>
+  <p>AzulDB stores passwords with SCRAM-SHA-256, and every connection requires a password, even from the same computer.</p>
+</div>
+</section>
+
+<!-- 7 -->
+<section id="connect">
+<h2><a class="anchor" href="#connect"><span class="num">7</span>Connecting from your apps</a></h2>
+<p>To any tool or application, AzulDB is a PostgreSQL server. These are the connection settings:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Connection type</td><td>PostgreSQL</td></tr>
+    <tr><td>Host</td><td><code>localhost</code> on the same computer; the server's IP address if you enabled network access</td></tr>
+    <tr><td>Port</td><td><code>5433</code> (or the one you chose)</td></tr>
+    <tr><td>Database</td><td><code>azul</code> (or one you created)</td></tr>
+    <tr><td>User</td><td><code>azul</code> (or one you created)</td></tr>
+    <tr><td>Password</td><td>the one you chose</td></tr>
+  </tbody>
+</table>
+</div>
+<p>In DBeaver, DataGrip or pgAdmin, create a new <strong>PostgreSQL</strong> connection and enter these settings. Remember to change the port: most tools suggest 5432.</p>
+
+<h3>Connection examples</h3>
+<p>The examples use the <code>shop</code> database and the <code>shop_app</code> user from the previous chapter. Replace <code>localhost</code> with the server's IP address when connecting from another computer.</p>
+
+<p><strong>psql or connection URI</strong></p>
+<pre><code>psql -h localhost -p 5433 -U shop_app -d shop
+
+postgresql://shop_app:PASSWORD@localhost:5433/shop</code></pre>
+
+<p><strong>Java (JDBC)</strong></p>
+<pre><code>String url = "jdbc:postgresql://localhost:5433/shop";
+Connection conn = DriverManager.getConnection(url, "shop_app", password);</code></pre>
+
+<p><strong>Python (psycopg)</strong></p>
+<pre><code>import psycopg
+
+with psycopg.connect(host="localhost", port=5433, dbname="shop",
+                     user="shop_app", password=password) as conn:
+    print(conn.execute("SELECT version()").fetchone())</code></pre>
+
+<p><strong>.NET (Npgsql)</strong></p>
+<pre><code>var connString = "Host=localhost;Port=5433;Database=shop;Username=shop_app;Password=...";
+await using var conn = new NpgsqlConnection(connString);
+await conn.OpenAsync();</code></pre>
+
+<p><strong>Node.js (pg)</strong></p>
+<pre><code>import pg from "pg";
+
+const client = new pg.Client({
+  host: "localhost", port: 5433, database: "shop",
+  user: "shop_app", password: process.env.SHOP_PASSWORD,
+});
+await client.connect();</code></pre>
+
+<div class="callout tip">
+  <span class="label">Keep passwords out of your code</span>
+  <p>Store them in environment variables or in your application's settings, not in the source code.</p>
+</div>
+<div class="callout note" id="encryption">
+  <span class="label">Encrypted connections</span>
+  <p>AzulDB accepts encrypted (TLS) connections using a certificate it generates the first time it runs. With <span class="ui">Internet</span> (<code>public</code>) access, outside connections must be encrypted: use <code>sslmode=require</code> (JDBC and psql) or <code>SSL Mode=Require</code> (Npgsql). Because the certificate is self-signed, modes that verify the certificate (<code>verify-ca</code>, <code>verify-full</code>) only work after you replace it with your own (see <a href="#locations">Where things are</a>).</p>
+</div>
+</section>
+
+<!-- 8 -->
+<section id="command">
+<h2><a class="anchor" href="#command"><span class="num">8</span>The azuldb command</a></h2>
+<p>The installer adds AzulDB to the Windows PATH, so the <code>azuldb</code> command works in any terminal you open <strong>after</strong> installing. Type <code>azuldb</code> on its own to see the help, or <code>azuldb &lt;command&gt; -h</code> to see a command's options.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>azuldb configure</code></td><td>Sets AzulDB up after installation: language, password, port and access. With <code>--gui</code> it opens the window; without it, it asks in the terminal.</td></tr>
+    <tr><td><code>azuldb status</code></td><td>Shows the version, data folder, port, access, and whether the server is running.</td></tr>
+    <tr><td><code>azuldb start</code></td><td>Starts the server.</td></tr>
+    <tr><td><code>azuldb stop</code></td><td>Stops the server.</td></tr>
+    <tr><td><code>azuldb restart</code></td><td>Stops and starts it again, which applies configuration changes.</td></tr>
+    <tr><td><code>azuldb sql</code></td><td>Opens the SQL console as user <code>azul</code>.</td></tr>
+    <tr><td><code>azuldb backup [file.sql]</code></td><td>Copies every database, user and permission to a .sql file.</td></tr>
+    <tr><td><code>azuldb restore &lt;file.sql&gt;</code></td><td>Restores a backup made with <code>azuldb backup</code>.</td></tr>
+    <tr><td><code>azuldb snapshot</code></td><td>Makes an exact copy of the whole data folder, without asking for a password. AzulDB stops for a moment while it copies.</td></tr>
+    <tr><td><code>azuldb restore &lt;folder&gt;</code></td><td>Goes back to a copy made with <code>azuldb snapshot</code> or by the installer during an update. Your current data isn't deleted: it's moved aside.</td></tr>
+    <tr><td><code>azuldb config</code></td><td>Shows or changes settings (<code>list</code>, <code>get</code>, <code>set</code>).</td></tr>
+    <tr><td><code>azuldb password</code></td><td>Changes the <code>azul</code> user's password, even if you've forgotten it.</td></tr>
+    <tr><td><code>azuldb update</code></td><td>Looks for a new version, tells you what changes and, if you accept, installs it (with a backup copy if you ask for one). With <code>--check</code> it only tells you. See <a href="#update-terminal">Updating from the terminal</a>.</td></tr>
+    <tr><td><code>azuldb backup --to &lt;folder&gt;</code></td><td>Backup for scripts: no questions, one compressed file, keeps the newest 3. See <a href="#backup-scripts">Backups for scripts</a>.</td></tr>
+    <tr><td><code>azuldb uninstall</code></td><td>Removes AzulDB and everything it created; you can keep the data.</td></tr>
+    <tr><td><code>azuldb version</code></td><td>Shows the AzulDB and PostgreSQL versions.</td></tr>
+    <tr><td><code>azuldb setup</code></td><td>For advanced users: creates AzulDB data in another folder, without the Windows service (for testing, for example).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Administrator rights</h3>
+<p><code>configure</code>, <code>start</code>, <code>stop</code>, <code>restart</code>, <code>password</code>, <code>snapshot</code>, <code>restore</code> of a folder, <code>update</code> and <code>uninstall</code> need administrator rights. If you run them from a regular terminal, Windows asks for permission and the command continues in an administrator window. <code>status</code>, <code>sql</code>, <code>backup</code>, <code>restore</code> of a .sql file, <code>version</code>, <code>update --check</code> and <code>config list</code>/<code>get</code> work without special rights.</p>
+<p><code>azuldb config set</code> does not ask for permission by itself: run it in an administrator terminal (right-click the Start button › <span class="ui">Terminal (Admin)</span>).</p>
+
+<h3>Examples</h3>
+<pre><code><span class="c"># Is it running?</span>
+azuldb status
+
+<span class="c"># Restart after changing something</span>
+azuldb restart
+
+<span class="c"># Run a query from a script</span>
+azuldb sql --db shop -c "SELECT count(*) FROM customers"
+
+<span class="c"># Back up to a file name of your choice</span>
+azuldb backup C:\Backups\azuldb-monday.sql</code></pre>
+
+<h3>configure options</h3>
+<p>To configure without the window, for example from a script after an unattended installation:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>--lang en</code></td><td>Language: <code>en</code> (English) or <code>es</code> (Español).</td></tr>
+    <tr><td><code>--password-file &lt;file&gt;</code></td><td>Reads the <code>azul</code> password from a file. You can also use the <code>AZUL_PASSWORD</code> environment variable.</td></tr>
+    <tr><td><code>--db-port 5433</code></td><td>Database port.</td></tr>
+    <tr><td><code>--db-access local</code></td><td>Who can connect: <code>local</code>, <code>private</code> (local network and VPN) or <code>public</code> (internet). Without <code>--yes</code> the menu suggests <code>private</code>; with <code>--yes</code> and without this option it stays <code>local</code>. <code>public</code> requires a strong password and, in the menu, typing <code>public</code> to confirm it.</td></tr>
+    <tr><td><code>--db-address &lt;IP&gt;</code></td><td>Optional, with <code>private</code>: this computer's address on another VPN (not Tailscale); its network is accepted too.</td></tr>
+    <tr><td><code>--yes</code></td><td>Don't ask: use the given options and the defaults.</td></tr>
+    <tr><td><code>--gui</code></td><td>Show the configuration window.</td></tr>
+  </tbody>
+</table>
+</div>
+<pre><code>azuldb configure --yes --lang en --password-file C:\temp\pw.txt --db-port 5433 --db-access local</code></pre>
+<div class="callout warn">
+  <span class="label">Delete the password file</span>
+  <p>If you used <code>--password-file</code>, delete that file as soon as the configuration finishes.</p>
+</div>
+</section>
+
+<!-- 9 -->
+<section id="change">
+<h2><a class="anchor" href="#change"><span class="num">9</span>Changing settings</a></h2>
+<p>Once AzulDB is configured, change the language, port and access with <code>azuldb config set</code>, and the password with <code>azuldb password</code>. Configuration changes take effect when you restart AzulDB with <code>azuldb restart</code>.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Setting</th><th>Values</th><th>What it controls</th></tr></thead>
+  <tbody>
+    <tr><td><code>language</code></td><td><code>en</code> or <code>es</code></td><td>The language of AzulDB and of database messages.</td></tr>
+    <tr><td><code>db.port</code></td><td>1 to 65535</td><td>The database port.</td></tr>
+    <tr><td><code>db.access</code></td><td><code>local</code>, <code>private</code> or <code>public</code></td><td>Who can connect (see <a href="#network">Network access</a>). <code>azuldb config get db.access</code> prints just the value, handy in scripts. The old name <code>internet</code> is still accepted and means <code>public</code>.</td></tr>
+    <tr><td><code>db.address</code></td><td>an IP address (optional)</td><td>With <code>private</code>: this computer's address on another VPN, to accept that network too. Not needed with Tailscale.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Open an administrator terminal and use these commands:</p>
+<pre><code><span class="c"># Show the current settings</span>
+azuldb config list
+
+<span class="c"># Change the language</span>
+azuldb config set language es
+
+<span class="c"># Change the port</span>
+azuldb config set db.port 5434
+
+<span class="c"># Allow connections from the local network and Tailscale</span>
+azuldb config set db.access private
+
+<span class="c"># Back to this computer only</span>
+azuldb config set db.access local
+
+<span class="c"># Apply the changes</span>
+azuldb restart</code></pre>
+<p>If you change the port, remember to update it in your applications and tools.</p>
+<div class="callout note">
+  <span class="label">Shortcut names don't change language</span>
+  <p>Changing <code>language</code> changes AzulDB's and the database's messages. The Start menu shortcut names stay in the language chosen during installation.</p>
+</div>
+
+<h3 id="change-password">Changing the azul password</h3>
+<pre><code>azuldb password</code></pre>
+<p>Windows asks for administrator permission; then type the new password twice (at least 8 characters; with <code>public</code> access, at least 12, mixing at least three of lower case, upper case, digits and symbols). It does not ask for the old password, which is why it also works if you've forgotten it. The server stops for a moment while the password changes and then starts again on its own; connected applications are disconnected.</p>
+<p>If you prefer SQL and know the current password, you can also run <code>ALTER ROLE azul PASSWORD '...';</code> from the console.</p>
+
+<h3>For advanced users</h3>
+<p>AzulDB's settings live in <code>C:\ProgramData\AzulDB\azuldb.conf</code>, and AzulDB turns them into PostgreSQL's configuration every time it starts. Other PostgreSQL parameters can be set with <code>ALTER SYSTEM</code> or in <code>postgresql.conf</code>, and your own access rules go in <code>pg_hba.custom.conf</code>, both in the <code>data</code> folder. Don't edit <code>pg_hba.conf</code> or <code>azuldb.postgresql.conf</code>: AzulDB rewrites them on startup.</p>
+</section>
+
+<!-- 10 -->
+<section id="network">
+<h2><a class="anchor" href="#network"><span class="num">10</span>Network access and firewall</a></h2>
+<p>By default AzulDB only accepts connections from the same computer (<span class="ui">Local</span> access). To let other computers connect:</p>
+<ol class="steps">
+  <li>Change access to <code>private</code> (local network and VPN, the recommended one) or <code>public</code> (internet), as explained in <a href="#change">Changing settings</a>, and restart with <code>azuldb restart</code>.</li>
+  <li>On the other computers, use the IP address of the AzulDB computer as the host (for example <code>192.168.1.20</code>), AzulDB's port, and a user with its password.</li>
+</ol>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Access</th><th>Where AzulDB listens</th><th>Who can connect</th></tr></thead>
+  <tbody>
+    <tr><td><code>local</code></td><td>This computer only</td><td>Programs on this computer</td></tr>
+    <tr><td><code>private</code></td><td>Every network of the computer</td><td>Only addresses of local networks (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) and Tailscale (100.64.0.0/10, fd7a:115c:a1e0::/48); also the network of <code>db.address</code> if you gave one</td></tr>
+    <tr><td><code>public</code></td><td>Every network</td><td>Anyone, encrypted (SSL) connections and a password only</td></tr>
+  </tbody>
+</table>
+</div>
+<p>A user name and password are always required. With <code>private</code> and <code>public</code> AzulDB listens on every interface and its access rules (<code>pg_hba.conf</code>) decide who gets in.</p>
+<p>To switch to <code>public</code> with <code>azuldb config set db.access public</code> (as administrator) two things are checked; if either is missing nothing is changed and the command ends with a non-zero exit code:</p>
+<ul>
+  <li>azul's password must be strong. Since the password is only stored hashed, AzulDB notes whether it was strong whenever it sets it (<code>azuldb configure</code> or <code>azuldb password</code>). If it wasn't, or you changed it with <code>ALTER ROLE</code>, set it again with <code>azuldb password</code>.</li>
+  <li>The SSL certificate must work. If there is none, AzulDB makes one; a damaged or expired one is never replaced: fix it or delete it.</li>
+</ul>
+<p>Then it shows a warning and, if you are typing it yourself in the terminal, asks you to type <code>public</code> (or <code>publico</code>) to confirm it; from a script it only shows the warning. Connections use the certificate AzulDB generated the first time (see <a href="#encryption">encrypted connections</a>), or yours if you replaced it.</p>
+
+<h3>Windows Firewall</h3>
+<p>The installer adds a Windows Firewall rule named <strong>AzulDB</strong> that lets the server receive connections. You don't need to open the port by hand, and the rule keeps working if you change the port. What actually decides who can connect is AzulDB's access setting.</p>
+<div class="callout warn">
+  <span class="label">Before opening AzulDB to the internet</span>
+  <ul>
+    <li>Use long, unique passwords for every user, especially <code>azul</code>.</li>
+    <li>Give your applications users with the fewest privileges they need.</li>
+    <li>Prefer Tailscale with <code>private</code> access: it works from anywhere without opening ports and is much safer than exposing the database to the internet.</li>
+    <li>If your network is behind a router, you'll also need to forward the port to this computer; that is configured on the router, not in AzulDB.</li>
+  </ul>
+</div>
+</section>
+
+<!-- 11 -->
+<section id="backups">
+<h2><a class="anchor" href="#backups"><span class="num">11</span>Backups</a></h2>
+<p>Back up often, and keep your backups on another disk or another computer. These are the ways to do it.</p>
+
+<h3>Full backup with azuldb backup</h3>
+<p>Copies <strong>every</strong> database, user and permission to a single .sql file. It asks for the <code>azul</code> password.</p>
+<pre><code><span class="c"># Creates azuldb-backup-YYYY-MM-DD-HHMMSS.sql in the current folder</span>
+azuldb backup
+
+<span class="c"># Or with a name of your choice (existing files are never overwritten)</span>
+azuldb backup D:\Backups\azuldb-2026-12-09.sql</code></pre>
+<p>To restore it:</p>
+<pre><code>azuldb restore D:\Backups\azuldb-2026-12-09.sql</code></pre>
+<p>Before restoring, AzulDB warns you that the databases in the file will replace any databases with the same name, and asks you to type <code>restore</code> to continue.</p>
+<div class="callout tip">
+  <span class="label">Scheduled backups</span>
+  <p>To schedule backups with Windows Task Scheduler, set the <code>AZUL_PASSWORD</code> environment variable for the task so the password isn't asked for, and keep that task well protected.</p>
+</div>
+
+<h3 id="backup-scripts">Backups for scripts: azuldb backup --to</h3>
+<p>For scheduled backups (every night, for example) there is a form made for other programs:</p>
+<pre><code>azuldb backup --to D:\Backups\AzulDB</code></pre>
+<ul>
+  <li>It never asks anything, and AzulDB keeps running while it backs up.</li>
+  <li>It writes a single file, <code>azuldb-&lt;date&gt;.sql.gz</code> (compressed), and prints its path as the last line.</li>
+  <li>Its exit code is 0 when everything went well and something else when it failed. If it fails (for example, not enough space), no half-written file is left.</li>
+  <li>It keeps the newest 3 in that folder (<code>--keep</code> changes it), deleting the oldest only after the new one finished well.</li>
+  <li>The file holds all your data: only whoever created it can read it.</li>
+</ul>
+<p>On Windows it needs the <code>azul</code> password in the <code>AZUL_PASSWORD</code> variable; on Linux, run as root, it doesn't. It's restored like the others: <code>azuldb restore D:\Backups\AzulDB\azuldb-2026-12-14_030000.sql.gz</code>.</p>
+
+<h3 id="exact-copy">Exact copy with azuldb snapshot</h3>
+<p>Copies the <strong>whole</strong> data folder (databases, settings and logs) to <code>C:\ProgramData\AzulDB\backups\&lt;date&gt;</code>. It doesn't ask for a password. AzulDB stops while it copies, so the copy is exact, and starts again by itself when it's done.</p>
+<pre><code><span class="c"># In an administrator terminal (or Windows asks for permission)</span>
+azuldb snapshot</code></pre>
+<p>Before copying, it checks the free space: it needs as much as your data uses, and at least 20% of the disk (256 MB minimum) must stay free after the copy, because a database on a full disk fails. If there isn't enough, it copies nothing, deletes nothing to make room, and tells you. Each copy includes a <code>backup.txt</code> file that says when it was made and how to go back to it.</p>
+<p>To go back to a copy:</p>
+<pre><code>azuldb restore "C:\ProgramData\AzulDB\backups\2026-12-10_093000"</code></pre>
+<p>AzulDB stops, your current data is <strong>moved</strong> to <code>backups\&lt;date&gt;_before-restore</code> (not deleted), the copy's data is copied in, and AzulDB starts again. If anything fails halfway, everything is left as it was. To continue, you must type <code>restore</code>.</p>
+<div class="callout note">
+  <span class="label">backup or snapshot?</span>
+  <p><code>azuldb backup</code> makes a small .sql file that you can take to another computer or another PostgreSQL version. <code>azuldb snapshot</code> is faster to restore and brings back <em>everything</em> exactly as it was, settings included, but only works with the same PostgreSQL version. The copies in <code>backups</code> are on the same disk: to be safe from a disk failure, also copy a backup somewhere else.</p>
+</div>
+
+<h3>Back up a single database with pg_dump</h3>
+<p>PostgreSQL's <code>pg_dump</code>, <code>pg_dumpall</code> and <code>pg_restore</code> tools are included in <code>C:\Program Files\AzulDB\engine\bin</code>. They aren't on the PATH, so type the full path:</p>
+<pre><code><span class="c"># Back up the shop database in custom (compressed) format</span>
+&amp; "C:\Program Files\AzulDB\engine\bin\pg_dump.exe" -h localhost -p 5433 -U azul -F c -f shop.dump shop
+
+<span class="c"># Restore it into a new database</span>
+azuldb sql -c "CREATE DATABASE shop_copy"
+&amp; "C:\Program Files\AzulDB\engine\bin\pg_restore.exe" -h localhost -p 5433 -U azul -d shop_copy shop.dump</code></pre>
+<p>These examples are for PowerShell; in Command Prompt, leave out the leading <code>&amp;</code>.</p>
+
+<h3>With AzulDB Studio</h3>
+<p>If you installed AzulDB Studio, you can back up and restore from its graphical interface with the <span class="ui">Backup</span> and <span class="ui">Restore</span> options. See the <em>AzulDB Studio Manual</em>.</p>
+<div class="callout warn">
+  <span class="label">Copying the data folder is not a backup</span>
+  <p>Don't copy <code>C:\ProgramData\AzulDB\data</code> by hand while AzulDB is running: the copy may be corrupt. Use <code>azuldb snapshot</code>, which stops AzulDB first.</p>
+</div>
+</section>
+
+<!-- 12 -->
+<section id="locations">
+<h2><a class="anchor" href="#locations"><span class="num">12</span>Where things are</a></h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>What</th><th>Where</th></tr></thead>
+  <tbody>
+    <tr><td>Program</td><td><code>C:\Program Files\AzulDB</code></td></tr>
+    <tr><td>PostgreSQL tools (psql, pg_dump, pg_restore…)</td><td><code>C:\Program Files\AzulDB\engine\bin</code></td></tr>
+    <tr><td>AzulDB Studio</td><td><code>C:\Program Files\AzulDB\studio</code></td></tr>
+    <tr><td>Data and settings</td><td><code>C:\ProgramData\AzulDB</code></td></tr>
+    <tr><td>Settings file</td><td><code>C:\ProgramData\AzulDB\azuldb.conf</code></td></tr>
+    <tr><td>Databases</td><td><code>C:\ProgramData\AzulDB\data</code></td></tr>
+    <tr><td>Backup copies (<code>azuldb snapshot</code> and the ones made by each update)</td><td><code>C:\ProgramData\AzulDB\backups</code></td></tr>
+    <tr><td>Server logs</td><td><code>C:\ProgramData\AzulDB\logs</code>, one file per weekday (<code>azuldb-Mon.log</code>, <code>azuldb-Tue.log</code>…), reused the following week</td></tr>
+    <tr><td>Certificate for encrypted connections</td><td><code>server-cert.pem</code> and <code>server-key.pem</code> in the <code>data</code> folder; replace them to use your own certificate</td></tr>
+    <tr><td>Windows service</td><td><strong>AzulDB</strong>, in the <span class="ui">Services</span> app (<code>services.msc</code>), set to start automatically</td></tr>
+    <tr><td>Firewall rule</td><td><strong>AzulDB</strong>, in <span class="ui">Windows Defender Firewall</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p>The data folder is protected: only administrators and the AzulDB service itself can read the databases and the logs. Open the logs as an administrator.</p>
+<p>The service runs under its own Windows account, with no password and few privileges. If it stops because of an error, Windows starts it again after a few seconds.</p>
+</section>
+
+<!-- 13 -->
+<section id="update">
+<h2><a class="anchor" href="#update"><span class="num">13</span>Updating AzulDB</a></h2>
+<p>To move to a new version, run the new version's installer (<code>AzulDB-&lt;version&gt;-x64.msi</code>). It replaces the previous version and <strong>keeps your databases and settings</strong>: you don't need to enter the password or port again. AzulDB never updates itself: only when you run the installer.</p>
+<ol class="steps">
+  <li>Run the new installer. After choosing the language and what you have installed, the <span class="ui">Update AzulDB</span> page shows which version you're updating from and to.</li>
+  <li><strong>Decide whether you want a backup copy.</strong> <span class="ui">Create a backup copy of my data first (recommended)</span> is checked: before starting the new version, the installer makes an exact copy of your data in <code>C:\ProgramData\AzulDB\backups</code>, like <a href="#exact-copy"><code>azuldb snapshot</code></a>. It needs as much free space as your data uses, while leaving at least 20% of the disk free, and may take a few minutes if your data is large. If you uncheck it, the installer warns you that there will be no way back, and continues without a copy.</li>
+  <li>Click <span class="ui">Update</span>. If the backup copy can't be made (for example, not enough space), Windows undoes the whole update and you keep the previous version, as it was.</li>
+  <li>When it finishes, check with <code>azuldb status</code> that AzulDB is running. If it isn't, open <strong>Configure AzulDB</strong> from the Start menu: you'll see <span class="ui">AzulDB is already set up</span>; click <span class="ui">Start AzulDB</span>. You can also run <code>azuldb start</code>.</li>
+</ol>
+<p>If something doesn't work as expected after an update, go back to the copy with <code>azuldb restore "C:\ProgramData\AzulDB\backups\&lt;date&gt;_before-&lt;version&gt;"</code>. The copies of the last 3 updates are kept; older ones are deleted automatically. The ones you make with <code>azuldb snapshot</code> are never deleted automatically.</p>
+<p>You can't install an older version over a newer one; the installer tells you so.</p>
+<h3 id="update-terminal">From the terminal: azuldb update</h3>
+<p>The same work, without windows (on a server, for example). Like the installer, it first tells you what changes and asks; nothing changes without your answer.</p>
+<pre><code><span class="c"># Is there a new version? It only tells you (exit code 10 if there is, 0 if up to date)</span>
+azuldb update --check
+
+<span class="c"># Update: shows what changes, asks whether to update and whether to make the backup copy</span>
+azuldb update
+
+<span class="c"># Without internet, with the installer already downloaded</span>
+azuldb update D:\Downloads\AzulDB-2.1.0-x64.msi
+
+<span class="c"># For scripts: no questions, with a backup copy (or --no-backup to skip it)</span>
+azuldb update --yes --backup</code></pre>
+<p>AzulDB downloads the new installer, checks that it arrived complete and unaltered (SHA-256) before using it, closes AzulDB Studio if it's open, and installs the new version as the installer would, with the backup copy if you asked for it. If anything fails, you keep the previous version. It needs administrator rights: if you don't have them, Windows asks.</p>
+</section>
+
+<!-- 14 -->
+<section id="uninstall">
+<h2><a class="anchor" href="#uninstall"><span class="num">14</span>Uninstalling AzulDB</a></h2>
+<ol class="steps">
+  <li>Open <strong>Settings › Apps</strong> (or <span class="ui">Installed apps</span>), find <strong>AzulDB</strong> and choose <span class="ui">Uninstall</span>. You can also type <code>azuldb uninstall</code> in a terminal.</li>
+  <li>The <span class="ui">Uninstall AzulDB</span> window opens and lists what will be removed: the program, the AzulDB service (stopped first, so connected apps are disconnected), and the shortcut, PATH entry, firewall rule and Apps entry. If AzulDB Studio is open, it's closed.</li>
+  <li><strong>Decide what to do with your data</strong>, under <span class="ui">What should happen to your data?</span>:
+    <ul>
+      <li><span class="ui">Keep my data</span> (selected by default): the databases, settings and backup copies stay in <code>C:\ProgramData\AzulDB</code>, and AzulDB Studio's servers and preferences in your user folder. If you install again, they're used as they are.</li>
+      <li><span class="ui">Delete everything</span>: <strong>all</strong> databases, tables and rows, the settings, the backup copies, and the servers, preferences and passwords saved in AzulDB Studio (for every user of the computer) are permanently deleted. To confirm, you must type <code>delete</code>.</li>
+    </ul></li>
+  <li>Click <span class="ui">Uninstall</span>. When it's done, AzulDB checks every location it uses again and confirms <span class="ui">AzulDB has been uninstalled</span>, or lists anything that couldn't be removed.</li>
+</ol>
+<div class="callout warn">
+  <span class="label">AzulDB Studio is removed too</span>
+  <p>If you installed the server and AzulDB Studio together, uninstalling AzulDB removes both. To keep only AzulDB Studio, install it again afterwards with only <span class="ui">AzulDB Studio</span> selected.</p>
+</div>
+<div class="callout note">
+  <span class="label">From the terminal</span>
+  <pre><code><span class="c"># Uninstall but keep the data (and AzulDB Studio's settings)</span>
+azuldb uninstall --keep-data
+
+<span class="c"># Check whether anything of AzulDB is left on the computer</span>
+azuldb uninstall --check</code></pre>
+  <p>If a file was in use, Windows deletes it the next time you restart.</p>
+</div>
+</section>
+
+<!-- 15 -->
+<section id="linux">
+<h2><a class="anchor" href="#linux"><span class="num">15</span>AzulDB on Linux (Debian 13 and BetoOS)</a></h2>
+<p>On Linux AzulDB is the <code>azuldb</code> package for Debian 13 (trixie), 64-bit (amd64). It uses PostgreSQL 19 from PostgreSQL's official repository for Debian, so PostgreSQL's security fixes reach you with the system's normal updates. Everything is done from the terminal: no desktop needed.</p>
+
+<h3>1. Add PostgreSQL's and AzulDB's repositories</h3>
+<p>Debian 13 ships PostgreSQL 17; AzulDB needs PostgreSQL 19, from the official <code>apt.postgresql.org</code> repository. AzulDB comes from its own repository, signed with AzulDB's key. Add both once (on BetoOS, <code>sudo beto install azuldb</code> does it for you):</p>
+<pre><code>sudo apt install curl ca-certificates
+sudo curl -fsSL -o /usr/share/keyrings/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+echo "deb [signed-by=/usr/share/keyrings/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt trixie-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+
+<span class="c"># AzulDB's repository</span>
+sudo curl -fsSLo /usr/share/keyrings/azuldb-archive-keyring.gpg https://amatac96.github.io/azuldb-apt/azuldb-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/azuldb-archive-keyring.gpg] https://amatac96.github.io/azuldb-apt trixie main" | sudo tee /etc/apt/sources.list.d/azuldb.list
+sudo apt update</code></pre>
+<p>If you have <code>gpg</code>, you can check AzulDB's key with <code>gpg --show-keys /usr/share/keyrings/azuldb-archive-keyring.gpg</code>: its fingerprint must be <code>6CA1 6576 408A 73C3 E1CF  6716 B910 BD7A DA6E C7C2</code>.</p>
+<div class="callout tip">
+  <span class="label">Optional: without PostgreSQL's extra server</span>
+  <p>When installed, PostgreSQL's package creates a server of its own (on port 5432) that AzulDB doesn't use. To keep it from doing so, run this <strong>before</strong> installing AzulDB:</p>
+  <pre><code>sudo mkdir -p /etc/postgresql-common/createcluster.d
+echo "create_main_cluster = false" | sudo tee /etc/postgresql-common/createcluster.d/azuldb.conf</code></pre>
+</div>
+
+<h3>2. Install and set up</h3>
+<pre><code><span class="c"># From AzulDB's repository (step 1), or from a downloaded file</span>
+sudo apt install azuldb
+sudo apt install ./azuldb_2.0.0_amd64.deb
+
+<span class="c"># Once: language, azul's password, port and access</span>
+sudo azuldb configure</code></pre>
+<p>Installing never asks anything (it works the same in scripts and with <code>DEBIAN_FRONTEND=noninteractive</code>). <code>azuldb configure</code> asks the questions, then starts the <code>azuldb</code> service and sets it to start with the computer. To set it up without questions:</p>
+<pre><code>sudo AZUL_PASSWORD='your-password' azuldb configure --yes --lang en</code></pre>
+<p>With <code>--yes</code> AzulDB listens <strong>only on this computer</strong> (127.0.0.1 and its socket); without <code>--yes</code> the menu suggests <span class="ui">Local network and VPN</span>. You can also choose it when configuring (<code>--db-access private</code>) or later (<code>sudo azuldb config set db.access private</code> and <code>sudo azuldb restart</code>). To see the current access: <code>azuldb config get db.access</code> (prints just <code>local</code>, <code>private</code> or <code>public</code>). AzulDB never opens firewall (ufw) or router ports: on BetoOS <code>beto</code> does it according to the access chosen; on another Debian, open it yourself (for example <code>sudo ufw allow from 192.168.0.0/16 to any port 5433 proto tcp</code>).</p>
+
+<h3>3. Everyday use</h3>
+<pre><code>sudo azuldb sql              <span class="c"># SQL console; root needs no password</span>
+azuldb status                <span class="c"># is it running?</span>
+sudo azuldb restart
+journalctl -u azuldb         <span class="c"># the server's messages</span>
+systemctl status azuldb</code></pre>
+<p>Other programs connect as on Windows: <code>localhost</code>, port <code>5433</code>, user <code>azul</code> and its password.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>What</th><th>Where</th></tr></thead>
+  <tbody>
+    <tr><td>Program</td><td><code>/usr/bin/azuldb</code></td></tr>
+    <tr><td>Settings</td><td><code>/etc/azuldb/azuldb.conf</code></td></tr>
+    <tr><td>Data</td><td><code>/var/lib/azuldb</code> (owned by the system user <code>azuldb</code>)</td></tr>
+    <tr><td>Backup copies made by updates</td><td><code>/var/lib/azuldb/backups</code>, root only</td></tr>
+    <tr><td>Server messages</td><td>The system journal: <code>journalctl -u azuldb</code></td></tr>
+    <tr><td>Service</td><td><code>azuldb.service</code> (systemd)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>4. Scheduled backups</h3>
+<p><code>sudo azuldb backup --to /path/to/backups</code> saves every database in an <code>azuldb-&lt;date&gt;.sql.gz</code> file while AzulDB keeps running, without asking anything, and keeps the newest 3. BetoOS's <code>beto backup</code> uses it to take the database to the USB drive. Details in <a href="#backup-scripts">Backups for scripts</a>.</p>
+
+<h3>5. Updating</h3>
+<p>As on Windows, nothing updates by itself. There are two ways, and both keep your data:</p>
+<pre><code><span class="c"># With questions: what changes, whether to update, whether to make the backup copy first</span>
+sudo azuldb update
+<span class="c"># Without internet, with a downloaded package</span>
+sudo azuldb update ./azuldb_2.1.0_amd64.deb
+<span class="c"># Or with apt, like any package: it never asks</span>
+sudo apt update &amp;&amp; sudo apt upgrade</code></pre>
+<p>With <code>apt upgrade</code> the package makes the backup copy by itself if there is space (it always leaves at least 20% of the disk free); if there isn't, it warns you, deletes nothing and updates without a copy. To choose yourself: <code>sudo AZULDB_BACKUP=no apt upgrade</code> (no copy) or <code>AZULDB_BACKUP=yes</code> (with a copy; if it can't be made, nothing is updated). <code>azuldb update --check</code> only says whether there is a new version (exit code 10 if there is), changing nothing.</p>
+
+<h3>6. Uninstalling</h3>
+<pre><code>sudo apt remove azuldb    <span class="c"># removes the program; your data and settings stay</span>
+sudo apt purge azuldb     <span class="c"># removes everything, data and backup copies included</span></code></pre>
+</section>
+
+<!-- 16 -->
+<section id="troubleshooting">
+<h2><a class="anchor" href="#troubleshooting"><span class="num">16</span>Troubleshooting</a></h2>
+
+<h3>The server doesn't start</h3>
+<ol class="steps">
+  <li>Check the status with <code>azuldb status</code>. If it says <span class="ui">Not running</span>, try <code>azuldb start</code> and read the message.</li>
+  <li>As an administrator, open today's log in <code>C:\ProgramData\AzulDB\logs</code>; it contains the exact reason.</li>
+  <li>If another program (such as another PostgreSQL) is using the port, change it: <code>azuldb config set db.port 5434</code>, then <code>azuldb start</code>.</li>
+  <li>You can also check the <strong>AzulDB</strong> service in the Windows <span class="ui">Services</span> app.</li>
+</ol>
+
+<h3>I can't connect from another computer</h3>
+<ul>
+  <li>Make sure access isn't <code>local</code>: <code>azuldb config get db.access</code>. If you changed it, restart with <code>azuldb restart</code>.</li>
+  <li>With <code>private</code>, the other computer must be on your local network or your Tailscale (or on the network of <code>db.address</code>, if you gave one).</li>
+  <li>With <code>public</code>, the client must use an encrypted connection (<code>sslmode=require</code>).</li>
+  <li>Check that you're using the server's correct IP address and AzulDB's port (5433 by default, not 5432).</li>
+  <li>Check that the <strong>AzulDB</strong> rule is enabled in Windows Firewall and that no other antivirus or firewall is blocking the connection.</li>
+</ul>
+
+<h3 id="forgot-password">I forgot the password</h3>
+<p>Run <code>azuldb password</code> on the computer where AzulDB is installed. With administrator permission, it lets you set a new password for <code>azul</code> without asking for the old one. For other users, connect as <code>azul</code> and run <code>ALTER ROLE name PASSWORD '...';</code>.</p>
+
+<h3>"azuldb is not recognized"</h3>
+<p>Close the terminal and open a new one: the PATH is only updated in terminals opened after installation. If that doesn't help, sign out of Windows and sign back in.</p>
+
+<h3>The console says the password is wrong</h3>
+<p>AzulDB SQL connects as <code>azul</code>, so enter that user's password. Passwords are case-sensitive.</p>
+
+<h3>Messages appear in the wrong language</h3>
+<p>Change the language with <code>azuldb config set language en</code> (or <code>es</code>) and restart with <code>azuldb restart</code>. This applies to AzulDB and to the database error messages your applications and tools see.</p>
+
+<h3>"AzulDB is not installed on this computer"</h3>
+<p>You'll see this if you run <code>azuldb configure</code> without having installed the server with the installer (for example, if you only installed AzulDB Studio). Run the installer and select <span class="ui">AzulDB</span>.</p>
+</section>
+
+<!-- 17 -->
+<section id="glossary">
+<h2><a class="anchor" href="#glossary"><span class="num">17</span>Glossary</a></h2>
+<dl class="glossary">
+  <dt>Database server</dt>
+  <dd>A program that stores data and serves it to the applications that connect to it. AzulDB is a database server.</dd>
+  <dt>Database</dt>
+  <dd>A set of tables and other objects that belong together, such as everything for one shop. A single server can hold many databases.</dd>
+  <dt>User or role</dt>
+  <dd>An identity with a name and password used to connect to the server, with its own privileges. In PostgreSQL, users are called roles.</dd>
+  <dt>Superuser</dt>
+  <dd>A user with every privilege. In AzulDB it is <code>azul</code>.</dd>
+  <dt>Port</dt>
+  <dd>A number that identifies a program on a computer so it can receive connections. AzulDB uses 5433 by default.</dd>
+  <dt>Windows service</dt>
+  <dd>A program that runs in the background, without a window, and starts with Windows. The AzulDB server runs as the <strong>AzulDB</strong> service.</dd>
+  <dt>SQL</dt>
+  <dd>The language used to create tables and to query or change data.</dd>
+  <dt>Backup</dt>
+  <dd>A copy of your databases saved to a file, so you can recover them if something goes wrong.</dd>
+</dl>
+</section>
+
+<footer>
+  <p>AzulDB Manual · AzulDB 2.0.0 · PostgreSQL 19.0. PostgreSQL is a registered trademark of the PostgreSQL Community Association of Canada.</p>
+</footer>
+
+</main>
+</div>
+</body>
+</html>

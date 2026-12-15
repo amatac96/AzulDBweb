@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AzulDB Studio Manual 2.0.0</title>
+<style>
+:root {
+  --primary: #2563EB;
+  --navy: #0B1B3F;
+  --accent: #60A5FA;
+  --soft: #DBEAFE;
+  --softer: #EFF6FF;
+  --bg: #FFFFFF;
+  --bg-alt: #F8FAFC;
+  --text: #1E293B;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --code-bg: #F1F5F9;
+  --link: #1D4ED8;
+  --tip-bg: #EFF6FF;
+  --tip-border: #2563EB;
+  --warn-bg: #FFF7ED;
+  --warn-border: #EA580C;
+  --note-bg: #F8FAFC;
+  --note-border: #94A3B8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F172A;
+    --bg-alt: #111C33;
+    --text: #E2E8F0;
+    --muted: #94A3B8;
+    --border: #1E293B;
+    --code-bg: #162036;
+    --link: #93C5FD;
+    --soft: #1E3A8A;
+    --softer: #13213F;
+    --tip-bg: #13213F;
+    --tip-border: #60A5FA;
+    --warn-bg: #2A1A0E;
+    --warn-border: #FB923C;
+    --note-bg: #141E33;
+    --note-border: #64748B;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Header */
+.site-header {
+  background: linear-gradient(135deg, var(--softer) 0%, var(--soft) 100%);
+  border-bottom: 1px solid var(--border);
+}
+@media (prefers-color-scheme: dark) {
+  .site-header { background: linear-gradient(135deg, #0B1B3F 0%, #0F172A 100%); }
+}
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+.logo svg { display: block; width: 210px; height: auto; }
+.logo .on-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  .logo .on-light { display: none; }
+  .logo .on-dark { display: block; }
+}
+.header-text h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--navy);
+  font-weight: 700;
+}
+@media (prefers-color-scheme: dark) { .header-text h1 { color: #FFFFFF; } }
+.version {
+  display: inline-block;
+  margin-top: .45rem;
+  padding: .15rem .7rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+/* Layout */
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 820px);
+  gap: 3rem;
+  justify-content: center;
+}
+.toc {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 2rem 0 2rem;
+  font-size: .92rem;
+}
+.toc h2 {
+  margin: 0 0 .6rem;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+.toc li { counter-increment: toc; }
+.toc a {
+  display: block;
+  padding: .3rem .6rem;
+  border-left: 2px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+.toc a::before {
+  content: counter(toc) ".";
+  display: inline-block;
+  min-width: 1.7em;
+  color: var(--muted);
+}
+.toc a:hover { border-left-color: var(--primary); color: var(--primary); background: var(--softer); }
+@media (prefers-color-scheme: dark) { .toc a:hover { color: var(--accent); } }
+
+main { padding: 1.5rem 0 4rem; min-width: 0; }
+main > p.intro { font-size: 1.07rem; color: var(--muted); }
+
+section { padding-top: .5rem; }
+section + section { border-top: 1px solid var(--border); margin-top: 2.5rem; }
+h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 1.6rem 0 .8rem;
+  color: var(--navy);
+}
+@media (prefers-color-scheme: dark) { h2 { color: #FFFFFF; } }
+h2 .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  margin-right: .6rem;
+  padding: 0 .4rem;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 1rem;
+  vertical-align: .15em;
+}
+h2 a.anchor, h3 a.anchor { color: inherit; text-decoration: none; }
+h2 a.anchor:hover::after, h3 a.anchor:hover::after { content: " #"; color: var(--accent); }
+h3 { font-size: 1.15rem; margin: 1.6rem 0 .5rem; }
+p, ul, ol, table, pre, .callout, dl { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.5rem; }
+li { margin: .25rem 0; }
+li > ul, li > ol { margin: .25rem 0; }
+
+/* Code */
+code, pre, kbd {
+  font-family: Consolas, "JetBrains Mono", monospace;
+  font-size: .9em;
+}
+code {
+  background: var(--code-bg);
+  padding: .1em .35em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: .85rem 1rem;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .88rem; overflow-wrap: normal; }
+.c { color: var(--muted); }
+kbd {
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: .05em .4em;
+  background: var(--bg-alt);
+}
+.ui { font-weight: 600; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { border: 1px solid var(--border); padding: .5rem .7rem; text-align: left; vertical-align: top; }
+th { background: var(--softer); font-weight: 600; }
+tbody tr:nth-child(even) td { background: var(--bg-alt); }
+.table-wrap { overflow-x: auto; margin-bottom: 1rem; }
+.table-wrap table { margin: 0; }
+
+/* Callouts */
+.callout {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--note-border);
+  background: var(--note-bg);
+  border-radius: 6px;
+  padding: .75rem 1rem;
+}
+.callout > :last-child { margin-bottom: 0; }
+.callout .label { display: block; font-weight: 700; margin-bottom: .2rem; }
+.callout.tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+.callout.tip .label { color: var(--primary); }
+@media (prefers-color-scheme: dark) { .callout.tip .label { color: var(--accent); } }
+.callout.warn { border-left-color: var(--warn-border); background: var(--warn-bg); }
+.callout.warn .label { color: var(--warn-border); }
+
+/* Steps */
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.6rem;
+  margin: .7rem 0;
+}
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: .05rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (prefers-color-scheme: dark) { ol.steps > li::before { color: #FFFFFF; } }
+
+dl.glossary dt { font-weight: 700; margin-top: .8rem; }
+dl.glossary dd { margin: .15rem 0 0 0; padding-left: 1rem; border-left: 2px solid var(--soft); }
+
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+  padding-top: 1rem;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+/* Narrow screens: the table of contents goes on top */
+@media (max-width: 960px) {
+  .layout { display: block; }
+  .toc {
+    position: static;
+    max-height: none;
+    margin-top: 1.5rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-alt);
+  }
+  .toc ol { columns: 2; column-gap: 1.5rem; }
+  .toc a { border-left: none; padding: .2rem 0; }
+  .toc a:hover { background: none; }
+}
+@media (max-width: 560px) {
+  .toc ol { columns: 1; }
+  .header-inner { gap: 1rem; }
+  .logo svg { width: 170px; }
+  .header-text h1 { font-size: 1.55rem; }
+}
+
+/* Print */
+@media print {
+  :root {
+    --bg: #FFFFFF; --bg-alt: #FFFFFF; --text: #000000; --muted: #333333;
+    --border: #BBBBBB; --code-bg: #F3F4F6; --link: #000000;
+  }
+  body { font-size: 11pt; }
+  .toc { display: none; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .site-header { background: none; border-bottom: 2px solid #000000; }
+  .logo .on-light { display: block !important; }
+  .logo .on-dark { display: none !important; }
+  .version { background: none; color: #000000; border: 1px solid #000000; }
+  h2 { page-break-after: avoid; color: #000000; }
+  h2 .num { background: none; color: #000000; border: 1px solid #000000; }
+  pre, table, .callout { page-break-inside: avoid; }
+  a { text-decoration: none; }
+  section + section { border-top: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo"><svg class="on-light" xmlns="http://www.w3.org/2000/svg" width="1013.5" height="210" viewBox="0 0 1013.5 210" role="img" aria-label="AzulDB Studio">
+  <title>AzulDB Studio</title>
+  <g transform="scale(1.05)">
+  <defs>
+    <mask id="studio-cut-light" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+      <rect width="200" height="200" fill="#FFFFFF"/>
+      <path d="M40 112 A60 18 0 0 0 160 112" fill="none" stroke="#000000" stroke-width="5"/>
+      <path d="M40 142 A60 18 0 0 0 160 142" fill="none" stroke="#000000" stroke-width="5"/>
+      <ellipse cx="100" cy="50" rx="60" ry="18" fill="none" stroke="#000000" stroke-width="3"/>
+    </mask>
+  </defs>
+  <g mask="url(#studio-cut-light)">
+    <path d="M40 50 L40 170 A60 18 0 0 0 160 170 L160 50 Z" fill="#2563EB"/>
+    <ellipse cx="100" cy="50" rx="60" ry="18" fill="#60A5FA"/>
+  </g>
+  <path d="M54 46 C26 42 14 76 18 106 C20 124 34 130 46 120 C40 100 42 74 54 46 Z" fill="#1E3A8A"/>
+  <path d="M146 46 C174 42 186 76 182 106 C180 124 166 130 154 120 C160 100 158 74 146 46 Z" fill="#1E3A8A"/>
+  <circle cx="77" cy="80" r="9.5" fill="#0B1B3F"/>
+  <circle cx="123" cy="80" r="9.5" fill="#0B1B3F"/>
+  <circle cx="80.5" cy="76.5" r="3.2" fill="#FFFFFF"/>
+  <circle cx="126.5" cy="76.5" r="3.2" fill="#FFFFFF"/>
+  <ellipse cx="100" cy="101" rx="24" ry="13" fill="#DBEAFE"/>
+  <path d="M91 105 C91 121 95 126 100 126 C105 126 109 121 109 105 Z" fill="#F472B6"/>
+  <ellipse cx="100" cy="95" rx="8" ry="5.5" fill="#0B1B3F"/>
+  </g>
+  <path fill="#0B1B3F" d="M248.6 142.96 267.216 67.04H286.976L305.8 142.96H289.888L286.248 125.80000000000001H268.152L264.512 142.96ZM270.752 113.32000000000001H283.544L279.904 95.01600000000002Q279.176 91.06400000000001 278.39599999999996 87.16400000000002Q277.616 83.26400000000001 277.2 81.08000000000001Q276.784 83.26400000000001 276.108 87.11200000000001Q275.432 90.96000000000001 274.6 94.912Z M312.55999999999995 142.96V129.44L340.84799999999996 99.28H313.59999999999997V85.76000000000002H359.256V99.28L330.96799999999996 129.44H360.4V142.96Z M395.75999999999993 144.0Q384.21599999999995 144.0 377.71599999999995 137.76Q371.21599999999995 131.52 371.21599999999995 120.70400000000001V85.76000000000002H386.8159999999999V120.60000000000001Q386.8159999999999 130.48000000000002 395.75999999999993 130.48000000000002Q400.02399999999994 130.48000000000002 402.3639999999999 127.93200000000002Q404.70399999999995 125.38400000000001 404.70399999999995 120.60000000000001V85.76000000000002H420.304V120.70400000000001Q420.304 131.624 413.75199999999995 137.812Q407.19999999999993 144.0 395.75999999999993 144.0Z M464.9199999999999 142.96Q458.8879999999999 142.96 454.3119999999999 140.412Q449.73599999999993 137.864 447.18799999999993 133.288Q444.63999999999993 128.71200000000002 444.63999999999993 122.68V81.08000000000001H426.43999999999994V67.04H460.2399999999999V122.16000000000001Q460.2399999999999 125.17600000000002 461.9559999999999 127.04800000000002Q463.6719999999999 128.92000000000002 466.4799999999999 128.92000000000002H482.5999999999999V142.96Z"/>
+  <path fill="#2563EB" d="M489.6719999999999 142.96V67.04H514.3199999999999Q522.2239999999999 67.04 528.0999999999999 70.05600000000001Q533.9759999999999 73.07200000000002 537.252 78.53200000000001Q540.5279999999999 83.99200000000002 540.5279999999999 91.376V118.52000000000001Q540.5279999999999 125.80000000000001 537.252 131.312Q533.9759999999999 136.824 528.0999999999999 139.892Q522.2239999999999 142.96 514.3199999999999 142.96ZM505.2719999999999 128.92000000000002H514.3199999999999Q518.9999999999999 128.92000000000002 521.9639999999999 126.00800000000001Q524.9279999999999 123.096 524.9279999999999 118.52000000000001V91.376Q524.9279999999999 86.80000000000001 521.9639999999999 83.94000000000001Q518.9999999999999 81.08000000000001 514.3199999999999 81.08000000000001H505.2719999999999Z M549.2639999999999 142.96V67.04H573.7039999999998Q581.2959999999998 67.04 586.9639999999998 69.48400000000001Q592.6319999999998 71.92800000000001 595.8039999999999 76.29600000000002Q598.9759999999999 80.66400000000002 598.9759999999999 86.59200000000001Q598.9759999999999 93.04000000000002 595.4399999999998 97.35600000000002Q591.9039999999999 101.67200000000001 586.2879999999999 102.50400000000002V102.71200000000002Q590.5519999999999 103.12800000000001 593.8279999999999 105.67600000000002Q597.1039999999998 108.22400000000002 598.9239999999999 112.17600000000002Q600.7439999999999 116.12800000000001 600.7439999999999 121.016Q600.7439999999999 127.56800000000001 597.4679999999998 132.508Q594.1919999999999 137.448 588.3159999999998 140.204Q582.4399999999998 142.96 574.6399999999999 142.96ZM564.3439999999998 97.61600000000001H573.4959999999999Q578.0719999999999 97.61600000000001 580.6719999999998 95.17200000000001Q583.2719999999998 92.72800000000001 583.2719999999998 88.56800000000001Q583.2719999999998 84.304 580.6719999999998 81.964Q578.0719999999999 79.62400000000001 573.4959999999999 79.62400000000001H564.3439999999998ZM564.3439999999998 130.376H574.1199999999999Q579.2159999999999 130.376 582.1279999999999 127.672Q585.0399999999998 124.968 585.0399999999998 120.18400000000001Q585.0399999999998 115.4 582.1279999999999 112.644Q579.2159999999999 109.888 574.1199999999999 109.888H564.3439999999998Z"/><path fill="#64748B" d="M658.736 144.0Q647.712 144.0 641.1600000000001 138.176Q634.6080000000001 132.352 634.6080000000001 122.16000000000001H643.968Q643.968 128.50400000000002 648.024 132.092Q652.08 135.68 658.736 135.68Q665.184 135.68 669.0319999999999 131.936Q672.88 128.192 672.88 122.16000000000001Q672.88 117.584 670.4359999999999 114.20400000000001Q667.992 110.82400000000001 663.416 109.57600000000001L651.872 106.352Q644.696 104.272 640.588 98.916Q636.48 93.56 636.48 86.28Q636.48 80.248 639.184 75.672Q641.888 71.096 646.7760000000001 68.548Q651.664 66.0 658.008 66.0Q664.456 66.0 669.396 68.548Q674.336 71.096 677.144 75.62Q679.952 80.144 679.952 86.072H670.592Q670.592 80.872 667.056 77.596Q663.52 74.32000000000001 658.008 74.32000000000001Q652.496 74.32000000000001 649.0640000000001 77.596Q645.6320000000001 80.872 645.6320000000001 86.072Q645.6320000000001 90.232 647.868 93.196Q650.104 96.16 654.16 97.304L666.016 100.632Q673.6080000000001 102.712 677.82 108.48400000000001Q682.032 114.256 682.032 122.16000000000001Q682.032 132.144 675.6880000000001 138.072Q669.344 144.0 658.736 144.0ZM726.4399999999999 142.96Q719.3679999999999 142.96 715.104 138.852Q710.84 134.744 710.84 127.88000000000001V94.28800000000001H694.408V85.76H710.84V69.64H720.1999999999999V85.76H743.6V94.28800000000001H720.1999999999999V127.88000000000001Q720.1999999999999 130.792 721.9159999999999 132.61200000000002Q723.632 134.43200000000002 726.4399999999999 134.43200000000002H743.0799999999999V142.96ZM783.016 144.0Q773.136 144.0 767.208 138.12400000000002Q761.28 132.24800000000002 761.28 122.16000000000001V85.76H770.64V122.16000000000001Q770.64 128.4 773.968 132.092Q777.2959999999999 135.78400000000002 783.016 135.78400000000002Q788.8399999999999 135.78400000000002 792.2199999999999 132.092Q795.5999999999999 128.4 795.5999999999999 122.16000000000001V85.76H804.9599999999999V122.16000000000001Q804.9599999999999 132.24800000000002 798.9279999999999 138.12400000000002Q792.896 144.0 783.016 144.0ZM842.1919999999999 144.0Q833.664 144.0 828.516 138.28Q823.3679999999999 132.56 823.3679999999999 122.784V106.04Q823.3679999999999 96.16 828.4639999999999 90.44Q833.56 84.72 842.1919999999999 84.72Q848.64 84.72 852.852 87.944Q857.064 91.168 857.896 96.68H858.0L857.7919999999999 83.68V67.04H867.1519999999999V142.96H857.7919999999999V132.04000000000002H857.688Q856.9599999999999 137.656 852.8 140.828Q848.64 144.0 842.1919999999999 144.0ZM845.3119999999999 135.888Q851.136 135.888 854.4639999999999 132.248Q857.7919999999999 128.608 857.7919999999999 122.16000000000001V106.56Q857.7919999999999 100.112 854.4639999999999 96.472Q851.136 92.832 845.3119999999999 92.832Q839.3839999999999 92.832 836.0559999999999 95.9Q832.728 98.968 832.728 106.04V122.68Q832.728 129.648 836.0559999999999 132.768Q839.3839999999999 135.888 845.3119999999999 135.888ZM885.56 142.96V134.43200000000002H905.8399999999999V94.28800000000001H887.6399999999999V85.76H915.1999999999999V134.43200000000002H934.4399999999999V142.96ZM909.4799999999999 75.464Q906.048 75.464 904.072 73.696Q902.096 71.928 902.096 68.912Q902.096 65.792 904.072 63.972Q906.048 62.152 909.4799999999999 62.152Q912.9119999999999 62.152 914.8879999999999 63.972Q916.8639999999999 65.792 916.8639999999999 68.912Q916.8639999999999 71.928 914.8879999999999 73.696Q912.9119999999999 75.464 909.4799999999999 75.464ZM970.3199999999999 143.792Q960.0239999999999 143.792 953.9399999999998 137.76Q947.8559999999999 131.728 947.8559999999999 120.912V107.808Q947.8559999999999 96.888 953.8879999999999 90.908Q959.9199999999998 84.928 970.3199999999999 84.928Q980.7199999999999 84.928 986.752 90.908Q992.7839999999999 96.888 992.7839999999999 107.808V120.912Q992.7839999999999 131.728 986.6999999999998 137.76Q980.6159999999999 143.792 970.3199999999999 143.792ZM970.3199999999999 135.472Q976.4559999999999 135.472 979.9399999999998 132.04000000000002Q983.4239999999999 128.608 983.4239999999999 121.952V106.768Q983.4239999999999 100.112 979.9399999999998 96.68Q976.4559999999999 93.248 970.3199999999999 93.248Q964.2879999999999 93.248 960.752 96.68Q957.2159999999999 100.112 957.2159999999999 106.768V121.952Q957.2159999999999 128.608 960.752 132.04000000000002Q964.2879999999999 135.472 970.3199999999999 135.472Z"/>
+</svg>
+<svg class="on-dark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1013.5" height="210" viewBox="0 0 1013.5 210" role="img" aria-label="AzulDB Studio">
+  <title>AzulDB Studio</title>
+  <g transform="scale(1.05)">
+  <defs>
+    <mask id="studio-cut-dark" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+      <rect width="200" height="200" fill="#FFFFFF"/>
+      <path d="M40 112 A60 18 0 0 0 160 112" fill="none" stroke="#000000" stroke-width="5"/>
+      <path d="M40 142 A60 18 0 0 0 160 142" fill="none" stroke="#000000" stroke-width="5"/>
+      <ellipse cx="100" cy="50" rx="60" ry="18" fill="none" stroke="#000000" stroke-width="3"/>
+    </mask>
+  </defs>
+  <g mask="url(#studio-cut-dark)">
+    <path d="M40 50 L40 170 A60 18 0 0 0 160 170 L160 50 Z" fill="#2563EB"/>
+    <ellipse cx="100" cy="50" rx="60" ry="18" fill="#60A5FA"/>
+  </g>
+  <path d="M54 46 C26 42 14 76 18 106 C20 124 34 130 46 120 C40 100 42 74 54 46 Z" fill="#93C5FD"/>
+  <path d="M146 46 C174 42 186 76 182 106 C180 124 166 130 154 120 C160 100 158 74 146 46 Z" fill="#93C5FD"/>
+  <circle cx="77" cy="80" r="9.5" fill="#0B1B3F"/>
+  <circle cx="123" cy="80" r="9.5" fill="#0B1B3F"/>
+  <circle cx="80.5" cy="76.5" r="3.2" fill="#FFFFFF"/>
+  <circle cx="126.5" cy="76.5" r="3.2" fill="#FFFFFF"/>
+  <ellipse cx="100" cy="101" rx="24" ry="13" fill="#DBEAFE"/>
+  <path d="M91 105 C91 121 95 126 100 126 C105 126 109 121 109 105 Z" fill="#F472B6"/>
+  <ellipse cx="100" cy="95" rx="8" ry="5.5" fill="#0B1B3F"/>
+  </g>
+  <path fill="#FFFFFF" d="M248.6 142.96 267.216 67.04H286.976L305.8 142.96H289.888L286.248 125.80000000000001H268.152L264.512 142.96ZM270.752 113.32000000000001H283.544L279.904 95.01600000000002Q279.176 91.06400000000001 278.39599999999996 87.16400000000002Q277.616 83.26400000000001 277.2 81.08000000000001Q276.784 83.26400000000001 276.108 87.11200000000001Q275.432 90.96000000000001 274.6 94.912Z M312.55999999999995 142.96V129.44L340.84799999999996 99.28H313.59999999999997V85.76000000000002H359.256V99.28L330.96799999999996 129.44H360.4V142.96Z M395.75999999999993 144.0Q384.21599999999995 144.0 377.71599999999995 137.76Q371.21599999999995 131.52 371.21599999999995 120.70400000000001V85.76000000000002H386.8159999999999V120.60000000000001Q386.8159999999999 130.48000000000002 395.75999999999993 130.48000000000002Q400.02399999999994 130.48000000000002 402.3639999999999 127.93200000000002Q404.70399999999995 125.38400000000001 404.70399999999995 120.60000000000001V85.76000000000002H420.304V120.70400000000001Q420.304 131.624 413.75199999999995 137.812Q407.19999999999993 144.0 395.75999999999993 144.0Z M464.9199999999999 142.96Q458.8879999999999 142.96 454.3119999999999 140.412Q449.73599999999993 137.864 447.18799999999993 133.288Q444.63999999999993 128.71200000000002 444.63999999999993 122.68V81.08000000000001H426.43999999999994V67.04H460.2399999999999V122.16000000000001Q460.2399999999999 125.17600000000002 461.9559999999999 127.04800000000002Q463.6719999999999 128.92000000000002 466.4799999999999 128.92000000000002H482.5999999999999V142.96Z"/>
+  <path fill="#60A5FA" d="M489.6719999999999 142.96V67.04H514.3199999999999Q522.2239999999999 67.04 528.0999999999999 70.05600000000001Q533.9759999999999 73.07200000000002 537.252 78.53200000000001Q540.5279999999999 83.99200000000002 540.5279999999999 91.376V118.52000000000001Q540.5279999999999 125.80000000000001 537.252 131.312Q533.9759999999999 136.824 528.0999999999999 139.892Q522.2239999999999 142.96 514.3199999999999 142.96ZM505.2719999999999 128.92000000000002H514.3199999999999Q518.9999999999999 128.92000000000002 521.9639999999999 126.00800000000001Q524.9279999999999 123.096 524.9279999999999 118.52000000000001V91.376Q524.9279999999999 86.80000000000001 521.9639999999999 83.94000000000001Q518.9999999999999 81.08000000000001 514.3199999999999 81.08000000000001H505.2719999999999Z M549.2639999999999 142.96V67.04H573.7039999999998Q581.2959999999998 67.04 586.9639999999998 69.48400000000001Q592.6319999999998 71.92800000000001 595.8039999999999 76.29600000000002Q598.9759999999999 80.66400000000002 598.9759999999999 86.59200000000001Q598.9759999999999 93.04000000000002 595.4399999999998 97.35600000000002Q591.9039999999999 101.67200000000001 586.2879999999999 102.50400000000002V102.71200000000002Q590.5519999999999 103.12800000000001 593.8279999999999 105.67600000000002Q597.1039999999998 108.22400000000002 598.9239999999999 112.17600000000002Q600.7439999999999 116.12800000000001 600.7439999999999 121.016Q600.7439999999999 127.56800000000001 597.4679999999998 132.508Q594.1919999999999 137.448 588.3159999999998 140.204Q582.4399999999998 142.96 574.6399999999999 142.96ZM564.3439999999998 97.61600000000001H573.4959999999999Q578.0719999999999 97.61600000000001 580.6719999999998 95.17200000000001Q583.2719999999998 92.72800000000001 583.2719999999998 88.56800000000001Q583.2719999999998 84.304 580.6719999999998 81.964Q578.0719999999999 79.62400000000001 573.4959999999999 79.62400000000001H564.3439999999998ZM564.3439999999998 130.376H574.1199999999999Q579.2159999999999 130.376 582.1279999999999 127.672Q585.0399999999998 124.968 585.0399999999998 120.18400000000001Q585.0399999999998 115.4 582.1279999999999 112.644Q579.2159999999999 109.888 574.1199999999999 109.888H564.3439999999998Z"/><path fill="#94A3B8" d="M658.736 144.0Q647.712 144.0 641.1600000000001 138.176Q634.6080000000001 132.352 634.6080000000001 122.16000000000001H643.968Q643.968 128.50400000000002 648.024 132.092Q652.08 135.68 658.736 135.68Q665.184 135.68 669.0319999999999 131.936Q672.88 128.192 672.88 122.16000000000001Q672.88 117.584 670.4359999999999 114.20400000000001Q667.992 110.82400000000001 663.416 109.57600000000001L651.872 106.352Q644.696 104.272 640.588 98.916Q636.48 93.56 636.48 86.28Q636.48 80.248 639.184 75.672Q641.888 71.096 646.7760000000001 68.548Q651.664 66.0 658.008 66.0Q664.456 66.0 669.396 68.548Q674.336 71.096 677.144 75.62Q679.952 80.144 679.952 86.072H670.592Q670.592 80.872 667.056 77.596Q663.52 74.32000000000001 658.008 74.32000000000001Q652.496 74.32000000000001 649.0640000000001 77.596Q645.6320000000001 80.872 645.6320000000001 86.072Q645.6320000000001 90.232 647.868 93.196Q650.104 96.16 654.16 97.304L666.016 100.632Q673.6080000000001 102.712 677.82 108.48400000000001Q682.032 114.256 682.032 122.16000000000001Q682.032 132.144 675.6880000000001 138.072Q669.344 144.0 658.736 144.0ZM726.4399999999999 142.96Q719.3679999999999 142.96 715.104 138.852Q710.84 134.744 710.84 127.88000000000001V94.28800000000001H694.408V85.76H710.84V69.64H720.1999999999999V85.76H743.6V94.28800000000001H720.1999999999999V127.88000000000001Q720.1999999999999 130.792 721.9159999999999 132.61200000000002Q723.632 134.43200000000002 726.4399999999999 134.43200000000002H743.0799999999999V142.96ZM783.016 144.0Q773.136 144.0 767.208 138.12400000000002Q761.28 132.24800000000002 761.28 122.16000000000001V85.76H770.64V122.16000000000001Q770.64 128.4 773.968 132.092Q777.2959999999999 135.78400000000002 783.016 135.78400000000002Q788.8399999999999 135.78400000000002 792.2199999999999 132.092Q795.5999999999999 128.4 795.5999999999999 122.16000000000001V85.76H804.9599999999999V122.16000000000001Q804.9599999999999 132.24800000000002 798.9279999999999 138.12400000000002Q792.896 144.0 783.016 144.0ZM842.1919999999999 144.0Q833.664 144.0 828.516 138.28Q823.3679999999999 132.56 823.3679999999999 122.784V106.04Q823.3679999999999 96.16 828.4639999999999 90.44Q833.56 84.72 842.1919999999999 84.72Q848.64 84.72 852.852 87.944Q857.064 91.168 857.896 96.68H858.0L857.7919999999999 83.68V67.04H867.1519999999999V142.96H857.7919999999999V132.04000000000002H857.688Q856.9599999999999 137.656 852.8 140.828Q848.64 144.0 842.1919999999999 144.0ZM845.3119999999999 135.888Q851.136 135.888 854.4639999999999 132.248Q857.7919999999999 128.608 857.7919999999999 122.16000000000001V106.56Q857.7919999999999 100.112 854.4639999999999 96.472Q851.136 92.832 845.3119999999999 92.832Q839.3839999999999 92.832 836.0559999999999 95.9Q832.728 98.968 832.728 106.04V122.68Q832.728 129.648 836.0559999999999 132.768Q839.3839999999999 135.888 845.3119999999999 135.888ZM885.56 142.96V134.43200000000002H905.8399999999999V94.28800000000001H887.6399999999999V85.76H915.1999999999999V134.43200000000002H934.4399999999999V142.96ZM909.4799999999999 75.464Q906.048 75.464 904.072 73.696Q902.096 71.928 902.096 68.912Q902.096 65.792 904.072 63.972Q906.048 62.152 909.4799999999999 62.152Q912.9119999999999 62.152 914.8879999999999 63.972Q916.8639999999999 65.792 916.8639999999999 68.912Q916.8639999999999 71.928 914.8879999999999 73.696Q912.9119999999999 75.464 909.4799999999999 75.464ZM970.3199999999999 143.792Q960.0239999999999 143.792 953.9399999999998 137.76Q947.8559999999999 131.728 947.8559999999999 120.912V107.808Q947.8559999999999 96.888 953.8879999999999 90.908Q959.9199999999998 84.928 970.3199999999999 84.928Q980.7199999999999 84.928 986.752 90.908Q992.7839999999999 96.888 992.7839999999999 107.808V120.912Q992.7839999999999 131.728 986.6999999999998 137.76Q980.6159999999999 143.792 970.3199999999999 143.792ZM970.3199999999999 135.472Q976.4559999999999 135.472 979.9399999999998 132.04000000000002Q983.4239999999999 128.608 983.4239999999999 121.952V106.768Q983.4239999999999 100.112 979.9399999999998 96.68Q976.4559999999999 93.248 970.3199999999999 93.248Q964.2879999999999 93.248 960.752 96.68Q957.2159999999999 100.112 957.2159999999999 106.768V121.952Q957.2159999999999 128.608 960.752 132.04000000000002Q964.2879999999999 135.472 970.3199999999999 135.472Z"/>
+</svg></div>
+    <div class="header-text">
+      <h1>AzulDB Studio Manual</h1>
+      <span class="version">AzulDB Studio 2.0.0</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+<nav class="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#what-is">What AzulDB Studio is</a></li>
+    <li><a href="#first-start">First start</a></li>
+    <li><a href="#window">The main window</a></li>
+    <li><a href="#connect">Connecting to servers</a></li>
+    <li><a href="#databases">Creating a database</a></li>
+    <li><a href="#tables">Creating tables</a></li>
+    <li><a href="#data">Viewing and editing data</a></li>
+    <li><a href="#query-tool">The Query Tool</a></li>
+    <li><a href="#psql">The PSQL Tool</a></li>
+    <li><a href="#functions">Functions, procedures and triggers</a></li>
+    <li><a href="#debugger">Debugging PL/pgSQL</a></li>
+    <li><a href="#roles">Users, roles and privileges</a></li>
+    <li><a href="#backups">Backup and restore</a></li>
+    <li><a href="#import">Importing and exporting data</a></li>
+    <li><a href="#erd">ERD diagrams</a></li>
+    <li><a href="#schema-diff">Comparing schemas</a></li>
+    <li><a href="#dashboard">Dashboard and server activity</a></li>
+    <li><a href="#search">Searching for objects</a></li>
+    <li><a href="#preferences">Useful preferences</a></li>
+    <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+    <li><a href="#settings">Where settings are kept</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#help">More help and credits</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<p class="intro">This manual shows how to use AzulDB Studio to manage your servers and work with your databases: connect, create tables, write and run SQL, build functions, manage users, back up your data and solve the most common problems.</p>
+
+<!-- 1 -->
+<section id="what-is">
+<h2><a class="anchor" href="#what-is"><span class="num">1</span>What AzulDB Studio is</a></h2>
+<p>AzulDB Studio is the graphical tool for administering AzulDB and developing on it. AzulDB is a database server for Windows built on PostgreSQL 19.0, so AzulDB Studio works with any other PostgreSQL server as well.</p>
+<p>With AzulDB Studio you can:</p>
+<ul>
+  <li>Browse your servers and databases in an object tree.</li>
+  <li>Create and change databases, tables, views, functions, procedures and triggers, using dialogs or SQL.</li>
+  <li>Write and run queries, inspect their execution plans and export the results.</li>
+  <li>View and edit table data in a spreadsheet-like grid.</li>
+  <li>Manage users and permissions, take and restore backups, import and export CSV files.</li>
+  <li>Open the <code>psql</code> console, draw diagrams of your tables and compare schemas.</li>
+</ul>
+<p>It is a desktop application: open it from <span class="ui">Start &gt; AzulDB &gt; AzulDB Studio</span>. It runs on your computer and does not depend on any cloud service.</p>
+
+<h3>With or without the AzulDB server</h3>
+<p>The AzulDB installer lets you choose what to install: the AzulDB server, AzulDB Studio, or both.</p>
+<ul>
+  <li><strong>With AzulDB on the same computer:</strong> AzulDB Studio finds the server by itself and lists it, ready to connect.</li>
+  <li><strong>AzulDB Studio alone:</strong> use it to manage an AzulDB or PostgreSQL server on another computer, on your network, over a VPN or at a cloud provider. The PostgreSQL client tools (<code>psql</code>, <code>pg_dump</code>, <code>pg_dumpall</code> and <code>pg_restore</code>) are installed anyway, so backups, restores and the PSQL console work just the same.</li>
+</ul>
+
+<div class="callout note">
+  <span class="label">How it differs from similar tools</span>
+  <p>AzulDB Studio has no wizards for creating servers at cloud providers, and it does not check the internet for updates: new versions come with the AzulDB installer or with <code>azuldb update</code>, which closes AzulDB Studio if it's open before updating it.</p>
+</div>
+</section>
+
+<!-- 2 -->
+<section id="first-start">
+<h2><a class="anchor" href="#first-start"><span class="num">2</span>First start</a></h2>
+<ol class="steps">
+  <li>Open <span class="ui">Start &gt; AzulDB &gt; AzulDB Studio</span>. The first start takes a few seconds longer while it prepares its settings.</li>
+  <li>The main window opens on the welcome page. On the left, the <span class="ui">Object Explorer</span> shows <span class="ui">Servers</span>.</li>
+  <li>If AzulDB is installed on this computer, expand <span class="ui">Servers</span>: you will see a server named <strong>AzulDB</strong>. Click it to connect (see <a href="#connect">Connecting to servers</a>).</li>
+</ol>
+
+<h3>Language</h3>
+<p>AzulDB Studio starts in AzulDB's language (English or Spanish). If you installed it without the server, it uses the language you picked in the installer. You can change it at any time in the <a href="#preferences">preferences</a>.</p>
+<div class="callout note">
+  <span class="label">Partly translated screens</span>
+  <p>Almost all of the interface is translated into Spanish. A few technical texts stay in English, such as the names of the workspaces (Query Tool Workspace) and some advanced options.</p>
+</div>
+
+<h3>Light or dark theme</h3>
+<p>By default AzulDB Studio follows the Windows theme: if Windows uses dark mode, so does AzulDB Studio. You can pick a fixed theme in the <a href="#preferences">preferences</a>.</p>
+</section>
+
+<!-- 3 -->
+<section id="window">
+<h2><a class="anchor" href="#window"><span class="num">3</span>The main window</a></h2>
+
+<h3>The menu bar</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Menu</th><th>What it is for</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">File</span></td><td><span class="ui">Preferences</span>, <span class="ui">Reset Layout</span> to put the panels back where they started, <span class="ui">View Logs...</span> for the startup log, <span class="ui">Configure runtime...</span> and exit.</td></tr>
+    <tr><td><span class="ui">Object</span></td><td>Actions for the object selected in the tree: create, view properties, drop, refresh, connect or disconnect a server, and so on. It is the same menu you get by right-clicking an object.</td></tr>
+    <tr><td><span class="ui">Tools</span></td><td><span class="ui">Query Tool</span>, <span class="ui">PSQL Tool</span>, <span class="ui">ERD Tool</span>, <span class="ui">Schema Diff</span>, <span class="ui">Backup...</span>, <span class="ui">Restore...</span>, <span class="ui">Grant Wizard...</span>, <span class="ui">Import/Export Data...</span>, <span class="ui">Search Objects...</span>, <span class="ui">Maintenance...</span> and more.</td></tr>
+    <tr><td><span class="ui">Edit</span>, <span class="ui">View</span>, <span class="ui">Window</span></td><td>Copy and paste, reload the window, zoom in and out (<kbd>Ctrl</kbd>+<kbd>+</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd>) and full screen.</td></tr>
+    <tr><td><span class="ui">Help</span></td><td><span class="ui">Quick Search</span>, <span class="ui">AzulDB Studio Manual</span> (this manual), <span class="ui">AzulDB Website</span>, <span class="ui">pgAdmin 4 Website</span> (the program AzulDB Studio is based on), <span class="ui">PostgreSQL Website</span> and <span class="ui">About AzulDB Studio</span> (version).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>The left bar: workspaces</h3>
+<p>Along the left edge there is a narrow bar of buttons. Each one opens a <em>workspace</em>, a view dedicated to one kind of work:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Button</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td>Default Workspace (tree)</td><td>The normal view: the Object Explorer and the tabs for the selected object.</td></tr>
+    <tr><td>Query Tool Workspace</td><td>All your Query Tool tabs, full width, without the object tree. You can also start a new query here by choosing a server, database and user.</td></tr>
+    <tr><td>PSQL Tool Workspace</td><td>Your open <code>psql</code> consoles.</td></tr>
+    <tr><td>Schema Diff Workspace</td><td>Your schema comparisons.</td></tr>
+    <tr><td>Gear (bottom)</td><td>Opens <span class="ui">Preferences</span>.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>In the Query Tool Workspace and the PSQL Tool Workspace, the welcome tab can't be closed: from it you can always open a new query or console, even after closing all the others.</p>
+
+<h3>The Object Explorer</h3>
+<p>The tree on the left shows everything on your servers. Click an item's arrow to expand it. The usual structure is:</p>
+<pre><code>Servers
+└─ AzulDB
+   ├─ Databases
+   │  └─ azul
+   │     ├─ Schemas
+   │     │  └─ public
+   │     │     ├─ Tables
+   │     │     ├─ Views
+   │     │     ├─ Functions
+   │     │     ├─ Procedures
+   │     │     ├─ Trigger Functions
+   │     │     ├─ Sequences
+   │     │     └─ ...
+   │     └─ Extensions, ...
+   ├─ Login/Group Roles
+   └─ Tablespaces</code></pre>
+<ul>
+  <li><strong>Databases</strong>: every database on the server. A database connects when you expand it.</li>
+  <li><strong>Schemas</strong>: folders inside a database. Your objects go into <code>public</code> by default.</li>
+  <li><strong>Login/Group Roles</strong>: the server's users and groups.</li>
+  <li><strong>Tablespaces</strong>: storage locations on the server. You rarely need to touch them.</li>
+</ul>
+<div class="callout tip">
+  <span class="label">Refreshing the tree</span>
+  <p>Objects you create with SQL do not show up in the tree by themselves. Select the folder (for example <span class="ui">Tables</span>), right-click it and choose <span class="ui">Refresh</span>, or press <kbd>F5</kbd> while the tree has the focus.</p>
+</div>
+
+<h3>Tabs for the selected object</h3>
+<p>To the right of the tree, a set of tabs shows information about the selected object:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Tab</th><th>Contents</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Dashboard</span></td><td>Graphs and activity for the server or database (see <a href="#dashboard">Dashboard</a>).</td></tr>
+    <tr><td><span class="ui">Properties</span></td><td>The object's settings: name, owner, comment and more. To change them, click the edit button or use <span class="ui">Object &gt; Properties...</span></td></tr>
+    <tr><td><span class="ui">SQL</span></td><td>The SQL that creates the object. Handy for copying, or for learning.</td></tr>
+    <tr><td><span class="ui">Statistics</span></td><td>Usage figures: rows, size, reads, scans.</td></tr>
+    <tr><td><span class="ui">Dependencies</span></td><td>The objects the selected one depends on.</td></tr>
+    <tr><td><span class="ui">Dependents</span></td><td>The objects that depend on the selected one (for example, views that use a table).</td></tr>
+    <tr><td><span class="ui">Processes</span></td><td>AzulDB Studio's background jobs, such as backups, restores and imports, with their status and log.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<!-- 4 -->
+<section id="connect">
+<h2><a class="anchor" href="#connect"><span class="num">4</span>Connecting to servers</a></h2>
+
+<h3>The AzulDB server on this computer</h3>
+<p>When AzulDB is installed on the same computer, AzulDB Studio adds a server named <strong>AzulDB</strong> by itself, with these details:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Host</td><td><code>localhost</code></td></tr>
+    <tr><td>Port</td><td>AzulDB's port (5433 by default). If you change AzulDB's port, AzulDB Studio picks it up the next time it starts.</td></tr>
+    <tr><td>Maintenance database</td><td><code>azul</code></td></tr>
+    <tr><td>Username</td><td><code>azul</code></td></tr>
+  </tbody>
+</table>
+</div>
+<ol class="steps">
+  <li>In the Object Explorer, expand <span class="ui">Servers</span> and click <strong>AzulDB</strong>.</li>
+  <li>The first time, it asks for the password of the <code>azul</code> user (the one you chose when you set up AzulDB). Type it.</li>
+  <li>To avoid being asked again, tick <span class="ui">Save Password</span>. AzulDB Studio stores it encrypted in your Windows profile.</li>
+  <li>Click <span class="ui">OK</span>. Once connected, the server's icon changes to the AzulDB logo. Other PostgreSQL servers show the PostgreSQL elephant.</li>
+</ol>
+<div class="callout tip">
+  <span class="label">Forgot the azul password?</span>
+  <p>Change it with <span class="ui">Start &gt; AzulDB &gt; Configure AzulDB</span> or the <code>azuldb password</code> command, as described in the <em>AzulDB Manual</em>. If AzulDB Studio had the old one saved, right-click the server and choose <span class="ui">Clear Saved Password</span> so it asks for the new one.</p>
+</div>
+
+<h3>Disconnecting</h3>
+<p>Right-click the server and choose <span class="ui">Disconnect from server</span>. To disconnect them all at once, right-click <span class="ui">Servers</span> and choose <span class="ui">Disconnect from all servers</span>. Closing AzulDB Studio closes every connection.</p>
+
+<h3>Adding another server (another computer, a VPN or the cloud)</h3>
+<p>AzulDB Studio connects to any AzulDB or PostgreSQL server you can reach over the network. You need the server's address, its port, a username and its password.</p>
+<ol class="steps">
+  <li>On the welcome page click <span class="ui">Add New Server</span>, or right-click <span class="ui">Servers</span> and choose <span class="ui">Register &gt; Server...</span></li>
+  <li>Fill in the <span class="ui">General</span> tab.</li>
+  <li>Fill in the <span class="ui">Connection</span> tab.</li>
+  <li>If needed, set the SSL mode on the <span class="ui">Parameters</span> tab.</li>
+  <li>Click <span class="ui">Save</span>. If <span class="ui">Connect now?</span> is on, AzulDB Studio connects straight away.</li>
+</ol>
+
+<h3>General tab</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Name</span></td><td>A name to recognize it in the tree, for example <em>Office server</em>. It is just a label.</td></tr>
+    <tr><td><span class="ui">Server group</span></td><td>The tree folder it goes in. Usually <span class="ui">Servers</span>.</td></tr>
+    <tr><td><span class="ui">Background</span> / <span class="ui">Foreground</span></td><td>Optional colors to tell servers apart (for example, red for production).</td></tr>
+    <tr><td><span class="ui">Connect now?</span></td><td>On: connects when you save.</td></tr>
+    <tr><td><span class="ui">Comments</span></td><td>Optional notes.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Connection tab</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Host name/address</span></td><td>The IP address or name of the server's computer, for example <code>192.168.1.20</code>, the VPN address, or the host name your cloud provider gives you.</td></tr>
+    <tr><td><span class="ui">Port</span></td><td>The server's port. AzulDB uses <code>5433</code> by default; PostgreSQL usually uses <code>5432</code>.</td></tr>
+    <tr><td><span class="ui">Maintenance database</span></td><td>The database to connect to first. For AzulDB, <code>azul</code>; for PostgreSQL, usually <code>postgres</code>.</td></tr>
+    <tr><td><span class="ui">Username</span></td><td>The user you sign in as, for example <code>azul</code> or a user you were given.</td></tr>
+    <tr><td><span class="ui">Password</span></td><td>That user's password. You can leave it empty and type it when you connect.</td></tr>
+    <tr><td><span class="ui">Save password?</span></td><td>On: stores it encrypted so you are not asked each time. Leave it off on shared computers.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>SSL mode (encryption)</h3>
+<p>The <span class="ui">Parameters</span> tab holds the list of connection parameters. The <span class="ui">SSL mode</span> parameter decides whether the connection is encrypted:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Value</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>prefer</code></td><td>Encrypts if the server allows it; otherwise connects unencrypted. This is the default.</td></tr>
+    <tr><td><code>require</code></td><td>Always encrypts; if the server does not accept encryption, the connection fails. Use it for servers on the internet or in the cloud.</td></tr>
+    <tr><td><code>verify-ca</code>, <code>verify-full</code></td><td>Encrypt and also check the server's certificate. They need the root certificate from the administrator or provider.</td></tr>
+    <tr><td><code>disable</code></td><td>Never encrypts. Do not use it beyond your own computer.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>AzulDB has encryption turned on. When its access is set to <code>internet</code>, it only accepts encrypted connections: use <code>require</code>.</p>
+
+<div class="callout warn">
+  <span class="label">The remote server must allow network connections</span>
+  <p>Out of the box, AzulDB only accepts connections from its own computer. To connect from another one, AzulDB's access must be changed to <code>private</code> (local network or VPN) or <code>internet</code> on the server's computer. See “Network access and firewall” in the <em>AzulDB Manual</em>. For a PostgreSQL server that is not AzulDB, ask its administrator to allow your connection.</p>
+</div>
+
+<h3>Changing or removing a registered server</h3>
+<ul>
+  <li>To change its details, disconnect it, right-click it and choose <span class="ui">Properties...</span></li>
+  <li>To take it off the list, right-click it and choose <span class="ui">Remove Server</span>. Only AzulDB Studio's entry is removed; the server and its data are not touched.</li>
+</ul>
+<div class="callout note">
+  <span class="label">The AzulDB server comes back</span>
+  <p>If you remove the <strong>AzulDB</strong> server from the list, AzulDB Studio adds it again the next time it starts, as long as AzulDB is still installed on this computer.</p>
+</div>
+</section>
+
+<!-- 5 -->
+<section id="databases">
+<h2><a class="anchor" href="#databases"><span class="num">5</span>Creating a database</a></h2>
+<p>A database groups the tables and other objects of one application. The examples in this manual use a database called <code>shop</code>.</p>
+<ol class="steps">
+  <li>Connect to the server.</li>
+  <li>Right-click <span class="ui">Databases</span> and choose <span class="ui">Create &gt; Database...</span></li>
+  <li>On the <span class="ui">General</span> tab, type the name in <span class="ui">Database</span>, for example <code>shop</code>. Under <span class="ui">Owner</span>, choose the user who will own it.</li>
+  <li>On <span class="ui">Definition</span> you can choose the encoding (keep <code>UTF8</code>) and other options. The defaults are usually right.</li>
+  <li>Check the <span class="ui">SQL</span> tab: it shows the command that will run.</li>
+  <li>Click <span class="ui">Save</span>. The database appears in the tree.</li>
+</ol>
+<p>The same in SQL, from the <a href="#query-tool">Query Tool</a> opened on the <code>azul</code> database:</p>
+<pre><code>CREATE DATABASE shop;</code></pre>
+<div class="callout tip">
+  <span class="label">Each database stands alone</span>
+  <p>A query works inside a single database. To work in <code>shop</code>, select it in the tree before you open the Query Tool.</p>
+</div>
+</section>
+
+<!-- 6 -->
+<section id="tables">
+<h2><a class="anchor" href="#tables"><span class="num">6</span>Creating tables</a></h2>
+
+<h3>With the dialog</h3>
+<ol class="steps">
+  <li>Expand <span class="ui">shop &gt; Schemas &gt; public</span>, right-click <span class="ui">Tables</span> and choose <span class="ui">Create &gt; Table...</span></li>
+  <li>On <span class="ui">General</span>, type the <span class="ui">Name</span>, for example <code>customers</code>. You can add a <span class="ui">Comment</span>.</li>
+  <li>Go to the <span class="ui">Columns</span> tab and click <strong>+</strong> to add each column. For each one set:
+    <ul>
+      <li><span class="ui">Name</span>: for example <code>id</code>, <code>name</code>, <code>city</code>.</li>
+      <li><span class="ui">Data type</span>: for example <code>integer</code>, <code>character varying</code>, <code>date</code>, <code>numeric</code>.</li>
+      <li><span class="ui">Length/Precision</span> and <span class="ui">Scale</span>: the length of a text (<code>varchar(100)</code>) or the digits of a number (<code>numeric(10,2)</code>).</li>
+      <li><span class="ui">Not NULL?</span>: turn it on if the column must always have a value.</li>
+      <li><span class="ui">Primary key?</span>: turn it on for the column that identifies each row, usually <code>id</code>.</li>
+      <li><span class="ui">Default</span>: the value used when none is given, for example <code>current_date</code>.</li>
+    </ul>
+    To have <code>id</code> numbered automatically, edit the column (pencil icon) and on its <span class="ui">Constraints</span> tab choose the <span class="ui">IDENTITY</span> type.
+  </li>
+  <li>On the <span class="ui">Constraints</span> tab you can add:
+    <ul>
+      <li><span class="ui">Primary Key</span>, if you did not set it on the columns.</li>
+      <li><span class="ui">Foreign Key</span>: links a column to the key of another table.</li>
+      <li><span class="ui">Check</span>: a condition every row must meet, for example <code>price &gt;= 0</code>.</li>
+      <li><span class="ui">Unique</span>: prevents duplicate values.</li>
+    </ul>
+  </li>
+  <li>Check the <span class="ui">SQL</span> tab and click <span class="ui">Save</span>.</li>
+</ol>
+
+<h3>With SQL</h3>
+<p>Open the Query Tool on <code>shop</code> and run:</p>
+<pre><code>CREATE TABLE customers (
+    id       integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name     varchar(100) NOT NULL,
+    city     varchar(60),
+    created  date NOT NULL DEFAULT current_date
+);
+
+CREATE TABLE products (
+    id          integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name        varchar(100) NOT NULL UNIQUE,
+    price       numeric(10,2) NOT NULL CHECK (price &gt;= 0),
+    active      boolean NOT NULL DEFAULT true,
+    updated_at  timestamptz
+);
+
+CREATE TABLE orders (
+    id           integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    customer_id  integer NOT NULL REFERENCES customers (id),
+    order_date   date NOT NULL DEFAULT current_date,
+    amount       numeric(10,2) NOT NULL
+);</code></pre>
+<p>Then refresh the <span class="ui">Tables</span> folder in the tree to see them.</p>
+
+<h3>Changing or dropping a table</h3>
+<ul>
+  <li>To add columns or constraints, right-click the table and choose <span class="ui">Properties...</span></li>
+  <li>To delete it, right-click it and choose <span class="ui">Drop</span>. <span class="ui">Drop (Cascade)</span> also drops the objects that depend on it. Both ask for confirmation and cannot be undone.</li>
+</ul>
+</section>
+
+<!-- 7 -->
+<section id="data">
+<h2><a class="anchor" href="#data"><span class="num">7</span>Viewing and editing data</a></h2>
+<ol class="steps">
+  <li>Right-click a table and choose <span class="ui">View/Edit Data</span>, then how many rows to see:
+    <ul>
+      <li><span class="ui">All Rows</span></li>
+      <li><span class="ui">First 100 Rows</span></li>
+      <li><span class="ui">Last 100 Rows</span></li>
+      <li><span class="ui">Filtered Rows...</span>: asks for a condition, for example <code>city = 'Boston'</code>.</li>
+    </ul>
+  </li>
+  <li>A tab opens with the query at the top and the data in a grid below.</li>
+  <li>To change a value, double-click the cell, type and press <kbd>Enter</kbd>.</li>
+  <li>To add a row, click <span class="ui">Add row</span> on the results toolbar (or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>) and fill in the cells.</li>
+  <li>To delete rows, select them by clicking their row numbers and click <span class="ui">Delete</span>.</li>
+  <li>Changes stay highlighted until you save them: click <span class="ui">Save Data Changes</span> or press <kbd>F6</kbd>.</li>
+</ol>
+<div class="callout warn">
+  <span class="label">Tables without a primary key</span>
+  <p>Editing needs a primary key (to know which row to change). Tables without one are shown read-only, with a <strong>lock</strong> next to each column name. The same happens with Query Tool results. To be able to edit, add a primary key, for example <code>ALTER TABLE test ADD PRIMARY KEY (id);</code>, and run the query again.</p>
+</div>
+
+<h3>Filtering and sorting</h3>
+<ul>
+  <li>Click the <span class="ui">Sort/Filter</span> button on the toolbar to type a condition and choose the sort order.</li>
+  <li>With a cell selected, the arrow next to that button offers <span class="ui">Filter by Selection</span> (only rows with that value), <span class="ui">Exclude by Selection</span> (all rows but those) and <span class="ui">Remove Sort/Filter</span>.</li>
+  <li>The row limit list (<em>No limit</em>, <em>1000 rows</em>, ...) controls how many rows are fetched.</li>
+</ul>
+</section>
+
+<!-- 8 -->
+<section id="query-tool">
+<h2><a class="anchor" href="#query-tool"><span class="num">8</span>The Query Tool</a></h2>
+<p>The <span class="ui">Query Tool</span> is where you write and run SQL.</p>
+
+<h3>Opening it</h3>
+<ol class="steps">
+  <li>Select the database you want to work in (for example <code>shop</code>).</li>
+  <li>Choose <span class="ui">Tools &gt; Query Tool</span>, press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd>, or right-click the database and choose <span class="ui">Query Tool</span>.</li>
+  <li>A new tab opens. At the top it shows the database and user you are connected as, for example <code>shop/azul@AzulDB</code>. You can switch connections from that same list.</li>
+</ol>
+<p>You can have several tabs open at once, each with its own connection and text. Move between them with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>[</kbd> and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>]</kbd>, or use the Query Tool Workspace on the left bar.</p>
+
+<h3>Writing and running</h3>
+<ul>
+  <li><strong>Autocomplete:</strong> as you type, AzulDB Studio suggests keywords, tables and columns. Press <kbd>Ctrl</kbd>+<kbd>Space</kbd> to ask for suggestions at any time.</li>
+  <li><strong>Run everything</strong> (<span class="ui">Execute script</span>): <kbd>F5</kbd> or the ▶ button. If some text is selected, only the selection runs.</li>
+  <li><strong>Run the query under the cursor</strong> (<span class="ui">Execute query</span>): <kbd>Alt</kbd>+<kbd>F5</kbd>. Handy when a tab holds several queries.</li>
+  <li><strong>Cancel</strong> a long-running query: the ■ button (<span class="ui">Cancel query</span>) or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>.</li>
+  <li><strong>Comment or uncomment</strong> lines: <kbd>Ctrl</kbd>+<kbd>/</kbd>.</li>
+  <li><strong>Find and replace:</strong> <kbd>Ctrl</kbd>+<kbd>F</kbd> and <kbd>Ctrl</kbd>+<kbd>R</kbd>.</li>
+  <li><strong>Format the SQL</strong> (<span class="ui">Format SQL</span>): <kbd>Ctrl</kbd>+<kbd>K</kbd>, or from the <span class="ui">Edit</span> button's menu. It tidies indentation and keyword case.</li>
+</ul>
+<p>An example to try on the <code>shop</code> database:</p>
+<pre><code>INSERT INTO customers (name, city) VALUES
+    ('Anna Lopez', 'Boston'),
+    ('Luke Perry', 'Denver');
+
+SELECT id, name, city, created
+FROM customers
+ORDER BY name;</code></pre>
+
+<h3>Results</h3>
+<p>Below the editor there are several tabs:</p>
+<ul>
+  <li><span class="ui">Data Output</span>: the grid with the rows returned by the last query. You can select cells, copy them (<kbd>Ctrl</kbd>+<kbd>C</kbd>) and sort by clicking the column headers.</li>
+  <li><span class="ui">Messages</span>: how many rows were affected, how long it took, and any errors.</li>
+  <li><span class="ui">Notifications</span>: messages sent with <code>NOTIFY</code>.</li>
+  <li><span class="ui">Explain</span>: the execution plan, when you ask for one.</li>
+</ul>
+
+<h3>Transactions</h3>
+<p>By default each query is committed on its own (<span class="ui">Auto commit?</span> is on, in the menu of the arrow next to the ▶ button). If you turn it off, changes stay pending until you click <span class="ui">Commit</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) or undo them with <span class="ui">Rollback</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).</p>
+
+<h3>Execution plans: Explain</h3>
+<ul>
+  <li><span class="ui">Explain</span> (<kbd>F7</kbd>): shows how the server would run the query, without running it.</li>
+  <li><span class="ui">Explain Analyze</span> (<kbd>Shift</kbd>+<kbd>F7</kbd>): runs it and shows the real time spent in each step. Careful: if the query changes data, the data really changes.</li>
+  <li>The arrow next to those buttons (<span class="ui">Explain Settings</span>) turns on options such as Verbose, Costs, Buffers and Timing.</li>
+</ul>
+<p>The result appears on the <span class="ui">Explain</span> tab as a graphical diagram, plus an analysis table that highlights the slowest steps.</p>
+
+<h3>History</h3>
+<p>The <span class="ui">Query History</span> tab keeps the queries you ran, with their date, duration and outcome. Click one to see it, and copy it to the editor to run it again.</p>
+
+<h3>Saving results to a file (CSV)</h3>
+<ol class="steps">
+  <li>Run the query.</li>
+  <li>Click <span class="ui">Save results to file</span> on the results toolbar, or press <kbd>F8</kbd>.</li>
+  <li>Choose the folder and file name. The file is saved as CSV.</li>
+</ol>
+<p>The CSV separator, quoting and encoding are set in <span class="ui">Preferences &gt; Query Tool &gt; CSV/TXT Output</span>.</p>
+
+<h3>Opening and saving .sql files</h3>
+<ul>
+  <li><strong>Open:</strong> the folder button (<span class="ui">Open File</span>) or <kbd>Ctrl</kbd>+<kbd>O</kbd>.</li>
+  <li><strong>Save:</strong> the disk button (<span class="ui">Save File</span>) or <kbd>Ctrl</kbd>+<kbd>S</kbd>. The arrow next to it offers <span class="ui">Save As</span>.</li>
+</ul>
+<p>If you close a tab with unsaved changes, AzulDB Studio asks whether to save them.</p>
+</section>
+
+<!-- 9 -->
+<section id="psql">
+<h2><a class="anchor" href="#psql"><span class="num">9</span>The PSQL Tool</a></h2>
+<p>The <span class="ui">PSQL Tool</span> opens <code>psql</code>, PostgreSQL's text console, inside AzulDB Studio and already connected.</p>
+<ol class="steps">
+  <li>Select the database in the tree.</li>
+  <li>Choose <span class="ui">Tools &gt; PSQL Tool</span>.</li>
+  <li>A tab opens with the console. On the AzulDB server you first see the AzulDB logo, then a prompt with the database name:</li>
+</ol>
+<pre><code>azul@AzulDB=#</code></pre>
+<p>If you opened the console on <code>shop</code>, the prompt is <code>shop@AzulDB=#</code>. On other PostgreSQL servers you get the standard <code>psql</code> prompt.</p>
+<p>Type SQL, ending each statement with <code>;</code>, or use <code>psql</code>'s own commands, which start with a backslash:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>\l</code></td><td>Lists the databases.</td></tr>
+    <tr><td><code>\c shop</code></td><td>Switches to the <code>shop</code> database.</td></tr>
+    <tr><td><code>\dt</code></td><td>Lists the tables.</td></tr>
+    <tr><td><code>\d customers</code></td><td>Describes the <code>customers</code> table: columns, types, indexes and constraints. A bare <code>\d</code> lists tables, views and sequences.</td></tr>
+    <tr><td><code>\df</code></td><td>Lists functions and procedures.</td></tr>
+    <tr><td><code>\du</code></td><td>Lists the users (roles).</td></tr>
+    <tr><td><code>\i C:/sql/data.sql</code></td><td>Runs a SQL file. Use forward slashes (<code>/</code>) in the path.</td></tr>
+    <tr><td><code>\timing</code></td><td>Turns query timing on or off.</td></tr>
+    <tr><td><code>\x</code></td><td>Toggles expanded (vertical) output, handy for wide rows.</td></tr>
+    <tr><td><code>\?</code></td><td>Help for every command.</td></tr>
+    <tr><td><code>\q</code></td><td>Quits <code>psql</code>; you can then close the tab.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="callout tip">
+  <span class="label">Copy and paste</span>
+  <p>Select text with the mouse and press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy it; paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>. With nothing selected, <kbd>Ctrl</kbd>+<kbd>C</kbd> cancels the running statement. Long listings are shown one page at a time: press <kbd>Space</kbd> to continue and <kbd>Q</kbd> to stop.</p>
+</div>
+</section>
+
+<!-- 10 -->
+<section id="functions">
+<h2><a class="anchor" href="#functions"><span class="num">10</span>Functions, procedures and triggers</a></h2>
+<p>AzulDB includes PL/pgSQL, PostgreSQL's programming language. You can create routines with a dialog or with SQL in the Query Tool.</p>
+
+<h3>With the dialog</h3>
+<ol class="steps">
+  <li>Expand <span class="ui">Schemas &gt; public</span>, right-click <span class="ui">Functions</span> (or <span class="ui">Procedures</span>, or <span class="ui">Trigger Functions</span>) and choose <span class="ui">Create &gt; Function...</span> (or <span class="ui">Procedure...</span>, <span class="ui">Trigger function...</span>).</li>
+  <li>On <span class="ui">General</span>, type the <span class="ui">Name</span>.</li>
+  <li>On <span class="ui">Definition</span>, choose the <span class="ui">Return type</span> (not for procedures), the <span class="ui">Language</span> (<code>plpgsql</code>), and add the <span class="ui">Arguments</span> with <strong>+</strong> (name, type and IN/OUT mode).</li>
+  <li>On <span class="ui">Code</span>, write the body: what goes between <code>BEGIN</code> and <code>END</code>, plus a <code>DECLARE</code> section if you need one.</li>
+  <li>On <span class="ui">Options</span> you can set the <span class="ui">Volatility</span>: <code>VOLATILE</code>, <code>STABLE</code> or <code>IMMUTABLE</code>.</li>
+  <li>Check the <span class="ui">SQL</span> tab and click <span class="ui">Save</span>.</li>
+</ol>
+
+<h3>A function</h3>
+<pre><code>CREATE OR REPLACE FUNCTION customer_total(p_customer integer)
+RETURNS numeric
+LANGUAGE plpgsql
+STABLE
+AS $$
+DECLARE
+    v_total numeric;
+BEGIN
+    SELECT COALESCE(SUM(amount), 0)
+      INTO v_total
+      FROM orders
+     WHERE customer_id = p_customer;
+    RETURN v_total;
+END;
+$$;
+
+SELECT name, customer_total(id) AS total FROM customers;</code></pre>
+
+<h3>A procedure with a cursor</h3>
+<p>Procedures run with <code>CALL</code> and can commit transactions. This one walks through the active products with a cursor and discounts each one:</p>
+<pre><code>CREATE OR REPLACE PROCEDURE apply_discount(p_percent numeric)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    cur CURSOR FOR
+        SELECT id, price FROM products WHERE active FOR UPDATE;
+    r RECORD;
+BEGIN
+    OPEN cur;
+    LOOP
+        FETCH cur INTO r;
+        EXIT WHEN NOT FOUND;
+        UPDATE products
+           SET price = round(r.price * (1 - p_percent / 100), 2)
+         WHERE CURRENT OF cur;
+    END LOOP;
+    CLOSE cur;
+    RAISE NOTICE '% %% discount applied', p_percent;
+END;
+$$;
+
+CALL apply_discount(10);</code></pre>
+<p>The <code>RAISE NOTICE</code> message appears on the <span class="ui">Messages</span> tab.</p>
+
+<h3>A trigger</h3>
+<p>A trigger runs a trigger function every time something happens to a table. This one records when each product was last changed:</p>
+<pre><code>CREATE OR REPLACE FUNCTION touch_updated_at()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    NEW.updated_at := now();
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER products_updated_at
+    BEFORE UPDATE ON products
+    FOR EACH ROW
+    EXECUTE FUNCTION touch_updated_at();</code></pre>
+<p>To create it with the dialog: expand the <code>products</code> table, right-click <span class="ui">Triggers</span> and choose <span class="ui">Create &gt; Trigger...</span>. On <span class="ui">Definition</span>, turn on <span class="ui">Row trigger?</span> and pick the <span class="ui">Trigger function</span>; on <span class="ui">Events</span>, choose when it fires (<code>BEFORE</code>/<code>AFTER</code>) and on which operations (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>).</p>
+</section>
+
+<!-- 11 -->
+<section id="debugger">
+<h2><a class="anchor" href="#debugger"><span class="num">11</span>Debugging PL/pgSQL</a></h2>
+<p>The debugger runs a function or procedure step by step, with breakpoints and a view of its variables. It uses the <code>pldbgapi</code> extension, which ships with AzulDB.</p>
+
+<h3>Setting it up (once per database)</h3>
+<p>Connected as <code>azul</code>, run this in the Query Tool of the database that holds your functions:</p>
+<pre><code>CREATE EXTENSION IF NOT EXISTS pldbgapi;</code></pre>
+
+<h3>Debugging a function</h3>
+<ol class="steps">
+  <li>Right-click the function or procedure and choose <span class="ui">Debugging &gt; Debug</span>.</li>
+  <li>If it takes arguments, enter their values and click <span class="ui">Debug</span>.</li>
+  <li>The debugger tab opens with the code. Use the toolbar buttons: <span class="ui">Step into</span>, <span class="ui">Step over</span> (go to the next line), <span class="ui">Continue/Start</span> (run to the next breakpoint) and <span class="ui">Stop</span>.</li>
+  <li>Click a line's margin, or use <span class="ui">Toggle breakpoint</span>, to set or clear a breakpoint.</li>
+  <li>The bottom panel shows the parameters, local variables, messages, results and the call stack.</li>
+</ol>
+
+<div class="callout note">
+  <span class="label">Breakpoints for other sessions</span>
+  <p><span class="ui">Set Breakpoint</span> stops the function when another session calls it, for example your application. It needs a superuser and the debugger module loaded when the server starts. Run as <code>azul</code>:</p>
+  <pre><code>ALTER SYSTEM SET shared_preload_libraries = 'plugin_debugger';</code></pre>
+  <p>then restart AzulDB (for example with <code>azuldb restart</code> in a terminal run as administrator). Only do this on development servers.</p>
+</div>
+</section>
+
+<!-- 12 -->
+<section id="roles">
+<h2><a class="anchor" href="#roles"><span class="num">12</span>Users, roles and privileges</a></h2>
+<p>In PostgreSQL, users are called <em>roles</em>. A role that can log in is a user; one that cannot is a group, used to share permissions.</p>
+
+<h3>Creating a user</h3>
+<ol class="steps">
+  <li>Right-click <span class="ui">Login/Group Roles</span> and choose <span class="ui">Create &gt; Login/Group Role...</span></li>
+  <li>On <span class="ui">General</span>, type the <span class="ui">Name</span>, for example <code>sales</code>.</li>
+  <li>On <span class="ui">Definition</span>, type the <span class="ui">Password</span>. You can also set <span class="ui">Account expires</span> and a <span class="ui">Connection limit</span>.</li>
+  <li>On <span class="ui">Privileges</span>, turn on <span class="ui">Can login?</span>. Leave <span class="ui">Superuser?</span>, <span class="ui">Create roles?</span> and <span class="ui">Create databases?</span> off unless they are really needed.</li>
+  <li>On <span class="ui">Membership</span> you can make it a member of a group so it inherits the group's permissions.</li>
+  <li>Click <span class="ui">Save</span>.</li>
+</ol>
+<p>In SQL:</p>
+<pre><code>CREATE ROLE sales LOGIN PASSWORD 'a-long-password';</code></pre>
+
+<h3>Granting permissions with the Grant Wizard</h3>
+<ol class="steps">
+  <li>Select the schema (for example <code>public</code> in the <code>shop</code> database).</li>
+  <li>Choose <span class="ui">Tools &gt; Grant Wizard...</span></li>
+  <li>Tick the objects to grant on (tables, views, functions, sequences) and click <span class="ui">Next</span>.</li>
+  <li>Add a row with <strong>+</strong>, choose the role (<code>sales</code>) and tick the privileges: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>...</li>
+  <li>Review the generated SQL and click <span class="ui">Finish</span>.</li>
+</ol>
+<p>The same in SQL:</p>
+<pre><code>GRANT CONNECT ON DATABASE shop TO sales;
+GRANT USAGE ON SCHEMA public TO sales;
+GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA public TO sales;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO sales;</code></pre>
+<p>You can also grant permissions on a single object from the <span class="ui">Security</span> tab of its properties.</p>
+<div class="callout tip">
+  <span class="label">One user per application</span>
+  <p>Do not use <code>azul</code> in your applications. Create a user for each one, with only the permissions it needs.</p>
+</div>
+</section>
+
+<!-- 13 -->
+<section id="backups">
+<h2><a class="anchor" href="#backups"><span class="num">13</span>Backup and restore</a></h2>
+<p>AzulDB Studio backs up with <code>pg_dump</code> and restores with <code>pg_restore</code> or <code>psql</code>, all included.</p>
+
+<h3>Backing up a database</h3>
+<ol class="steps">
+  <li>Right-click the database (for example <code>shop</code>) and choose <span class="ui">Backup...</span></li>
+  <li>On <span class="ui">General</span>, next to <span class="ui">Filename</span>, click the folder icon and choose where to save it and under what name, for example <code>Documents\Backups\shop-2026-12-09.backup</code>. The file goes wherever you choose.</li>
+  <li>Choose the <span class="ui">Format</span>:
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Format</th><th>When to use it</th></tr></thead>
+      <tbody>
+        <tr><td>Custom</td><td>The recommended one: compressed, and on restore you can pick which objects to bring back.</td></tr>
+        <tr><td>Tar</td><td>A .tar file; restored the same way as Custom.</td></tr>
+        <tr><td>Plain</td><td>A plain-text SQL file. You can read and edit it, and you restore it by running it.</td></tr>
+        <tr><td>Directory</td><td>A folder with one file per table; it can back up with several jobs at once (<span class="ui">Number of jobs</span>).</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </li>
+  <li>The other tabs let you back up only data or only structure, leave out owners or privileges, and more. For a complete backup, leave them as they are.</li>
+  <li>Click <span class="ui">Backup</span>. The job runs in the background and a notification appears when it finishes. Its details stay on the <span class="ui">Processes</span> tab.</li>
+</ol>
+<p>To back up the whole server (all databases, users and passwords), right-click the server and choose <span class="ui">Backup Server...</span>; for users and tablespaces only, <span class="ui">Backup Globals...</span>. Both produce a plain-text SQL file.</p>
+
+<h3>Restoring</h3>
+<ol class="steps">
+  <li>Create the target database if it does not exist (for example an empty <code>shop</code>).</li>
+  <li>Right-click it and choose <span class="ui">Restore...</span></li>
+  <li>Choose the <span class="ui">Format</span>: <span class="ui">Custom or tar</span>, <span class="ui">Plain</span> or <span class="ui">Directory</span>, matching the backup.</li>
+  <li>Under <span class="ui">Filename</span>, choose the backup file.</li>
+  <li>Useful options on the other tabs:
+    <ul>
+      <li><span class="ui">Clean before restore</span>: drops existing objects before creating them again.</li>
+      <li><span class="ui">Only data</span> / <span class="ui">Only schema</span>: restores just one part.</li>
+      <li><span class="ui">Single transaction</span>: if anything fails, nothing is restored.</li>
+      <li>Under <span class="ui">Do not save</span>, <span class="ui">Owner</span>: useful when the original users do not exist on this server.</li>
+    </ul>
+  </li>
+  <li>Click <span class="ui">Restore</span> and check the outcome on the <span class="ui">Processes</span> tab.</li>
+</ol>
+<div class="callout warn">
+  <span class="label">Test your backups</span>
+  <p>A backup is only worth something if it restores. Now and then, restore one into a test database, and keep a copy off the computer. The <code>azuldb backup</code> command, described in the <em>AzulDB Manual</em>, backs up the whole server in one go.</p>
+</div>
+</section>
+
+<!-- 14 -->
+<section id="import">
+<h2><a class="anchor" href="#import"><span class="num">14</span>Importing and exporting data</a></h2>
+<p>The <span class="ui">Import/Export Data...</span> dialog copies rows between a table and a CSV or text file.</p>
+
+<h3>Importing a CSV file</h3>
+<ol class="steps">
+  <li>Create the table with columns that match the file.</li>
+  <li>Right-click the table and choose <span class="ui">Import/Export Data...</span></li>
+  <li>On <span class="ui">General</span>, leave the switch on <span class="ui">Import</span>, choose the file under <span class="ui">Filename</span>, the <code>csv</code> <span class="ui">Format</span> and the <span class="ui">Encoding</span> (usually <code>UTF8</code>).</li>
+  <li>On <span class="ui">Options</span>, turn on <span class="ui">Header</span> if the first line holds the column names, and pick the <span class="ui">Delimiter</span>: <code>,</code> or <code>;</code>, as in the file.</li>
+  <li>On <span class="ui">Columns</span>, keep only the columns the file has, in the same order. Remove, for example, an <code>id</code> column that is generated automatically.</li>
+  <li>Click <span class="ui">OK</span>. Progress shows on the <span class="ui">Processes</span> tab.</li>
+</ol>
+<div class="callout tip">
+  <span class="label">Excel files</span>
+  <p>Save the sheet as <em>CSV UTF-8 (Comma delimited)</em>. If your regional settings make Excel use semicolons, choose <code>;</code> as the delimiter.</p>
+</div>
+
+<h3>Exporting to CSV</h3>
+<ol class="steps">
+  <li>Right-click the table and choose <span class="ui">Import/Export Data...</span></li>
+  <li>Set the switch to <span class="ui">Export</span>, type the file name, choose the <code>csv</code> format and turn on <span class="ui">Header</span> if you want column names.</li>
+  <li>Click <span class="ui">OK</span>.</li>
+</ol>
+<p>To export the result of a query, use <span class="ui">Save results to file</span> (<kbd>F8</kbd>) in the Query Tool, or <span class="ui">Export Data Using Query...</span> on the database's menu.</p>
+</section>
+
+<!-- 15 -->
+<section id="erd">
+<h2><a class="anchor" href="#erd"><span class="num">15</span>ERD diagrams</a></h2>
+<p>The <span class="ui">ERD Tool</span> draws your tables and their relationships as an entity-relationship diagram.</p>
+<ol class="steps">
+  <li>Select a database, schema or table in the tree.</li>
+  <li>Choose <span class="ui">Tools &gt; ERD Tool</span>. If you selected a database or schema, the diagram fills with its tables and foreign keys.</li>
+  <li>Arrange the tables by dragging them. You can add tables, columns and relationships with the toolbar buttons.</li>
+  <li><span class="ui">Generate SQL</span> gives you the script that creates what you drew, ready to review in the Query Tool.</li>
+  <li>Save the diagram with <span class="ui">Save Project</span> as a <code>.pgerd</code> file to continue later, or export it as a picture with <span class="ui">Download image</span>.</li>
+</ol>
+<div class="callout note">
+  <span class="label">The diagram does not change the database</span>
+  <p>Drawing in the ERD Tool does not modify the database. Changes only happen when you run the generated SQL.</p>
+</div>
+</section>
+
+<!-- 16 -->
+<section id="schema-diff">
+<h2><a class="anchor" href="#schema-diff"><span class="num">16</span>Comparing schemas</a></h2>
+<p><span class="ui">Schema Diff</span> compares the structure of two databases or schemas (for example, development against production) and generates the SQL to bring them in line.</p>
+<ol class="steps">
+  <li>Choose <span class="ui">Tools &gt; Schema Diff</span>, or use the Schema Diff Workspace on the left bar.</li>
+  <li>Pick the source (server, database and, optionally, schema) and the target.</li>
+  <li>Click <span class="ui">Compare</span>. The list marks each object as identical, different, source only or target only; click one to see both versions side by side.</li>
+  <li>Tick the objects you want to synchronize and click <span class="ui">Generate Script</span>.</li>
+  <li>Review the script, open it in a Query Tool connected to the target, and run it.</li>
+</ol>
+<p>It compares structure only (tables, columns, functions and so on), not data.</p>
+</section>
+
+<!-- 17 -->
+<section id="dashboard">
+<h2><a class="anchor" href="#dashboard"><span class="num">17</span>Dashboard and server activity</a></h2>
+<p>Select a server or database and open the <span class="ui">Dashboard</span> tab. It shows, live:</p>
+<ul>
+  <li>Graphs of sessions, transactions per second, rows read and written, and block I/O.</li>
+  <li>Server activity, in tabs:
+    <ul>
+      <li><strong>Activity</strong>: connected sessions with user, application, state and the query they are running. <em>Active sessions only</em> hides the idle ones.</li>
+      <li><strong>State</strong>: locks and prepared transactions.</li>
+      <li><strong>Configuration</strong>: the server's settings and their values.</li>
+      <li><strong>Logs</strong>: the latest lines of the server log, if your user may read it.</li>
+    </ul>
+  </li>
+</ul>
+<p>In the session list you can cancel a session's query (square button) or terminate the session (× button). You need to be a superuser or the owner of that session.</p>
+<div class="callout tip">
+  <span class="label">A query is stuck</span>
+  <p>Find its session under <strong>Activity</strong>, check how long it has been running, and cancel it. Terminating the session is the last resort: it disconnects that user.</p>
+</div>
+</section>
+
+<!-- 18 -->
+<section id="search">
+<h2><a class="anchor" href="#search"><span class="num">18</span>Searching for objects</a></h2>
+<ol class="steps">
+  <li>Select a database in the tree.</li>
+  <li>Choose <span class="ui">Tools &gt; Search Objects...</span> or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>.</li>
+  <li>Type part of the name (at least three characters) and, optionally, filter by object type.</li>
+  <li>Click a result to jump to it in the tree.</li>
+</ol>
+<p>To find menu items and help topics, use <span class="ui">Quick Search</span> on the <span class="ui">Help</span> menu.</p>
+</section>
+
+<!-- 19 -->
+<section id="preferences">
+<h2><a class="anchor" href="#preferences"><span class="num">19</span>Useful preferences</a></h2>
+<p>Open <span class="ui">File &gt; Preferences</span> or click the gear on the left bar. Modules and categories are listed on the left, their options on the right. Click <span class="ui">Save</span> to apply your changes.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>I want to...</th><th>Where</th></tr></thead>
+  <tbody>
+    <tr><td>Change the language</td><td><span class="ui">Miscellaneous &gt; User Interface &gt; Language</span>. Choose <em>English</em> or <em>Spanish</em>, save, and accept the page reload.</td></tr>
+    <tr><td>Set a fixed theme</td><td><span class="ui">Miscellaneous &gt; User Interface &gt; Theme</span>: <em>System</em> (follows Windows, the default), <em>Light</em>, <em>Dark</em> or <em>High Contrast</em>.</td></tr>
+    <tr><td>Use the classic window layout</td><td><span class="ui">Miscellaneous &gt; User Interface &gt; Layout</span>: <em>Workspace</em> (with the workspace bar) or <em>Classic</em>.</td></tr>
+    <tr><td>Make the SQL editor font bigger</td><td><span class="ui">Editor &gt; Options &gt; Font size</span>: 1 is normal, 1.2 is 20% bigger. To enlarge the whole window, use <kbd>Ctrl</kbd>+<kbd>+</kbd>.</td></tr>
+    <tr><td>Stop new queries from committing automatically</td><td><span class="ui">Query Tool &gt; Options</span>: <span class="ui">Auto commit?</span>, <span class="ui">Auto rollback on error?</span></td></tr>
+    <tr><td>Change how many rows are fetched at a time</td><td><span class="ui">Query Tool &gt; Results grid</span>: <span class="ui">Data result rows per page</span>.</td></tr>
+    <tr><td>Adjust the CSV format</td><td><span class="ui">Query Tool &gt; CSV/TXT Output</span>: separator, quoting, encoding.</td></tr>
+    <tr><td>Change keyboard shortcuts</td><td><span class="ui">Browser &gt; Keyboard shortcuts</span> and <span class="ui">Query Tool &gt; Keyboard shortcuts</span>.</td></tr>
+    <tr><td>Go back to the defaults</td><td>The <span class="ui">Reset all preferences</span> button at the bottom of the preferences window.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="callout note">
+  <span class="label">Tool paths</span>
+  <p>Under <span class="ui">Paths &gt; Binary paths</span>, AzulDB Studio already points to the PostgreSQL tools installed with AzulDB. There is no need to change it.</p>
+</div>
+</section>
+
+<!-- 20 -->
+<section id="shortcuts">
+<h2><a class="anchor" href="#shortcuts"><span class="num">20</span>Keyboard shortcuts</a></h2>
+<p>These are the default shortcuts. You can change them in the preferences.</p>
+
+<h3>Main window</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd></td><td>Open the Query Tool</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td><td>View data of the selected table</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td><td>Create an object</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></td><td>Edit object properties</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td><td>Drop the object</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Search objects</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td><td>Debug the selected function</td></tr>
+    <tr><td><kbd>F5</kbd></td><td>Refresh the Object Explorer</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td><td>Go to the Object Explorer</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd></td><td>Show or hide the Object Explorer</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> / <kbd>O</kbd> / <kbd>L</kbd> / <kbd>H</kbd></td><td>Open the File / Object / Tools / Help menu</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Page Up</kbd> / <kbd>Page Down</kbd></td><td>Previous / next tab</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Close the tab</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Quick Search</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Query Tool</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>F5</kbd></td><td>Run everything (or the selection)</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>F5</kbd></td><td>Run the query under the cursor</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td><td>Cancel the query</td></tr>
+    <tr><td><kbd>F7</kbd></td><td>Explain</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>F7</kbd></td><td>Explain Analyze</td></tr>
+    <tr><td><kbd>F6</kbd></td><td>Save data changes</td></tr>
+    <tr><td><kbd>F8</kbd></td><td>Save results to file (CSV)</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Space</kbd></td><td>Autocomplete</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Format SQL</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>/</kbd></td><td>Comment or uncomment</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd></td><td>Toggle case of the selection</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Find / replace</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Go to line and column</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd></td><td>Clear the editor</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Open / save a .sql file</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Commit</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Rollback</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td><td>Add row</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td><td>Delete rows</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>Paste rows</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Open the filter dialog</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>[</kbd> / <kbd>]</kbd></td><td>Previous / next tab</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<!-- 21 -->
+<section id="settings">
+<h2><a class="anchor" href="#settings"><span class="num">21</span>Where settings are kept</a></h2>
+<p>AzulDB Studio keeps your settings in your Windows profile, in this folder:</p>
+<pre><code>%APPDATA%\AzulDBStudio</code></pre>
+<p>(To open it, type that path into File Explorer's address bar.) It contains:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>File or folder</th><th>Contents</th></tr></thead>
+  <tbody>
+    <tr><td><code>azuldbstudio.db</code></td><td>Registered servers, your preferences and saved passwords (encrypted).</td></tr>
+    <tr><td><code>azuldbstudio.log</code></td><td>AzulDB Studio's log, useful for diagnosing errors.</td></tr>
+    <tr><td><code>sessions</code>, <code>storage</code></td><td>Session working data and application files.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Next to it is <code>%APPDATA%\AzulDB Studio</code>, with the window's data (size, position and cache).</p>
+<p>Each Windows user has their own settings. When you uninstall AzulDB, the uninstaller asks what to do with your data: <span class="ui">Keep my data</span> leaves these folders for the next installation, and <span class="ui">Delete everything</span> deletes them, for every user of the computer. If you installed AzulDB Studio alone, without the server, uninstalling it always keeps these folders.</p>
+
+<h3>Starting fresh</h3>
+<ol class="steps">
+  <li>Close AzulDB Studio.</li>
+  <li>Rename the <code>%APPDATA%\AzulDBStudio</code> folder, for example to <code>AzulDBStudio.old</code> (so you can go back if you need to).</li>
+  <li>Open AzulDB Studio. It creates new settings; the AzulDB server on this computer shows up again by itself.</li>
+</ol>
+<div class="callout warn">
+  <span class="label">Registered servers are lost</span>
+  <p>Starting fresh loses the servers you added by hand, saved passwords and your preferences. Your databases are not affected: they live on the server.</p>
+</div>
+<p>If you only want the preferences back at their defaults, use <span class="ui">Reset all preferences</span> in the preferences window.</p>
+</section>
+
+<!-- 22 -->
+<section id="troubleshooting">
+<h2><a class="anchor" href="#troubleshooting"><span class="num">22</span>Troubleshooting</a></h2>
+
+<h3>Cannot connect to the AzulDB server on this computer</h3>
+<ul>
+  <li><strong>The service is stopped.</strong> Open <span class="ui">Start &gt; AzulDB &gt; Configure AzulDB</span> or run <code>azuldb status</code> in a terminal. If it is stopped, start it from there or with <code>azuldb start</code> (as administrator).</li>
+  <li><strong>Wrong password</strong> (<em>password authentication failed</em>). Type the <code>azul</code> password again. If you changed it and the old one was saved, right-click the server, choose <span class="ui">Clear Saved Password</span> and connect again.</li>
+  <li><strong>Wrong port.</strong> If you changed AzulDB's port while AzulDB Studio was open, close it and open it again: the AzulDB server entry picks up the new port at startup.</li>
+</ul>
+
+<h3>Cannot connect to a server on another computer</h3>
+<ul>
+  <li><strong>Timeout</strong> or <strong><em>Connection refused</em></strong>: the server does not accept network connections, or something blocks them. Check that its access is <code>private</code> or <code>internet</code> (“Network access and firewall” in the <em>AzulDB Manual</em>), that the address and port are right, and that the firewall on that computer or network, or the router, lets the port through.</li>
+  <li><strong><em>no pg_hba.conf entry</em></strong> or <strong><em>SSL required</em></strong>: the server requires an encrypted connection or does not allow your address. Set <span class="ui">SSL mode</span> to <code>require</code>, or ask the administrator to allow your network.</li>
+  <li><strong>VPN:</strong> make sure the VPN is connected on both computers and use the VPN address.</li>
+  <li><strong>Cloud:</strong> many providers only let in authorized IP addresses. Add yours in the provider's console and use <code>require</code>.</li>
+</ul>
+
+<h3>AzulDB Studio does not start</h3>
+<ul>
+  <li>Only one copy can run: opening another just brings the existing window forward. If you see no window at all, open Task Manager, end any leftover <em>AzulDB Studio</em> processes and start it again.</li>
+  <li>If an error appears at startup, open <span class="ui">File &gt; View Logs...</span> for the startup log, or look at <code>%APPDATA%\AzulDBStudio\azuldbstudio.log</code>.</li>
+  <li>If security software blocks it, allow AzulDB Studio: it uses an internal local connection on <code>127.0.0.1</code>.</li>
+  <li>If nothing else works, try <a href="#settings">starting fresh</a>.</li>
+</ul>
+
+<h3>Other common problems</h3>
+<ul>
+  <li><strong>A table I just created is missing:</strong> refresh its folder in the tree (<kbd>F5</kbd>).</li>
+  <li><strong>I cannot edit a table's data:</strong> it has no primary key (see <a href="#data">Viewing and editing data</a>).</li>
+  <li><strong><em>permission denied</em>:</strong> your user lacks permissions on that object. Ask for them, or connect as a user who has them.</li>
+  <li><strong>The window looks odd or blank:</strong> use <span class="ui">View &gt; Reload</span> or <span class="ui">File &gt; Reset Layout</span>.</li>
+</ul>
+</section>
+
+<!-- 23 -->
+<section id="help">
+<h2><a class="anchor" href="#help"><span class="num">23</span>More help and credits</a></h2>
+<p><span class="ui">Help &gt; AzulDB Studio Manual</span> opens this manual, in AzulDB Studio's language. The help button (<strong>?</strong>) on each dialog opens that dialog's page in the pgAdmin 4 online documentation, useful for advanced topics: the screens and options it describes are the ones you see in AzulDB Studio.</p>
+<p>To install, configure or back up the server, see the <em>AzulDB Manual</em> under <span class="ui">Start &gt; AzulDB</span>.</p>
+<h3>Credits</h3>
+<p>AzulDB Studio is based on pgAdmin 4 (version 9.19), Copyright © 2013 - 2026, The pgAdmin Development Team, released under the PostgreSQL Licence. The licence text is installed with AzulDB Studio, in the <code>LICENSE-pgAdmin.txt</code> file.</p>
+</section>
+
+<footer>
+  <p>AzulDB Studio Manual · AzulDB Studio 2.0.0. AzulDB Studio is based on pgAdmin 4. PostgreSQL is a registered trademark of the PostgreSQL Community Association of Canada.</p>
+</footer>
+
+</main>
+</div>
+</body>
+</html>
