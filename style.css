@@ -267,6 +267,7 @@ p code { background: var(--accent-soft); color: var(--accent); padding: .05em .3
 .card .hash { font-size: .75rem; color: var(--ink-3); overflow-wrap: anywhere; }
 .card .hash code, .card .note code { overflow-wrap: anywhere; }
 .card .btn { align-self: flex-start; }
+.card .pkg { margin: .6rem 0 0; }
 .card.soon { opacity: .85; border-style: dashed; }
 .block { overflow-x: auto; margin: 0; }
 .block.small { font-size: .72rem; line-height: 1.55; }

@@ -25,7 +25,7 @@
 
 <div class="alpha-bar">
   <span class="pill"><span lang="es">BETA PÚBLICA</span><span lang="en">PUBLIC BETA</span></span>
-  <span lang="es">AzulDB 2.0.0 ya se puede descargar para Windows y Linux. Está en beta: pruébalo antes de usarlo en producción. macOS, próximamente.</span><span lang="en">AzulDB 2.0.0 can now be downloaded for Windows and Linux. It is a beta: try it before relying on it in production. macOS is coming soon.</span>
+  <span lang="es">AzulDB ya se puede descargar para Windows y Linux, y AzulDB Studio ahora tiene su propio instalador. Está en beta: pruébalo antes de usarlo en producción. macOS, próximamente.</span><span lang="en">AzulDB can now be downloaded for Windows and Linux, and AzulDB Studio now has its own installer. It is a beta: try it before relying on it in production. macOS is coming soon.</span>
 </div>
 
 <header class="nav">
@@ -55,7 +55,7 @@
 
 <section class="hero">
   <div class="hero-text">
-    <span class="badge intro" style="--d:0ms"><i></i><span lang="es">Beta pública · 2.0.0</span><span lang="en">Public beta · 2.0.0</span></span>
+    <span class="badge intro" style="--d:0ms"><i></i><span lang="es">Beta pública · 2.0.1</span><span lang="en">Public beta · 2.0.1</span></span>
     <h1 class="intro" style="--d:120ms">
       <span lang="es">El corazón de <em>PostgreSQL</em>, listo para usar.</span>
       <span lang="en">The heart of <em>PostgreSQL</em>, ready to use.</span>
@@ -122,7 +122,7 @@
 
 <section id="descargar" class="section">
   <div class="head reveal">
-    <h2><span lang="es">Descargar AzulDB 2.0.0</span><span lang="en">Download AzulDB 2.0.0</span></h2>
+    <h2><span lang="es">Descargar AzulDB</span><span lang="en">Download AzulDB</span></h2>
     <p class="sub"><span lang="es">Gratis durante la beta. PostgreSQL 19 incluido. Tus datos se quedan en tu equipo.</span><span lang="en">Free during the beta. PostgreSQL 19 included. Your data stays on your computer.</span></p>
   </div>
   <div class="dl-grid">
@@ -130,10 +130,15 @@
       <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/></svg></div>
       <h3>Windows</h3>
       <p class="req"><span lang="es">Windows 10 y 11, 64 bits</span><span lang="en">Windows 10 and 11, 64-bit</span></p>
-      <p><span lang="es">Un solo instalador en español o inglés, con AzulDB y AzulDB Studio (puedes elegir uno o los dos). Al terminar, una ventana te pide la contraseña y deja el servidor en marcha.</span><span lang="en">A single installer in English or Spanish, with AzulDB and AzulDB Studio (choose one or both). When it finishes, a window asks for the password and leaves the server running.</span></p>
-      <a class="btn" href="https://github.com/amatac96/AzulDBweb/releases/download/v2.0.0/AzulDB-2.0.0-x64.msi"><span lang="es">Descargar el instalador (.msi, 192 MB)</span><span lang="en">Download the installer (.msi, 192 MB)</span></a>
-      <p class="note"><span lang="es">El instalador todavía no está firmado. Si Windows muestra “Windows protegió tu PC”, da clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>.</span><span lang="en">The installer is not signed yet. If Windows shows “Windows protected your PC”, click <b>More info</b> and then <b>Run anyway</b>.</span></p>
-      <p class="hash">SHA-256 <code>5225ffffd00ce63936845bbc81ef23dc4e32df78689b168294aec2aacd26410e</code></p>
+      <p><span lang="es">Dos instaladores en español o inglés, cada uno con sus propias actualizaciones: instala uno o los dos.</span><span lang="en">Two installers in English or Spanish, each with its own updates: install one or both.</span></p>
+      <p class="pkg"><b>AzulDB 2.0.1</b> · <span lang="es">el servidor. Al terminar, una ventana te pide la contraseña y lo deja en marcha.</span><span lang="en">the server. When it finishes, a window asks for the password and leaves it running.</span></p>
+      <a class="btn" href="https://github.com/amatac96/AzulDBweb/releases/download/v2.0.1/AzulDB-2.0.1-x64.msi"><span lang="es">Descargar (.msi, 30 MB)</span><span lang="en">Download (.msi, 30 MB)</span></a>
+      <p class="hash">SHA-256 <code>da99dafb8ef5ec77532b17e526c3fb789cc0c6d6d2e7ead6c65a72485f9fc735</code></p>
+      <p class="pkg"><b>AzulDB Studio 2.0.1</b> · <span lang="es">la herramienta gráfica. Se conecta sola al AzulDB de tu equipo, o a uno de otra computadora. Se actualiza desde su menú Ayuda, sin tocar AzulDB.</span><span lang="en">the graphical tool. It connects by itself to the AzulDB on your computer, or to one on another computer. It updates from its Help menu, without touching AzulDB.</span></p>
+      <a class="btn" href="https://github.com/amatac96/AzulDBweb/releases/download/v2.0.1/AzulDB-Studio-2.0.1-x64.msi"><span lang="es">Descargar (.msi, 181 MB)</span><span lang="en">Download (.msi, 181 MB)</span></a>
+      <p class="hash">SHA-256 <code>e82216a7e523ff918ce6a617953a960fd1d6dd620e65d70cc7e3443eef898772</code></p>
+      <p class="note"><span lang="es">Los instaladores todavía no están firmados. Si Windows muestra “Windows protegió tu PC”, da clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>.</span><span lang="en">The installers are not signed yet. If Windows shows “Windows protected your PC”, click <b>More info</b> and then <b>Run anyway</b>.</span></p>
+      <p class="note"><span lang="es"><b>¿Tienes AzulDB 2.0.0?</b> Traía AzulDB Studio dentro. Al actualizar AzulDB (con su instalador o <code>azuldb update</code>) ese AzulDB Studio se quita; tus servidores y preferencias se conservan. Instala AzulDB Studio con su nuevo instalador.</span><span lang="en"><b>Have AzulDB 2.0.0?</b> It included AzulDB Studio. Updating AzulDB (with its installer or <code>azuldb update</code>) removes that AzulDB Studio; your servers and preferences are kept. Install AzulDB Studio with its new installer.</span></p>
     </article>
     <article class="card dl reveal">
       <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M12 15h5"/></svg></div>
@@ -211,7 +216,7 @@ azul@AzulDB=# <span class="k">select</span> version();</code></pre>
     <article class="card reveal">
       <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/></svg></div>
       <h3><span lang="es">AzulDB Studio</span><span lang="en">AzulDB Studio</span></h3>
-      <p><span lang="es">Una herramienta gráfica completa para Windows, basada en pgAdmin 4, en español, que se conecta sola a tu AzulDB.</span><span lang="en">A complete graphical tool for Windows, based on pgAdmin 4, in Spanish or English, that connects to your AzulDB by itself.</span></p>
+      <p><span lang="es">Una herramienta gráfica completa para Windows, basada en pgAdmin 4, en español, que se conecta sola a tu AzulDB. Tiene su propio instalador y se actualiza desde su menú Ayuda, sin tocar AzulDB.</span><span lang="en">A complete graphical tool for Windows, based on pgAdmin 4, in Spanish or English, that connects to your AzulDB by itself. It has its own installer and updates from its Help menu, without touching AzulDB.</span></p>
     </article>
     <article class="card reveal">
       <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M12 15h5"/></svg></div>
@@ -307,7 +312,7 @@ azul@AzulDB=# <span class="k">select</span> version();</code></pre>
     </div>
     <ul class="roadmap">
       <li class="done reveal"><span lang="es">PostgreSQL 19, instalador y servicio para Windows</span><span lang="en">PostgreSQL 19, installer and service for Windows</span></li>
-      <li class="done reveal">AzulDB Studio</li>
+      <li class="done reveal"><span lang="es">AzulDB Studio, con su propio instalador</span><span lang="en">AzulDB Studio, with its own installer</span></li>
       <li class="done reveal"><span lang="es">Respaldos y actualizaciones</span><span lang="en">Backups and updates</span></li>
       <li class="done reveal"><span lang="es">Linux: Debian 13 y BetoOS</span><span lang="en">Linux: Debian 13 and BetoOS</span></li>
       <li class="next reveal">macOS</li>

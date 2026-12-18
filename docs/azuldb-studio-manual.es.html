@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Manual de AzulDB Studio 2.0.0</title>
+<title>Manual de AzulDB Studio 2.0.1</title>
 <style>
 :root {
   --primary: #2563EB;
@@ -378,7 +378,7 @@ footer {
 </svg></div>
     <div class="header-text">
       <h1>Manual de AzulDB Studio</h1>
-      <span class="version">AzulDB Studio 2.0.0</span>
+      <span class="version">AzulDB Studio 2.0.1</span>
     </div>
   </div>
 </header>
@@ -431,18 +431,30 @@ footer {
   <li>Administrar usuarios y permisos, hacer respaldos y restaurarlos, importar y exportar archivos CSV.</li>
   <li>Abrir la consola <code>psql</code>, dibujar diagramas de tus tablas y comparar esquemas.</li>
 </ul>
-<p>Es una aplicación de escritorio: se abre desde <span class="ui">Inicio &gt; AzulDB &gt; AzulDB Studio</span> y trabaja en tu computadora, sin servicios en la nube.</p>
+<p>Es una aplicación de escritorio: se abre desde <span class="ui">Inicio &gt; AzulDB Studio &gt; AzulDB Studio</span> y trabaja en tu computadora, sin servicios en la nube.</p>
 
 <h3>Con o sin el servidor AzulDB</h3>
-<p>El instalador de AzulDB te deja elegir qué instalar: el servidor AzulDB, AzulDB Studio o los dos.</p>
+<p>AzulDB Studio tiene su propio instalador (<code>AzulDB-Studio-&lt;versión&gt;-x64.msi</code>), que se descarga del <a href="https://amatac96.github.io/AzulDBweb/">sitio de AzulDB</a>, aparte del del servidor AzulDB. Se instala en <code>C:\Program Files\AzulDB Studio</code> y puedes instalarlo con o sin AzulDB, antes o después; cada uno se instala, se actualiza y se desinstala sin tocar al otro.</p>
 <ul>
   <li><strong>Con AzulDB en la misma computadora:</strong> AzulDB Studio encuentra solo al servidor y lo muestra en la lista de servidores, listo para conectarte.</li>
-  <li><strong>Solo AzulDB Studio:</strong> sirve para administrar un AzulDB o un PostgreSQL que está en otra computadora, en tu red, en una VPN o en un proveedor de la nube. Las herramientas de cliente de PostgreSQL (<code>psql</code>, <code>pg_dump</code>, <code>pg_dumpall</code> y <code>pg_restore</code>) se instalan de todas formas, así que los respaldos, la restauración y la consola PSQL funcionan igual.</li>
+  <li><strong>Solo AzulDB Studio:</strong> sirve para administrar un AzulDB o un PostgreSQL que está en otra computadora, en tu red, en una VPN o en un proveedor de la nube.</li>
 </ul>
+<p>En los dos casos, el instalador de AzulDB Studio trae sus propias herramientas de cliente de PostgreSQL (<code>psql</code>, <code>pg_dump</code>, <code>pg_dumpall</code> y <code>pg_restore</code>, en <code>C:\Program Files\AzulDB Studio\engine\bin</code>), así que los respaldos, la restauración y la consola PSQL funcionan igual. También crea la carpeta <strong>AzulDB Studio</strong> en el menú Inicio, con el acceso a la herramienta y este manual.</p>
+<p>Para quitarlo, ve a <strong>Configuración › Aplicaciones</strong>, busca <strong>AzulDB Studio</strong> y elige <span class="ui">Desinstalar</span>. Tus servidores y preferencias se conservan (ve <a href="#configuracion">Dónde guarda su configuración</a>).</p>
 
 <div class="callout note">
   <span class="label">Diferencias con otras herramientas</span>
-  <p>AzulDB Studio no incluye asistentes para crear servidores en proveedores de la nube y no busca actualizaciones por internet: las versiones nuevas llegan con el instalador de AzulDB o con <code>azuldb update</code>, que cierra AzulDB Studio si está abierto antes de actualizarlo.</p>
+  <p>AzulDB Studio no incluye asistentes para crear servidores en proveedores de la nube y nunca busca actualizaciones por su cuenta. Para saber si hay una versión nueva, usa <span class="ui">Ayuda &gt; Buscar actualizaciones de AzulDB Studio...</span>: te dice qué cambia y, si quieres, descarga el instalador, revisa que sea el publicado (SHA-256), cierra AzulDB Studio y abre el instalador. Solo actualiza AzulDB Studio: AzulDB, si está instalado, no se toca (se actualiza aparte, con su instalador o con <code>azuldb update</code>).</p>
+</div>
+
+<div class="callout warn">
+  <span class="label">Si usabas AzulDB 2.0.0</span>
+  <p>AzulDB 2.0.0 instalaba AzulDB Studio junto con el servidor. Desde la 2.0.1 AzulDB Studio tiene su propio instalador, y tus servidores y preferencias se conservan al pasar a él:</p>
+  <ul>
+    <li><strong>Si solo tenías AzulDB Studio:</strong> instala el nuevo AzulDB Studio y el anterior se quita solo.</li>
+    <li><strong>Si tenías los dos:</strong> instalar el nuevo AzulDB Studio no toca AzulDB, así que el anterior se queda y verás dos <strong>AzulDB Studio</strong> en el menú Inicio hasta que actualices AzulDB (con su instalador o con <code>azuldb update</code>), que quita el anterior.</li>
+    <li>Al actualizar AzulDB 2.0.0, el AzulDB Studio que venía con él se quita siempre: para seguir usándolo, descarga AzulDB Studio del <a href="https://amatac96.github.io/AzulDBweb/">sitio de AzulDB</a>.</li>
+  </ul>
 </div>
 </section>
 
@@ -450,13 +462,13 @@ footer {
 <section id="inicio">
 <h2><a class="anchor" href="#inicio"><span class="num">2</span>Primer inicio</a></h2>
 <ol class="steps">
-  <li>Abre <span class="ui">Inicio &gt; AzulDB &gt; AzulDB Studio</span>. La primera vez tarda unos segundos más mientras prepara su configuración.</li>
+  <li>Abre <span class="ui">Inicio &gt; AzulDB Studio &gt; AzulDB Studio</span>, o deja marcada la casilla <span class="ui">Abrir AzulDB Studio ahora</span> al terminar de instalar. La primera vez tarda unos segundos más mientras prepara su configuración.</li>
   <li>Se abre la ventana principal con la página de bienvenida. A la izquierda, en el <span class="ui">Explorador de objetos</span>, aparece <span class="ui">Servidores</span>.</li>
   <li>Si AzulDB está instalado en esta computadora, despliega <span class="ui">Servidores</span>: verás un servidor llamado <strong>AzulDB</strong>. Da clic en él para conectarte (ve <a href="#conectar">Conectarte a servidores</a>).</li>
 </ol>
 
 <h3>Idioma</h3>
-<p>AzulDB Studio arranca en el idioma de AzulDB (español o inglés). Si lo instalaste sin el servidor, usa el idioma que elegiste en el instalador. Puedes cambiarlo cuando quieras en las <a href="#preferencias">preferencias</a>.</p>
+<p>AzulDB Studio arranca en el idioma de AzulDB (español o inglés). Si lo instalaste sin el servidor, usa el idioma que elegiste en el instalador de AzulDB Studio (si AzulDB ya está instalado, ese instalador te propone el mismo idioma de AzulDB). Puedes cambiarlo cuando quieras en las <a href="#preferencias">preferencias</a>.</p>
 <div class="callout note">
   <span class="label">Textos en inglés</span>
   <p>Casi toda la interfaz está en español. Algunos textos técnicos se quedan en inglés, como los nombres de los espacios de trabajo (Query Tool Workspace) y algunas opciones avanzadas. En este manual, cuando una opción puede aparecer en inglés, se indica su nombre en inglés entre paréntesis, por ejemplo <span class="ui">Herramienta de Consulta</span> (Query Tool).</p>
@@ -479,7 +491,7 @@ footer {
     <tr><td><span class="ui">Objeto</span> (Object)</td><td>Las acciones del objeto seleccionado en el árbol: crear, ver propiedades, borrar, actualizar, conectar o desconectar un servidor, etc. Es el mismo menú que aparece al dar clic derecho sobre un objeto.</td></tr>
     <tr><td><span class="ui">Herramientas</span> (Tools)</td><td><span class="ui">Herramienta de Consulta</span>, <span class="ui">Herramienta PSQL</span>, <span class="ui">Herramienta ERD</span>, Schema Diff, <span class="ui">Respaldar...</span>, <span class="ui">Restaurar...</span>, <span class="ui">Asistente de permisos...</span>, Import/Export Data..., Search Objects..., <span class="ui">Mantenimiento...</span> y otras.</td></tr>
     <tr><td>Edit, View, Window</td><td>Copiar y pegar, recargar la ventana, acercar o alejar (<kbd>Ctrl</kbd>+<kbd>+</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd>) y pantalla completa.</td></tr>
-    <tr><td><span class="ui">Ayuda</span> (Help)</td><td><span class="ui">Búsqueda rápida</span>, <span class="ui">Manual de AzulDB Studio</span> (este manual), <span class="ui">Sitio web de AzulDB</span>, <span class="ui">Sitio web de pgAdmin 4</span> (el programa en el que se basa AzulDB Studio), <span class="ui">Sitio web de PostgreSQL</span> y <span class="ui">Acerca de AzulDB Studio</span> (versión).</td></tr>
+    <tr><td><span class="ui">Ayuda</span> (Help)</td><td><span class="ui">Búsqueda rápida</span>, <span class="ui">Manual de AzulDB Studio</span> (este manual), <span class="ui">Sitio web de AzulDB</span>, <span class="ui">Sitio web de pgAdmin 4</span> (el programa en el que se basa AzulDB Studio), <span class="ui">Sitio web de PostgreSQL</span>, <span class="ui">Buscar actualizaciones de AzulDB Studio...</span> y <span class="ui">Acerca de AzulDB Studio</span> (versión).</td></tr>
   </tbody>
 </table>
 </div>
@@ -1174,7 +1186,7 @@ GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO ventas;</code></pre>
 </div>
 <div class="callout note">
   <span class="label">Rutas de las herramientas</span>
-  <p>En <span class="ui">Rutas &gt; Rutas a ejecutables</span> (Paths &gt; Binary paths) AzulDB Studio ya apunta a las herramientas de PostgreSQL que instala AzulDB. No hace falta cambiarlo.</p>
+  <p>En <span class="ui">Rutas &gt; Rutas a ejecutables</span> (Paths &gt; Binary paths) AzulDB Studio ya apunta a las herramientas de PostgreSQL que trae su instalador. No hace falta cambiarlo.</p>
 </div>
 </section>
 
@@ -1255,7 +1267,7 @@ GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO ventas;</code></pre>
 </table>
 </div>
 <p>Junto a ella está <code>%APPDATA%\AzulDB Studio</code>, con los datos de la ventana (tamaño, posición y caché).</p>
-<p>Cada usuario de Windows tiene su propia configuración. Al desinstalar AzulDB, la ventana de desinstalación pregunta qué hacer con tus datos: <span class="ui">Conservar mis datos</span> deja estas carpetas para la próxima instalación, y <span class="ui">Borrar todo</span> las borra, de todos los usuarios de la computadora. Si instalaste AzulDB Studio solo, sin el servidor, desinstalarlo siempre conserva estas carpetas.</p>
+<p>Cada usuario de Windows tiene su propia configuración. Ningún instalador la toca: instalar, actualizar o desinstalar AzulDB Studio la conserva, y desinstalar AzulDB tampoco la borra mientras AzulDB Studio esté instalado. Si desinstalas AzulDB Studio y después quieres quitar también su configuración, borra estas dos carpetas a mano.</p>
 
 <h3>Empezar de cero</h3>
 <ol class="steps">
@@ -1316,7 +1328,7 @@ GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO ventas;</code></pre>
 </section>
 
 <footer>
-  <p>Manual de AzulDB Studio · AzulDB Studio 2.0.0. AzulDB Studio está basado en pgAdmin 4. PostgreSQL es una marca registrada de PostgreSQL Community Association of Canada.</p>
+  <p>Manual de AzulDB Studio · AzulDB Studio 2.0.1. AzulDB Studio está basado en pgAdmin 4. PostgreSQL es una marca registrada de PostgreSQL Community Association of Canada.</p>
 </footer>
 
 </main>

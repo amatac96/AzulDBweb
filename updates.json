@@ -1,23 +1,46 @@
 {
   "product": "AzulDB",
-  "version": "2.0.0",
-  "released": "2026-12-15",
+  "version": "2.0.1",
+  "released": "2026-12-18",
   "postgres": "19.0",
   "notes": {
     "es": [
-      "Primera versión pública (beta) de AzulDB con PostgreSQL 19 como corazón.",
-      "Instalador MSI para Windows con AzulDB Studio, y paquete para Debian 13 y BetoOS."
+      "AzulDB Studio ahora tiene su propio instalador: AzulDB y AzulDB Studio se instalan y se actualizan cada uno sin tocar al otro.",
+      "Al actualizar AzulDB 2.0.0 se quita el AzulDB Studio que traía dentro; tus servidores y preferencias se conservan. Para seguir usándolo, descarga AzulDB Studio desde https://amatac96.github.io/AzulDBweb/",
+      "El instalador de AzulDB ahora pesa 30 MB."
     ],
     "en": [
-      "First public (beta) release of AzulDB, with PostgreSQL 19 at its heart.",
-      "MSI installer for Windows with AzulDB Studio, and a package for Debian 13 and BetoOS."
+      "AzulDB Studio now has its own installer: AzulDB and AzulDB Studio are installed and updated without touching each other.",
+      "Updating AzulDB 2.0.0 removes the AzulDB Studio it included; your servers and preferences are kept. To keep using it, download AzulDB Studio from https://amatac96.github.io/AzulDBweb/",
+      "The AzulDB installer is now 30 MB."
     ]
   },
   "packages": {
     "windows-amd64": {
-      "url": "https://github.com/amatac96/AzulDBweb/releases/download/v2.0.0/AzulDB-2.0.0-x64.msi",
-      "sha256": "5225ffffd00ce63936845bbc81ef23dc4e32df78689b168294aec2aacd26410e",
-      "size": 201318544
+      "url": "https://github.com/amatac96/AzulDBweb/releases/download/v2.0.1/AzulDB-2.0.1-x64.msi",
+      "sha256": "da99dafb8ef5ec77532b17e526c3fb789cc0c6d6d2e7ead6c65a72485f9fc735",
+      "size": 31516747
+    }
+  },
+  "studio": {
+    "version": "2.0.1",
+    "released": "2026-12-18",
+    "notes": {
+      "es": [
+        "Instalador propio: se instala en C:\\Program Files\\AzulDB Studio y se actualiza sin tocar AzulDB.",
+        "Nuevo: Ayuda > Buscar actualizaciones de AzulDB Studio... (solo cuando tú lo pides)."
+      ],
+      "en": [
+        "Its own installer: it is installed in C:\\Program Files\\AzulDB Studio and updated without touching AzulDB.",
+        "New: Help > Check for AzulDB Studio updates... (only when you ask)."
+      ]
+    },
+    "packages": {
+      "windows-amd64": {
+        "url": "https://github.com/amatac96/AzulDBweb/releases/download/v2.0.1/AzulDB-Studio-2.0.1-x64.msi",
+        "sha256": "e82216a7e523ff918ce6a617953a960fd1d6dd620e65d70cc7e3443eef898772",
+        "size": 189293084
+      }
     }
   }
 }

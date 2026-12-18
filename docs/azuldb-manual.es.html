@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Manual de AzulDB 2.0.0</title>
+<title>Manual de AzulDB 2.0.1</title>
 <style>
 :root {
   --primary: #2563EB;
@@ -378,7 +378,7 @@ footer {
 </svg></div>
     <div class="header-text">
       <h1>Manual de AzulDB</h1>
-      <span class="version">AzulDB 2.0.0 · PostgreSQL 19.0</span>
+      <span class="version">AzulDB 2.0.1 · PostgreSQL 19.0</span>
     </div>
   </div>
 </header>
@@ -432,7 +432,7 @@ footer {
     <tr><td><strong>Configurar AzulDB</strong></td><td>Una ventana que te pide la contraseña, el puerto y quién puede conectarse, y deja el servidor en marcha.</td></tr>
     <tr><td><strong>AzulDB SQL</strong></td><td>La consola SQL (psql), lista para usar con tu usuario.</td></tr>
     <tr><td><strong>El comando <code>azuldb</code></strong></td><td>Para arrancar, detener, respaldar, cambiar la configuración o la contraseña desde una terminal.</td></tr>
-    <tr><td><strong>AzulDB Studio</strong> (opcional)</td><td>Herramienta gráfica para administrar y consultar tus bases de datos. Tiene su propio manual: <em>Manual de AzulDB Studio</em>.</td></tr>
+    <tr><td><strong>AzulDB Studio</strong> (opcional)</td><td>Herramienta gráfica para administrar y consultar tus bases de datos. Tiene su propio instalador, que se descarga del <a href="https://amatac96.github.io/AzulDBweb/">sitio de AzulDB</a>, y su propio manual: <em>Manual de AzulDB Studio</em>.</td></tr>
   </tbody>
 </table>
 </div>
@@ -442,28 +442,22 @@ footer {
 <!-- 2 -->
 <section id="instalar">
 <h2><a class="anchor" href="#instalar"><span class="num">2</span>Instalar AzulDB</a></h2>
-<p>Necesitas Windows de 64 bits y permiso de administrador en la computadora. El instalador es un solo archivo, <code>AzulDB-2.0.0-x64.msi</code>.</p>
+<p>Necesitas Windows de 64 bits y permiso de administrador en la computadora. El instalador es un solo archivo, <code>AzulDB-2.0.1-x64.msi</code>.</p>
 <ol class="steps">
-  <li><strong>Abre el instalador.</strong> Haz doble clic en <code>AzulDB-2.0.0-x64.msi</code>.</li>
+  <li><strong>Abre el instalador.</strong> Haz doble clic en <code>AzulDB-2.0.1-x64.msi</code>.</li>
   <li><strong>Elige el idioma.</strong> En la página de bienvenida selecciona <span class="ui">English</span> o <span class="ui">Español</span>. El asistente cambia de idioma al instante, y ese mismo idioma lo usarán AzulDB, sus mensajes y los mensajes de la base de datos. Después puedes cambiarlo. Da clic en <span class="ui">Siguiente</span>.</li>
-  <li><strong>Elige qué instalar.</strong> La página <span class="ui">Elige qué instalar</span> tiene dos opciones, ambas marcadas de inicio:
-    <ul>
-      <li><span class="ui">AzulDB</span>: el servidor de bases de datos (PostgreSQL 19.0), como servicio de Windows con inicio automático.</li>
-      <li><span class="ui">AzulDB Studio</span>: la herramienta gráfica para administrar y consultar AzulDB. Si la instalas sola, sirve para conectarte a un AzulDB o PostgreSQL de otra computadora.</li>
-    </ul>
-    Deja las dos marcadas si no estás seguro y da clic en <span class="ui">Siguiente</span>.</li>
   <li><strong>Revisa y confirma.</strong> La página <span class="ui">Todo listo para instalar</span> te muestra dónde se instalará el programa (<code>C:\Program Files\AzulDB</code>) y dónde se guardarán tus bases de datos (<code>C:\ProgramData\AzulDB</code>). Da clic en <span class="ui">Instalar</span> y acepta el aviso de permiso de administrador de Windows.</li>
   <li><strong>Espera unos segundos</strong> mientras se copian los archivos.</li>
   <li><strong>Termina.</strong> En la página final deja marcada la casilla <span class="ui">Configurar AzulDB ahora</span> y da clic en <span class="ui">Finalizar</span>. Se abrirá la ventana de configuración (siguiente capítulo).</li>
 </ol>
 <div class="callout tip">
-  <span class="label">Agregar después lo que falta</span>
-  <p>Si más adelante quieres AzulDB Studio (o el servidor), vuelve a ejecutar el mismo instalador. Detecta lo que ya está instalado, lo muestra marcado y te deja marcar lo que falta para agregarlo.</p>
+  <span class="label">AzulDB Studio, con su propio instalador</span>
+  <p>Este instalador pone solo el servidor AzulDB, con la consola SQL y las herramientas de PostgreSQL. Si también quieres la herramienta gráfica, descarga el instalador de AzulDB Studio del <a href="https://amatac96.github.io/AzulDBweb/">sitio de AzulDB</a>. Puedes instalarlo antes o después, y cada uno se instala, se actualiza y se desinstala sin tocar al otro.</p>
 </div>
 <div class="callout note">
   <span class="label">Instalación sin ventanas</span>
   <p>Para instalar desde un script, el instalador acepta el modo silencioso de Windows Installer. Agrega <code>AZULLANG=es</code> para que quede en español:</p>
-  <pre><code>msiexec /i AzulDB-2.0.0-x64.msi /qn AZULLANG=es</code></pre>
+  <pre><code>msiexec /i AzulDB-2.0.1-x64.msi /qn AZULLANG=es</code></pre>
   <p>Después configúralo con <code>azuldb configure</code> (ver <a href="#comando">El comando azuldb</a>).</p>
 </div>
 </section>
@@ -540,11 +534,11 @@ footer {
   <tbody>
     <tr><td><strong>AzulDB SQL</strong></td><td>Abre la consola SQL conectada como el usuario <code>azul</code> a la base de datos <code>azul</code>. Te pide la contraseña de <code>azul</code>.</td></tr>
     <tr><td><strong>Configurar AzulDB</strong></td><td>Abre la ventana de configuración (por ejemplo, si la cerraste al terminar de instalar, o para arrancar AzulDB).</td></tr>
-    <tr><td><strong>AzulDB Studio</strong></td><td>Abre la herramienta gráfica, si la instalaste. Consulta el <em>Manual de AzulDB Studio</em>.</td></tr>
-    <tr><td><strong>Manual de AzulDB</strong></td><td>Este manual. Si instalaste AzulDB Studio, también encontrarás su manual.</td></tr>
+    <tr><td><strong>Manual de AzulDB</strong></td><td>Este manual.</td></tr>
   </tbody>
 </table>
 </div>
+<p>Si instalaste AzulDB Studio, su instalador crea aparte la carpeta <strong>AzulDB Studio</strong>, con el acceso a la herramienta y su manual.</p>
 </section>
 
 <!-- 5 -->
@@ -935,7 +929,7 @@ azuldb sql -c "CREATE DATABASE tienda_copia"
   <tbody>
     <tr><td>Programa</td><td><code>C:\Program Files\AzulDB</code></td></tr>
     <tr><td>Herramientas de PostgreSQL (psql, pg_dump, pg_restore…)</td><td><code>C:\Program Files\AzulDB\engine\bin</code></td></tr>
-    <tr><td>AzulDB Studio</td><td><code>C:\Program Files\AzulDB\studio</code></td></tr>
+    <tr><td>AzulDB Studio (si lo instalaste)</td><td><code>C:\Program Files\AzulDB Studio</code></td></tr>
     <tr><td>Datos y configuración</td><td><code>C:\ProgramData\AzulDB</code></td></tr>
     <tr><td>Archivo de configuración</td><td><code>C:\ProgramData\AzulDB\azuldb.conf</code></td></tr>
     <tr><td>Bases de datos</td><td><code>C:\ProgramData\AzulDB\data</code></td></tr>
@@ -956,13 +950,18 @@ azuldb sql -c "CREATE DATABASE tienda_copia"
 <h2><a class="anchor" href="#actualizar"><span class="num">13</span>Actualizar AzulDB</a></h2>
 <p>Para pasar a una versión nueva, ejecuta el instalador de la versión nueva (<code>AzulDB-&lt;versión&gt;-x64.msi</code>). Reemplaza la versión anterior y <strong>conserva tus bases de datos y tu configuración</strong>: no tienes que volver a escribir la contraseña ni el puerto. AzulDB nunca se actualiza solo: solo cuando tú ejecutas el instalador.</p>
 <ol class="steps">
-  <li>Ejecuta el instalador nuevo. Después de elegir el idioma y lo que tienes instalado, aparece la página <span class="ui">Actualizar AzulDB</span>, que te dice de qué versión a qué versión vas.</li>
+  <li>Ejecuta el instalador nuevo. Después de elegir el idioma, aparece la página <span class="ui">Actualizar AzulDB</span>, que te dice de qué versión a qué versión vas.</li>
   <li><strong>Decide si quieres una copia de respaldo.</strong> La casilla <span class="ui">Crear antes una copia de respaldo de mis datos (recomendado)</span> viene marcada: antes de arrancar la versión nueva, el instalador hace una copia exacta de tus datos en <code>C:\ProgramData\AzulDB\backups</code>, igual que <a href="#copia-exacta"><code>azuldb snapshot</code></a>. Necesita tanto espacio libre como ocupan tus datos, dejando además libre al menos el 20% del disco, y puede tardar unos minutos si son grandes. Si la desmarcas, el instalador te avisa que no habrá forma de regresar, y sigue sin copia.</li>
   <li>Da clic en <span class="ui">Actualizar</span>. Si la copia de respaldo no se puede hacer (por ejemplo, por falta de espacio), Windows deshace la actualización completa y te quedas con la versión anterior, como estaba.</li>
   <li>Al terminar, comprueba con <code>azuldb status</code> que AzulDB esté en marcha. Si no lo está, abre <strong>Configurar AzulDB</strong> desde el menú Inicio: verás <span class="ui">AzulDB ya está configurado</span>; da clic en <span class="ui">Arrancar AzulDB</span>. También puedes usar <code>azuldb start</code>.</li>
 </ol>
 <p>Si después de actualizar algo no funciona como esperabas, regresa a la copia con <code>azuldb restore "C:\ProgramData\AzulDB\backups\&lt;fecha&gt;_before-&lt;versión&gt;"</code>. Se conservan las copias de las 3 últimas actualizaciones; las más viejas se borran solas. Las que haces tú con <code>azuldb snapshot</code> nunca se borran solas.</p>
 <p>No se puede instalar una versión más antigua encima de una más nueva; el instalador te avisa.</p>
+<p>Esto actualiza solo AzulDB. AzulDB Studio, si lo tienes, se actualiza aparte, desde su menú <span class="ui">Ayuda &gt; Buscar actualizaciones de AzulDB Studio...</span> o con su propio instalador (consulta el <em>Manual de AzulDB Studio</em>).</p>
+<div class="callout warn">
+  <span class="label">Si vienes de AzulDB 2.0.0</span>
+  <p>AzulDB 2.0.0 instalaba el servidor y AzulDB Studio con un solo instalador. Desde la 2.0.1 cada uno tiene el suyo. Al actualizar AzulDB 2.0.0 a una versión más nueva, el AzulDB Studio que venía con él <strong>se quita</strong> (la página <span class="ui">Actualizar AzulDB</span> te lo avisa). Tus servidores y preferencias de AzulDB Studio se conservan: para seguir usándolo, descarga el instalador de AzulDB Studio del <a href="https://amatac96.github.io/AzulDBweb/">sitio de AzulDB</a> e instálalo. Si lo instalas antes de actualizar AzulDB, verás dos <strong>AzulDB Studio</strong> en el menú Inicio hasta que actualices AzulDB, que quita el viejo.</p>
+</div>
 <h3 id="actualizar-terminal">Desde la terminal: azuldb update</h3>
 <p>El mismo trabajo, sin ventanas (por ejemplo en un servidor). Igual que el instalador, primero te dice qué cambia y te pregunta; nada cambia sin tu respuesta.</p>
 <pre><code><span class="c"># ¿Hay versión nueva? Solo avisa (código de salida 10 si la hay, 0 si estás al día)</span>
@@ -976,7 +975,8 @@ azuldb update D:\Descargas\AzulDB-2.1.0-x64.msi
 
 <span class="c"># Para scripts: sin preguntas, con copia de respaldo (o --no-backup para no hacerla)</span>
 azuldb update --yes --backup</code></pre>
-<p>AzulDB descarga el instalador nuevo, comprueba que llegó completo y sin alteraciones (SHA-256) antes de usarlo, cierra AzulDB Studio si está abierto e instala la versión nueva como lo haría el instalador, con la copia de respaldo si la pediste. Si algo falla, te quedas con la versión anterior. Necesita permiso de administrador: si no lo tienes, Windows te lo pide.</p>
+<p>AzulDB descarga el instalador nuevo, comprueba que llegó completo y sin alteraciones (SHA-256) antes de usarlo e instala la versión nueva como lo haría el instalador, con la copia de respaldo si la pediste. Si algo falla, te quedas con la versión anterior. Necesita permiso de administrador: si no lo tienes, Windows te lo pide.</p>
+<p><code>azuldb update</code> actualiza solo AzulDB, nunca AzulDB Studio: este tiene su propia búsqueda de actualizaciones en su menú <span class="ui">Ayuda</span>.</p>
 </section>
 
 <!-- 14 -->
@@ -984,21 +984,21 @@ azuldb update --yes --backup</code></pre>
 <h2><a class="anchor" href="#desinstalar"><span class="num">14</span>Desinstalar AzulDB</a></h2>
 <ol class="steps">
   <li>Abre <strong>Configuración › Aplicaciones</strong> (o <span class="ui">Aplicaciones instaladas</span>), busca <strong>AzulDB</strong> y elige <span class="ui">Desinstalar</span>. También puedes escribir <code>azuldb uninstall</code> en una terminal.</li>
-  <li>Se abre la ventana <span class="ui">Desinstalar AzulDB</span>, que te muestra lo que se va a quitar: el programa, el servicio AzulDB (primero se detiene y las aplicaciones conectadas se desconectan), el acceso directo, la entrada del PATH, la regla del firewall y la entrada en Aplicaciones. Si AzulDB Studio está abierto, se cierra.</li>
+  <li>Se abre la ventana <span class="ui">Desinstalar AzulDB</span>, que te muestra lo que se va a quitar: el programa, el servicio AzulDB (primero se detiene y las aplicaciones conectadas se desconectan), el acceso directo, la entrada del PATH, la regla del firewall y la entrada en Aplicaciones.</li>
   <li><strong>Decide qué hacer con tus datos</strong>, en <span class="ui">¿Qué hacemos con tus datos?</span>:
     <ul>
-      <li><span class="ui">Conservar mis datos</span> (viene marcada): las bases de datos, la configuración y las copias de respaldo se quedan en <code>C:\ProgramData\AzulDB</code>, y los servidores y preferencias de AzulDB Studio en tu carpeta de usuario. Si vuelves a instalar, se usan tal cual.</li>
-      <li><span class="ui">Borrar todo</span>: <strong>todas</strong> las bases de datos, tablas y filas, la configuración, las copias de respaldo, y los servidores, preferencias y contraseñas guardados en AzulDB Studio (de todos los usuarios de la computadora) se borran para siempre. Para confirmarlo tienes que escribir <code>borrar</code>.</li>
+      <li><span class="ui">Conservar mis datos</span> (viene marcada): las bases de datos, la configuración y las copias de respaldo se quedan en <code>C:\ProgramData\AzulDB</code>. Si vuelves a instalar, se usan tal cual.</li>
+      <li><span class="ui">Borrar todo</span>: <strong>todas</strong> las bases de datos, tablas y filas, la configuración y las copias de respaldo se borran para siempre. Para confirmarlo tienes que escribir <code>borrar</code>. Si en la computadora quedaron servidores, preferencias y contraseñas guardados de AzulDB Studio pero AzulDB Studio ya no está instalado (por ejemplo, los del que venía con AzulDB 2.0.0), también se borran, de todos los usuarios de la computadora.</li>
     </ul></li>
   <li>Da clic en <span class="ui">Desinstalar</span>. Al final, AzulDB vuelve a revisar todos los lugares que usa y te confirma <span class="ui">AzulDB se ha desinstalado</span>, o te muestra lo que no se pudo quitar.</li>
 </ol>
-<div class="callout warn">
-  <span class="label">AzulDB Studio también se desinstala</span>
-  <p>Si instalaste el servidor y AzulDB Studio juntos, desinstalar AzulDB quita los dos. Si solo quieres conservar AzulDB Studio, vuelve a instalarlo después marcando solo <span class="ui">AzulDB Studio</span>.</p>
+<div class="callout note">
+  <span class="label">AzulDB Studio no se toca</span>
+  <p>AzulDB Studio tiene su propio instalador: desinstalar AzulDB no lo cierra, no lo quita y no borra sus servidores ni sus preferencias. Para quitarlo, ve a <strong>Configuración › Aplicaciones</strong>, busca <strong>AzulDB Studio</strong> y elige <span class="ui">Desinstalar</span>.</p>
 </div>
 <div class="callout note">
   <span class="label">Desde la terminal</span>
-  <pre><code><span class="c"># Desinstalar conservando los datos (y la configuración de AzulDB Studio)</span>
+  <pre><code><span class="c"># Desinstalar conservando los datos</span>
 azuldb uninstall --keep-data
 
 <span class="c"># Comprobar si quedó algo de AzulDB en la computadora</span>
@@ -1114,7 +1114,7 @@ sudo apt purge azuldb     <span class="c"># quita todo, datos y copias de respal
 <p>Cambia el idioma con <code>azuldb config set language es</code> (o <code>en</code>) y reinicia con <code>azuldb restart</code>. Afecta a AzulDB y a los mensajes de error de la base de datos que ven tus aplicaciones y herramientas.</p>
 
 <h3>"AzulDB no está instalado en este equipo"</h3>
-<p>Aparece si ejecutas <code>azuldb configure</code> sin haber instalado el servidor con el instalador (por ejemplo, si solo instalaste AzulDB Studio). Ejecuta el instalador y marca <span class="ui">AzulDB</span>.</p>
+<p>Aparece si ejecutas <code>azuldb configure</code> sin haber instalado el servidor con el instalador. Instala AzulDB con su instalador (<code>AzulDB-&lt;versión&gt;-x64.msi</code>; el de AzulDB Studio no instala el servidor).</p>
 </section>
 
 <!-- 17 -->
@@ -1141,7 +1141,7 @@ sudo apt purge azuldb     <span class="c"># quita todo, datos y copias de respal
 </section>
 
 <footer>
-  <p>Manual de AzulDB · AzulDB 2.0.0 · PostgreSQL 19.0. PostgreSQL es una marca registrada de PostgreSQL Community Association of Canada.</p>
+  <p>Manual de AzulDB · AzulDB 2.0.1 · PostgreSQL 19.0. PostgreSQL es una marca registrada de PostgreSQL Community Association of Canada.</p>
 </footer>
 
 </main>
